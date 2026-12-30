@@ -1,0 +1,17 @@
+{
+  "scope": "CONTROLLED_NATIVE_PW31_OWNER_NOT_HEADCALC_OR_FIELD_GO",
+  "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-helsinki-cold-pond-forensic\\owner-v3-event-r4\\RECEIPT.json",
+  "receipt_sha256": "9e7d84889b8af972b55307c1d4b3df617c8c1eaebaa8287d32a339185e2aeb20",
+  "source_sha256": {
+    "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+    "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+    "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+    "src/process/mod_b2_canopy_capacity_release.f90": "2b51851e2fa99a75b45d8f713f66c491ace02b515e923386d2e343e943b2f49f",
+    "app/operational_b2/mod_operational_b2_ground_pond.f90": "7ef5f4540cce0b3534a0e05f8c189c5d7ac7026dc2f0accf2aa621a5799e5ea6",
+    "app/operational_b2/tests/ground_pond_driver.f90": "b071a6cd31ae091e53e92295d1e116fe179faac7f06b700f2b3bd98d756d40b7"
+  },
+  "O0_O2_nonzero_words_exact": true,
+  "O0_O2_native_signed_zero_byte_differences": 18,
+  "change": "Zero-time capacity transaction observes actual cm-to-mm native-view debt in real128; no material/stock/heat computation changed",
+  "current_frozen_field_image_changed": false
+}

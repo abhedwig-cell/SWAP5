@@ -1,0 +1,109 @@
+{
+  "scope": "COMPONENT_COMPARISON_ONLY_NOT_COUPLED_ADMISSION",
+  "commit": "4f41cda2cb7eec4bba81ec75736fecded1df048e",
+  "o0_o2_stdout_word_exact": true,
+  "proof": {
+    "O0": {
+      "receipt": {
+        "qualification": "EXPERIMENTAL_COMPONENT_CONTRACT_NOT_REGIONAL_QUALIFICATION",
+        "opt": "O0",
+        "source_sha256": {
+          "src/process/mod_b2_canopy_interval.f90": "9d00af881b66aa82a1fe812da943c7941118a4f08e9bbb1499f85c4226929726",
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+          "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "src/adapter/mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "tests/b2-native/canopy_comparison_driver.f90": "208f1db420c1e47e5851fc1689dc204db72a3fe16864d4840fed43dcfb7caa77"
+        },
+        "command": [
+          "gfortran",
+          "-O0",
+          "-std=f2008",
+          "-ffree-line-length-none",
+          "-ffp-contract=off",
+          "-fcheck=all",
+          "-ffpe-trap=invalid,zero,overflow",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\process\\mod_b2_canopy_interval.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\process\\mod_phase_energy13.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\process\\mod_pure_water_phase31.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\process\\mod_b2_surface_phase_pool.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\process\\mod_b2_phase_canopy.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\adapter\\mod_b2_canopy_demand_comparison.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\src\\adapter\\mod_b2_phase_trial_bounds.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\sources\\tests\\b2-native\\canopy_comparison_driver.f90",
+          "-o",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O0\\canopy_comparison.exe"
+        ],
+        "status": "PASS",
+        "compile_s": 1.6084450999915134,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "executable_sha256": "c3437a95602c3ade5d170891f95815035163e676c0e955fbc8106b2b0ccb073a",
+        "native_s": 0.08078060000843834,
+        "returncode": 0,
+        "stdout": "           1   7.5730646901217133E-029   6.4307001001365665E-011   15.947643041822285        1.4604644088770810E-028   0.0000000000000000        0.0000000000000000     \n           2   4.9626454435142131E-004   1246.6919348903018        9.0976938629241886        9.9004983374916811E-002   0.0000000000000000        0.0000000000000000     \n           3   9.9742582989909012E-004   2501.2444516788805        5.7340030260826280       0.20000000000000001        0.0000000000000000        0.0000000000000000     \n           4   4.9962514579426914E-005   123.86328799076023       -11.350643389938321        0.0000000000000000        9.9900049983337513E-002   6.9900049983337514E-002\n           5   0.0000000000000000        0.0000000000000000        12.049785442755029        9.9501247919268232E-002   0.0000000000000000        0.0000000000000000     \n CANOPY_DEMAND_COMPARISON=PASS\n",
+        "stderr": ""
+      },
+      "persisted_rerun": {
+        "commit": "4f41cda2cb7eec4bba81ec75736fecded1df048e",
+        "status": "PASS",
+        "exe_sha256": "c3437a95602c3ade5d170891f95815035163e676c0e955fbc8106b2b0ccb073a",
+        "stdout_exact": true,
+        "owned_source_git_matches": true
+      }
+    },
+    "O2": {
+      "receipt": {
+        "qualification": "EXPERIMENTAL_COMPONENT_CONTRACT_NOT_REGIONAL_QUALIFICATION",
+        "opt": "O2",
+        "source_sha256": {
+          "src/process/mod_b2_canopy_interval.f90": "9d00af881b66aa82a1fe812da943c7941118a4f08e9bbb1499f85c4226929726",
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+          "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "src/adapter/mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "tests/b2-native/canopy_comparison_driver.f90": "208f1db420c1e47e5851fc1689dc204db72a3fe16864d4840fed43dcfb7caa77"
+        },
+        "command": [
+          "gfortran",
+          "-O2",
+          "-std=f2008",
+          "-ffree-line-length-none",
+          "-ffp-contract=off",
+          "-fcheck=all",
+          "-ffpe-trap=invalid,zero,overflow",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\process\\mod_b2_canopy_interval.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\process\\mod_phase_energy13.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\process\\mod_pure_water_phase31.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\process\\mod_b2_surface_phase_pool.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\process\\mod_b2_phase_canopy.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\adapter\\mod_b2_canopy_demand_comparison.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\src\\adapter\\mod_b2_phase_trial_bounds.f90",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\sources\\tests\\b2-native\\canopy_comparison_driver.f90",
+          "-o",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-canopy-comparison-v2-O2\\canopy_comparison.exe"
+        ],
+        "status": "PASS",
+        "compile_s": 4.605400200001895,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "executable_sha256": "27da9354a5e619fabf3272d383632867502cce9ef861a3f6b6e4034bcf4e7490",
+        "native_s": 0.06911440000112634,
+        "returncode": 0,
+        "stdout": "           1   7.5730646901217133E-029   6.4307001001365665E-011   15.947643041822285        1.4604644088770810E-028   0.0000000000000000        0.0000000000000000     \n           2   4.9626454435142131E-004   1246.6919348903018        9.0976938629241886        9.9004983374916811E-002   0.0000000000000000        0.0000000000000000     \n           3   9.9742582989909012E-004   2501.2444516788805        5.7340030260826280       0.20000000000000001        0.0000000000000000        0.0000000000000000     \n           4   4.9962514579426914E-005   123.86328799076023       -11.350643389938321        0.0000000000000000        9.9900049983337513E-002   6.9900049983337514E-002\n           5   0.0000000000000000        0.0000000000000000        12.049785442755029        9.9501247919268232E-002   0.0000000000000000        0.0000000000000000     \n CANOPY_DEMAND_COMPARISON=PASS\n",
+        "stderr": ""
+      },
+      "persisted_rerun": {
+        "commit": "4f41cda2cb7eec4bba81ec75736fecded1df048e",
+        "status": "PASS",
+        "exe_sha256": "27da9354a5e619fabf3272d383632867502cce9ef861a3f6b6e4034bcf4e7490",
+        "stdout_exact": true,
+        "owned_source_git_matches": true
+      }
+    }
+  }
+}

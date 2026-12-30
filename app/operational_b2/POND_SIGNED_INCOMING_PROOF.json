@@ -1,0 +1,38 @@
+{
+  "scope": "CONTROLLED_PROVIDER_WITH_CAPTURED_PORTS_NOT_FIELD_GO",
+  "donor_build_sha256": "5b3721a9b9ccdf48e493a5ff7bd3bd7800817ad9f6079ec7595ab0fa6412f8b5",
+  "runs": {
+    "O0-reference": {
+      "exe_sha256": "806a0acceb2677feaaa55e8a18268f03f04771756bac1f7fff59412123740d3c",
+      "provider_source_sha256": "d2a695d3d4306fc1176739a5821f94f184f3d3767a7f79bab2dc7ed4669f947f",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           6 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "35d50aeaca3571d6818856f0ac2264a0de303bbc552d3b7f56aa9e9542d64f30"
+    },
+    "O0-candidate": {
+      "exe_sha256": "363e50def67d914ac3920d2c383137f847f612ade2c4696f86a7b58a32bd494f",
+      "provider_source_sha256": "6770a4cce303982c552863b45c749638158344de60e6a7c16ef9944ec56369fa",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1  -1.0000000000000000E-004 F\r\n CURRENT_PROVIDER_CASE           6 T           0  -5.7045930697172630E-005 T\r\n",
+      "words_sha256": "c2491346b4faa8ba27bad63c4a866303bad2bdb9c86fda9444df5ad7b7a8d7f9"
+    },
+    "O2-reference": {
+      "exe_sha256": "ab2501d2bef0670ef31a2f41500c4e09a2b43a7688183ea0ab2f19d8a502c83e",
+      "provider_source_sha256": "d2a695d3d4306fc1176739a5821f94f184f3d3767a7f79bab2dc7ed4669f947f",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           6 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "35d50aeaca3571d6818856f0ac2264a0de303bbc552d3b7f56aa9e9542d64f30"
+    },
+    "O2-candidate": {
+      "exe_sha256": "c33be8b99dd7c7c791ab12099ef48acd387b65593d9d5dc08830fd05a26b9c76",
+      "provider_source_sha256": "6770a4cce303982c552863b45c749638158344de60e6a7c16ef9944ec56369fa",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1  -1.0000000000000000E-004 F\r\n CURRENT_PROVIDER_CASE           6 T           0  -5.7045930697172630E-005 T\r\n",
+      "words_sha256": "c2491346b4faa8ba27bad63c4a866303bad2bdb9c86fda9444df5ad7b7a8d7f9"
+    }
+  },
+  "status": "PASS",
+  "positive_vapor_reference_byteexact": true,
+  "O0_O2_candidate_byteexact": true,
+  "native_sources": 13,
+  "full_receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-helsinki-cold-pond-forensic\\condensation-negative-r2\\RECEIPT.json",
+  "full_receipt_sha256": "ed7aac1b92ca076ade7c5883bed0d8be81793cda4a0e67a0289e842913910938",
+  "source_rule": "Only nonnegative outgoing vapor uses evaporation-capacity pretest; unchanged negative incoming vapor is judged by original FULL PW31 supply/E13 gates",
+  "captured_extra_case": "82 maize pointpotential -5.7045930697172630e-5 versus actual liquidout 5.7045930697404886e-5; previous pretest refused before native PW31"
+}

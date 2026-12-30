@@ -1,0 +1,125 @@
+{
+  "scope": "Caller-owned previous successful OUTER T1 as numerical initial guess only. Default/native physical T0, original inventories, SF0, origin key and all E13/E56 gates unchanged. Five changed-forcing fixtures37to15 final Newton iterations; no actual seasonal timing claim. Four poor valid guesses converged without fallback in these fixtures; invalid physical forcing remains refused and cache unpopulated, invalid hints use original T0.",
+  "results": {
+    "O0": {
+      "hint": {
+        "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+        "opt": "O0",
+        "driver": "winter_seed_driver",
+        "source_sha256": {
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+          "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+          "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+          "src/solver/mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+          "src/adapter/mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+          "src/process/mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+          "src/process/mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+          "src/solver/mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+          "src/solver/mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+          "src/adapter/mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+          "tests/b2-native/winter_seed_driver.f90": "7d98b25e5cf106feaba4a43f338a16a17ee3b53abb9e42f711926fadf12e32f5"
+        },
+        "source_image_sha256": "b96328fc9179ef2e33ec6e37cb008da91ece3120fabe14b90650241f4e10f7d8",
+        "status": "PASS",
+        "compile_s": 5.671609800003353,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "native_s": 0.3541975999978604,
+        "returncode": 0,
+        "stdout": "B2_NATIVE_PREVIOUS_HEAT_T1=PASS       37      15       0   1.387778780781446E-17\n",
+        "stderr": "",
+        "binary_sha256": "a4d13477e9de04655b4bc40c9d9600b717f88cf47b92e6953287d89f30725e49"
+      },
+      "default_origin": {
+        "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+        "opt": "O0",
+        "driver": "winter_origin_driver",
+        "source_sha256": {
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+          "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+          "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+          "src/solver/mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+          "src/adapter/mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+          "src/process/mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+          "src/process/mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+          "src/solver/mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+          "src/solver/mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+          "src/adapter/mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+          "tests/b2-native/winter_origin_driver.f90": "1fabadaee0496a07aa35210cd4060d691e6d15bc94ef534769d60ec412975f94"
+        },
+        "source_image_sha256": "ff081ad760fe51897a69d376672cfe30f122be008d9030ce17986a5910b000a1",
+        "status": "PASS",
+        "compile_s": 5.544527099991683,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "native_s": 0.3437490000069374,
+        "returncode": 0,
+        "stdout": " B2_NATIVE_INTERVAL_HEAT_ORIGIN=PASS  -1.0949621679225949E-002   9.9693428265226439E-002  -2.1956253827559938E-010\n",
+        "stderr": "",
+        "binary_sha256": "671161b8b1951bea1085eb4995ae30047535230ab36046062f3cf41d0dcf8f72"
+      }
+    },
+    "O2": {
+      "hint": {
+        "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+        "opt": "O2",
+        "driver": "winter_seed_driver",
+        "source_sha256": {
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+          "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+          "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+          "src/solver/mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+          "src/adapter/mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+          "src/process/mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+          "src/process/mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+          "src/solver/mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+          "src/solver/mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+          "src/adapter/mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+          "tests/b2-native/winter_seed_driver.f90": "7d98b25e5cf106feaba4a43f338a16a17ee3b53abb9e42f711926fadf12e32f5"
+        },
+        "source_image_sha256": "b96328fc9179ef2e33ec6e37cb008da91ece3120fabe14b90650241f4e10f7d8",
+        "status": "PASS",
+        "compile_s": 22.5781152999989,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "native_s": 0.2839504000003217,
+        "returncode": 0,
+        "stdout": "B2_NATIVE_PREVIOUS_HEAT_T1=PASS       37      15       0   1.387778780781446E-17\n",
+        "stderr": "",
+        "binary_sha256": "a7a6df4688c9a2e1dfbb8cef4801fb3a1fff26b3abd75265d49b9ff1db20af16"
+      },
+      "default_origin": {
+        "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+        "opt": "O2",
+        "driver": "winter_origin_driver",
+        "source_sha256": {
+          "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+          "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+          "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+          "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+          "src/solver/mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+          "src/adapter/mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+          "src/process/mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+          "src/process/mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+          "src/solver/mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+          "src/solver/mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+          "src/adapter/mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+          "tests/b2-native/winter_origin_driver.f90": "1fabadaee0496a07aa35210cd4060d691e6d15bc94ef534769d60ec412975f94"
+        },
+        "source_image_sha256": "ff081ad760fe51897a69d376672cfe30f122be008d9030ce17986a5910b000a1",
+        "status": "PASS",
+        "compile_s": 22.595096699995338,
+        "compile_returncode": 0,
+        "compile_stderr": "",
+        "native_s": 0.23030160000780597,
+        "returncode": 0,
+        "stdout": " B2_NATIVE_INTERVAL_HEAT_ORIGIN=PASS  -1.0949621679225949E-002   9.9693428265226439E-002  -2.1956253827559938E-010\n",
+        "stderr": "",
+        "binary_sha256": "6c5b69b9ce397f39acc6d412441c4ce061e1865d3e49c640201599d4a34745d6"
+      }
+    }
+  }
+}

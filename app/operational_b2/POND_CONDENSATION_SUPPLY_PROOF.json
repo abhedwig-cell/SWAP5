@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "CONTROLLED_PROVIDER_WITH_CAPTURED_PORTS_NOT_FIELD_GO",
+  "source_and_receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-helsinki-cold-pond-forensic\\condensation-r1\\RECEIPT.json",
+  "full_receipt_sha256": "ef04184576a67734018e5c8897610ee584f0fb38130f48067e4c0dfe4e02a93c",
+  "positive_vapor_reference_byteexact": true,
+  "O0_O2_candidate_byteexact": true,
+  "native_sources": 13,
+  "actual_port_evidence": "common-condensation-port-trace-native; both accepted-prefix files byteexact to common failed cases",
+  "candidate_runs": {
+    "O0-reference": {
+      "exe_sha256": "b96f619b45dca0a44ce953f3440e30a3f6d62384191152ecabc439d1ac51b81c",
+      "provider_source_sha256": "368a433beff23e1626b1867f22ef5ed46f6eeb8b54f7ac3d77f7617859e3b6e4",
+      "stdout": " CURRENT_PROVIDER_CASE           1 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           2 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "ba7f2cecb902e3f70f2f01f68722b41480f877f367e169f3386df0feb19fa7f0"
+    },
+    "O0-candidate": {
+      "exe_sha256": "0cb462ca8cb5176f37acecb3ef1cef71f103cf58dbc5486f986972b2b91fc0c1",
+      "provider_source_sha256": "d2a695d3d4306fc1176739a5821f94f184f3d3767a7f79bab2dc7ed4669f947f",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "b6b9edccad7052a607d954eb57ef06cd4de0d15f5946182de0f590bcf8ce861c"
+    },
+    "O2-reference": {
+      "exe_sha256": "42f1d0f59f489c64402ec8f31c30f08b5c8bf15221a2ba5ab3daf3844cfc092f",
+      "provider_source_sha256": "368a433beff23e1626b1867f22ef5ed46f6eeb8b54f7ac3d77f7617859e3b6e4",
+      "stdout": " CURRENT_PROVIDER_CASE           1 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           2 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 F           1   0.0000000000000000      F\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "ba7f2cecb902e3f70f2f01f68722b41480f877f367e169f3386df0feb19fa7f0"
+    },
+    "O2-candidate": {
+      "exe_sha256": "b34022181face7ecf3dbd64b43490c684cf8ffacb17cbecbba402073c9b219e6",
+      "provider_source_sha256": "d2a695d3d4306fc1176739a5821f94f184f3d3767a7f79bab2dc7ed4669f947f",
+      "stdout": " CURRENT_PROVIDER_CASE           1 T           0  -6.7951633756134283E-005 T\r\n CURRENT_PROVIDER_CASE           2 T           0  -3.9162094427317692E-005 T\r\n CURRENT_PROVIDER_CASE           3 T           0   1.0000000000000000E-002 T\r\n CURRENT_PROVIDER_CASE           4 T           0  -9.9999999999999694E-311 T\r\n CURRENT_PROVIDER_CASE           5 F           1   0.0000000000000000      F\r\n",
+      "words_sha256": "b6b9edccad7052a607d954eb57ef06cd4de0d15f5946182de0f590bcf8ce861c"
+    }
+  }
+}

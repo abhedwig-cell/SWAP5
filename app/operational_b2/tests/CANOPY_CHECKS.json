@@ -1,0 +1,60 @@
+{
+  "scope": "NATIVE_CANOPY_COMPONENT_ONLY_NOT_FIELD_OR_WHOLE_INTERVAL",
+  "source_sha256": {
+    "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+    "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+    "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+    "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+    "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+    "src/adapter/mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+    "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+    "src/adapter/mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+    "src/process/mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+    "src/process/mod_b2_atmospheric_transfer.f90": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+    "src/process/mod_b2_saturation_vapor.f90": "a719440bb0b0bbfad608f5f37f163bae5d3c81e4062ddb7210d7153de36e8d70",
+    "src/physics/oxygen/mod_bartholomeus_micro.f90": "c66e782e0d416b86701cdf652a7cd970da0a3d865b30adcf4a8c29b15488d36f",
+    "src/physics/oxygen/mod_bartholomeus_microbial.f90": "6520230700a68de8b8371a0a3ab526fc07493284d5e141d23cac343ed1a08e68",
+    "src/physics/oxygen/mod_bartholomeus_soil_diffusivity.f90": "3dd13ebae28f371094021788753d4ea4ff76e6538d15749fc347c04184f7f105",
+    "src/physics/oxygen/mod_bartholomeus_parameter_contract.f90": "0d7ab3b915e5ef15a1b334502034a91417b86fde0e63f122a28ddd2d4f881f6b",
+    "src/physics/oxygen/mod_bartholomeus_temperature.f90": "7afc0e6df26f93160a3b79b10007493a44ca9166e4325974d0bfa40060226b0d",
+    "src/physics/oxygen/mod_bartholomeus_waterfilm.f90": "a4efee774c596782fb2a3ed5281f8cd097fab6d24d10ac0923a8188a43da0986",
+    "src/transaction/mod_transaction_reference.f90": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27",
+    "src/process/mod_soil_temperature_contract.f90": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74",
+    "src/solver/mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+    "src/solver/mod_process_hydraulic_view.f90": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e",
+    "src/process/mod_bartholomeus_runtime_input.f90": "10aef5ceb4286bb487f6ddffd36d2bb993189d5d28ae1f025fa316c1c7fc2925",
+    "src/physics/oxygen/mod_bartholomeus_no_stress_gate.f90": "8f85be1ca4463f0c359cbee384f3fdf3165e8e6342ff5bddc5c574a9b3fed6c4",
+    "src/physics/oxygen/mod_oxygen_macro_zero_depth.f90": "be8b0e6177fc3250eb57afbc05b177b8da52d8a7419bfbd973c127caeff33e22",
+    "src/physics/oxygen/mod_bartholomeus_macro.f90": "972243a4458d2ccf0af744cf1528de88f6636cbc7bbc219f1aa5e25db630b1a5",
+    "src/physics/oxygen/mod_oxygen_scalar_bracket.f90": "605d88261f891788c501a517a734576347eecfe93fd2149ee9f94c8582c31da9",
+    "src/physics/oxygen/mod_bartholomeus_response.f90": "96795171b95083553a6ef7f4ccec95daa31e98c870fc449607264e56c29dd878",
+    "src/physics/oxygen/mod_bartholomeus_profile_response.f90": "28e3e54431c6fd893130c0911cd8d4e0421882b96317705ede2ad946337d7508",
+    "src/physics/oxygen/mod_bartholomeus_response_assembly.f90": "63bf8f2a4e1035c11e77d0a3ebf6fe0464313304f3fb2b54192b4101c60c8345",
+    "src/physics/oxygen/mod_bartholomeus_waterfilm_independent.f90": "504be079f29605e9253c3a94fc7f366721968d76374394c089a6cc66d8b57e9b",
+    "src/physics/oxygen/mod_bartholomeus_waterfilm_provider.f90": "2185688f4436cae62ecc23a5700065d6daa4f1a8996699045d43b322b503188c",
+    "src/physics/oxygen/mod_bartholomeus_factor_provider.f90": "f751585ab275954ad2f3424d769d5a165c0cad9a64f6a9a92e2426e9371cbe4f",
+    "src/process/mod_root_water_uptake_process.f90": "4a2a89214e8d7aa247f58426ad57b0f947afbc5f0dc422ce984b34af14038069",
+    "src/process/mod_root_frost_stress.f90": "391eefc49ab3a2a0539b66bf071a32cbd304c1e51f2d17f24afb0420c68e31a0",
+    "src/process/mod_root_micro_matric_flux_table.f90": "d5d7c6f31cbfeeff017c0cf7d03117a4ee43ec88238335feef2d1a56758b3bed",
+    "src/process/mod_root_micro_de_willigen_process.f90": "93295d148f60a759424829e66ef55fd937d40f9f61461059fb65a3100beccdd2",
+    "src/process/mod_b2_vegetation_root_composition.f90": "78ca7cabbe9a5f2ad6ebdfce83b201ae02b45bbc86bc78eceedc40c397904f8a",
+    "src/process/mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+    "src/process/mod_b2_shared_surface_energy.f90": "1722cfb407e7c97ff6574470770a070913f047d780e8e482f52711dbe86fda30",
+    "app/operational_b2/mod_operational_b2_canopy_closure.f90": "8e3fe24fab15f8c4ba48566250ebfea0ea476b6227d8ab255d139a50c25f0c14",
+    "app/operational_b2/tests/canopy_closure_driver.f90": "38c38bd733f6c9b51135ee00eafc4a20e0057528a952b21d8bfad1bb2a3d7996"
+  },
+  "O0_O2_stdout_exact": true,
+  "native_stdout": "CANOPY_CLOSURE 1    9    8   1.959515014315236E+01   2.426290826296184E-01   0.000000000000000E+00   0.000000000000000E+00  -5.551115123125783E-17  -4.558103682938963E-06   9.119092221382613E-13\nCANOPY_CLOSURE 2    9    8   1.930431314855175E+01   1.000000000000000E+00   0.000000000000000E+00   2.228437613447863E+00   0.000000000000000E+00  -1.256703399121761E-07   1.080054926284099E-11\nCANOPY_CLOSURE 3   10    9   1.807250331532751E+01   2.754660547474330E-01   0.000000000000000E+00   0.000000000000000E+00  -5.551115123125783E-17  -6.913433026056737E-08   4.809555203570442E-13\nCANOPY_CLOSURE 4   10    9  -5.057056351779599E+00   0.000000000000000E+00   1.992722675601693E-01   0.000000000000000E+00   0.000000000000000E+00  -8.451479516224936E-10   6.783802136814620E-12\nCANOPY_CLOSURE 5    3    2   0.000000000000000E+00   1.011998759036821E-01   9.894847981396651E-02   0.000000000000000E+00   0.000000000000000E+00   9.974883141694590E-10   4.784291812359252E-12\n OPERATIONAL_CANOPY_CLOSURE=PASS\n",
+  "runs": {
+    "O0": {
+      "binary_sha256": "97e1f74bdb016df08f4e92bc43c4a15892e0a61e3d1d2dc6367846b45c0d3e8f",
+      "native_wall_s": 2.1017189000267535,
+      "local_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-thermal-O0\\canopy-closure-O0-seed\\receipt.json"
+    },
+    "O2": {
+      "binary_sha256": "af24a10b4a84308688708abd2984edd538a107b3cb47fe98d0a0e25bc8067d5a",
+      "native_wall_s": 0.7438614000275265,
+      "local_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-thermal-O2-r1\\canopy-closure-O2-seed\\receipt.json"
+    }
+  }
+}

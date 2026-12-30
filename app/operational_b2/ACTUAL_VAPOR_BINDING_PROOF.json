@@ -1,0 +1,83 @@
+{
+  "scope": "NATIVE_COMPONENT_ONLY_NOT_FIELD_GO",
+  "donor_build_sha256": "a45d0e58c754a824b759bc1adeeb95d171db5aac37464a5b798b90fd84e2d43f",
+  "generator_sha256": "6f5d5fd3f7622aa5fa600e343164598d3d7ce73d9e1664875a1b99515f884ee6",
+  "runs": [
+    {
+      "optimization": "O0",
+      "mode": "reference",
+      "driver": "legacy",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    },
+    {
+      "optimization": "O0",
+      "mode": "patched",
+      "driver": "legacy",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    },
+    {
+      "optimization": "O0",
+      "mode": "patched",
+      "driver": "actual",
+      "returncode": 0,
+      "stdout_sha256": "7c0e6baa8538e10beffd65de647f69f65c78395f1124369a0a921b006cb1ae9f"
+    },
+    {
+      "optimization": "O0",
+      "mode": "patched",
+      "driver": "observed_cold",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    },
+    {
+      "optimization": "O2",
+      "mode": "reference",
+      "driver": "legacy",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    },
+    {
+      "optimization": "O2",
+      "mode": "patched",
+      "driver": "legacy",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    },
+    {
+      "optimization": "O2",
+      "mode": "patched",
+      "driver": "actual",
+      "returncode": 0,
+      "stdout_sha256": "7c0e6baa8538e10beffd65de647f69f65c78395f1124369a0a921b006cb1ae9f"
+    },
+    {
+      "optimization": "O2",
+      "mode": "patched",
+      "driver": "observed_cold",
+      "returncode": 0,
+      "stdout_sha256": "9641993f787afda1648bc41b82938c2a432c9064afd197c8f2ec5143d76df816"
+    }
+  ],
+  "default_physical_words_exact": {
+    "O0": {
+      "bytes": 600,
+      "sha256": "cad950c1c43a7abe221de4011615826d41f413c2ddb765bbd5f58e300fcdd7c2"
+    },
+    "O2": {
+      "bytes": 600,
+      "sha256": "cad950c1c43a7abe221de4011615826d41f413c2ddb765bbd5f58e300fcdd7c2"
+    }
+  },
+  "actual_words_O0_O2_exact": true,
+  "proof_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-actual-vapor-binding\\r2",
+  "native_source_count": 13,
+  "native_components_only": true,
+  "actual_field_witness": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-cat9c-provider-trace-native\\FINDING.json",
+  "actual_field_replay_receipt_sha256": "1cb854716b3934fe6c116f9227151cf1f65ecd208591a0cfe2dfa7cc8840778c",
+  "cold_exact_zero_endpoint_cases": 9,
+  "existing_native_gates_unchanged": true,
+  "typed_rebuild_required": true,
+  "scope_excludes_signed_condensation_and_finite_mixed_reclassification": true
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "CAPTURED_PUBLIC_NEXT_NATIVE_NO_FIELD_HELPER_O0_O2_FROZEN8B_O2_DEPENDENCIES",
+  "source_sha256": "c903a796b2242dfce320d82db62a38f86386ee5d669b411dc8c912eb2ea0c0f6",
+  "driver_sha256": "219c8be03e1ad380d7d1f19a4fad0c591213430cb644c469989dc38afc1e805e",
+  "old_refusal_receipt_sha256": "0d4c59ba2bfe3d22bacf07b09bfe948bcf3ab99dee776b61e33fd4572cf81e0d",
+  "unchanged_readonly_objects": {
+    "mod_phase_energy13": "a246a8a1a90d07862245d2adfb7c4dbd06d3d1fb218b3ab048c4e0a06e2155b1",
+    "mod_pure_water_phase31": "26e56e356fb260a2554dabdcc2a30b6084784854c45cd4d487215f7c1d4a1620",
+    "mod_b2_surface_phase_pool": "fc9296c57278c5ab8cdcc10a91273a93422ad129a7f1787c9de7c6f82b9a4cf7",
+    "mod_b2_canopy_interval": "8b0012c4e0a2ef2cf52adfa25c6111eba8fdc51fcefc6b1df4b77bc97787f0e5",
+    "mod_b2_phase_canopy": "35ace4f0ad001fe5fb44813857bf14e6024100202ed8e4ea279653ed1f1df511",
+    "mod_b2_phase_trial_bounds": "73478d5c94e1fe877af3cb86aeb6df74928610a4be76ffc45f4f9febb02b98cf",
+    "mod_b2_phase_coordinate": "ac9959083c62ef820b9edd156cd487ae80ea284b5677a705613037d226f99630",
+    "mod_b2_air_condensate_export": "4b7c12a649b281df0ff7a5013b22a493333c06ef64149ca61518b52099507822",
+    "mod_b2_zero_end_phase_throughflow": "b76cc53cdd84a00265a06b326dc0b23e9d7363ce60699b2c3e1eeb07cd156450",
+    "mod_b2_canopy_capacity_release": "7fcfd3708cdffe344f5b983ccd1cf03034fcbc89d0a0df7c8255e3913ac14265",
+    "mod_operational_b2_ground_pond": "ce8303e6cd2e42f4ec48eecf99f5d1f5aed4d0bcf1e467dca2b9947e1939e866",
+    "mod_restricted_surface_evaporation": "7abcf41701c7e890aae8e18c87955e94932b67088269b594f517d9cf7e456499",
+    "mod_operational_b2_wet_callback": "e615da8f5b14b7ab4e28fcb7482045f50f52fbb0545d8671d2753ba8b26b35af",
+    "mod_operational_b2_ground_callback": "890264c7ba455d4a40f7fd75d5d473747b9de542c14073832c0503cfdd218965"
+  },
+  "checks": {
+    "O0": {
+      "returncode": 0,
+      "stdout_sha256": "103acd59e6b22ba5d26eb60effcf79d73357520a594104f122c0f277a946869e",
+      "exe_sha256": "e8f00f2a2491d32cebd9f01e788a037675e6c06f2b25d52795199f9932af1522"
+    },
+    "O2": {
+      "returncode": 0,
+      "stdout_sha256": "103acd59e6b22ba5d26eb60effcf79d73357520a594104f122c0f277a946869e",
+      "exe_sha256": "7fc5bcf06f3c020676158c2542f29a78d0045d22869e83967041323261a4fae5"
+    }
+  },
+  "stdout_wordexact": true,
+  "controls": [
+    "exact captured NEXT TF and native phase/E13/runoff0/inf0/canonicalGP0",
+    "4 normal bound words + M1/in/out/transfer/E13u1 words",
+    "positive materialL1e-310 source+endpoint preserved",
+    "negative input refused",
+    "NaN input refused",
+    "genuine finite huge+huge overflow refused under ffpe-trap"
+  ],
+  "protected_proof": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\wet8b-pond-bound-correction-proof\\r2",
+  "full_receipt_sha256": "e095435d6c81e3d91bc715a71651344af630b730d57c2379d7bcf4292d2e4b85",
+  "status": "PASS",
+  "scope_note": "Helper/driver O0/O2;13 linked native dependencies remain exact frozen8b O2. No field or population admission."
+}

@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_CAPTURED_NATIVE_INIT_ONLY_NO_FIELD_GO",
+  "actual_field_GO": false,
+  "source_sha256": {
+    "rwu_flow_precision_patch.py": "d547f1a1a6ba126fe967996f2c55ec34ffaf4b2ce2b335817da2638b466550f5",
+    "rwu_flow_precision_driver.f90": "ace2e414c4f07dcf88f259e55fa3341b2508ad42059bc21956f258df84e85105",
+    "rwu_flow_precision_run.py": "18889870615fd838459a0140c121450f3dd293c4c0975abd01970fc0a8fc8756",
+    "RWU_FLOW_PRECISION_INTERFACE.md": "81453394daa3ce118a97faace1691a8dc84653a58db034e44ee545714a4c0135",
+    "rwu_precision_snapshot_build.py": "3a3c543b283a20a64a1e99aaba86c3932e567ee06a6d289a50ecd11552ff3a23",
+    "rwu_precision_snapshot_run.py": "a0509f611b954ba26a5d7c9b7725b4fd7c9971ced2f97f2b2503c22ccc4ee73c"
+  },
+  "raw_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\native-rwu-flow-precision-component-proof\\RECEIPT.json",
+  "raw_receipt_sha256": "666816aa14d7befd2fd9628117b2125de742f66d53afcc33ea28ae1241df44e4",
+  "snapshot_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\kalm12ed-rwu-precision-snapshot-native\\RECEIPT.json",
+  "snapshot_receipt_sha256": "0dac49d0ad9880b0edbd4caa949408385b7561da7509f5e0875ae41e3f7ffb76",
+  "snapshot_used_recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\kalm12ed-rwu-precision-snapshot-native\\BUILD_SCRIPT_USED.py",
+  "snapshot_used_recipe_sha256": "42ec6d122e71591aa74ee792ab6f61d5a9be41e362283017a8a90b3b82e0eefb",
+  "snapshot_table_scope": {
+    "declared_shape": [
+      801,
+      6,
+      801,
+      6
+    ],
+    "valid_defined_rows": 431,
+    "valid_layer_columns": 6,
+    "discarded_out_of_shape_diagnostic_columns": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "no_ignored_physical_inputs": true
+  },
+  "initial_harness_negative": {
+    "message": "AssertionError: captured immutable native inputs differ",
+    "native_component_started": false,
+    "cause": "strict comparison included out-of-shape K diagnostic columns7..18; only declared6 layers now consumed"
+  },
+  "effective_numerical_stop": 1e-10,
+  "Tol_2_deck_MY_TOLX_Ntrial_RateSmall_Alpha_unchanged": true,
+  "dual_units": "endpoint flow cm/day; Brent pressure cm; no flow guarantee inferred from pressure stop",
+  "scope_limitations": [
+    "actualiMicro1 endpoint1 and Brent; endpoint2/iMicro2 source-only",
+    "native third check FALSE retained; caller first2 unchanged",
+    "no chronological field crossing or runtime claim"
+  ],
+  "paired": {
+    "O0": {
+      "old_actual_pair_wordexact": true,
+      "old_total_cmd": [
+        0.0,
+        1.0000000654850308e-06
+      ],
+      "new_total_cmd": [
+        9.99999973636593e-07,
+        1.0000000654850308e-06
+      ],
+      "new_native_fxp_cmd": [
+        -5.214165416708022e-17,
+        -2.8445060434693914e-17
+      ],
+      "new_heat_W_m2": [
+        7.1930062523324204e-06,
+        7.193006912998826e-06
+      ],
+      "old_heat_jump_W_m2": 7.193006912998826e-06,
+      "new_heat_jump_W_m2": 6.606664059889147e-13,
+      "new_actual_flow_jump_cmd": 9.18484377638619e-14,
+      "potential_flow_jump_cmd": 9.182474138188775e-14,
+      "OFF_payload_byteexact": true,
+      "OFF_payload_sha256": "6d93c9f82ad4b39d05085eceac872c2ee9d9c0f6c3e9435d9dbaa755773a656b",
+      "refined_ON_payload_sha256": "2c816c53af35b2cb0ef017ec0564ea61d1c5a84ac65499ab6c461e01399c9231",
+      "ordinary_root": "NORMAL_NATIVE_ROOT   9.9993082255586535E-002  0.72807473344276619                3  -3.1918911957973251E-016 T T T",
+      "tiny_original_branch_unchanged": true,
+      "selected_xp_last_myFun_exact": true
+    },
+    "O2": {
+      "old_actual_pair_wordexact": true,
+      "old_total_cmd": [
+        0.0,
+        1.0000000654850308e-06
+      ],
+      "new_total_cmd": [
+        9.99999973636593e-07,
+        1.0000000654850308e-06
+      ],
+      "new_native_fxp_cmd": [
+        -5.214165416708022e-17,
+        -2.8445060434693914e-17
+      ],
+      "new_heat_W_m2": [
+        7.1930062523324204e-06,
+        7.193006912998826e-06
+      ],
+      "old_heat_jump_W_m2": 7.193006912998826e-06,
+      "new_heat_jump_W_m2": 6.606664059889147e-13,
+      "new_actual_flow_jump_cmd": 9.18484377638619e-14,
+      "potential_flow_jump_cmd": 9.182474138188775e-14,
+      "OFF_payload_byteexact": true,
+      "OFF_payload_sha256": "6d93c9f82ad4b39d05085eceac872c2ee9d9c0f6c3e9435d9dbaa755773a656b",
+      "refined_ON_payload_sha256": "2c816c53af35b2cb0ef017ec0564ea61d1c5a84ac65499ab6c461e01399c9231",
+      "ordinary_root": "NORMAL_NATIVE_ROOT   9.9993082255586535E-002  0.72807473344276619                3  -3.1918911957973251E-016 T T T",
+      "tiny_original_branch_unchanged": true,
+      "selected_xp_last_myFun_exact": true
+    }
+  }
+}

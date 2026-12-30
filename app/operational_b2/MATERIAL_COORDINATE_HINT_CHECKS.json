@@ -1,0 +1,65 @@
+{
+  "scope": "NATIVE_COMPONENT_ONLY_NOT_FIELD_OR_POPULATION_GO",
+  "status": "PASS_O0_O2",
+  "generator_commit": "d6d4550cc65",
+  "api": "request%operational_material_coordinate_hint FALSE default; patch_shared after wet/ground before shared_probe/quasi/cache/profile; patch_ground resets scalar SEARCH; ALL dependent objects rebuilt",
+  "checks": [
+    "default captured physical and previous-seed metadata bytes exact reference/candidate within each optimization",
+    "TRUE with no initial_guess delegates original FALSE route; words exact",
+    "explicit mixed CURRENT wet/ground mode2 seed words honored; FALSE legacy reseeds instead",
+    "produced native previous hint accepted on copied CURRENT contexts; original modes remain0",
+    "invalid produced flag falls back with unchanged ordinary temperature words",
+    "mode0 ambiguity and NaN explicit hints refuse before material evaluation",
+    "native mixed and positive1e-310 phase stocks preserved; private metadata packing not admitted as surface",
+    "unknown chart and nonfinite metadata refuse; CURRENT inventory identity retained",
+    "private numerical probe path exercised; mandatory full checks match"
+  ],
+  "runs": [
+    {
+      "opt": "O0",
+      "variant": "reference",
+      "returncode": 0,
+      "physical_bytes": 9068,
+      "physical_sha256": "1fb295c5569229f1b688a3cb63d953e0e6c42a135150e59a81c3fe51f6ff3086",
+      "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\material-coordinate-hint\\final-probe-r2\\O0-reference\\receipt.json",
+      "receipt_sha256": "c587ad199e50a33d18a34f6f6a6b4f209f3f32cc2f590c3692ed04c7bf06ca62"
+    },
+    {
+      "opt": "O0",
+      "variant": "candidate",
+      "returncode": 0,
+      "physical_bytes": 9068,
+      "physical_sha256": "1fb295c5569229f1b688a3cb63d953e0e6c42a135150e59a81c3fe51f6ff3086",
+      "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\material-coordinate-hint\\final-probe-r2\\O0-candidate\\receipt.json",
+      "receipt_sha256": "87b3a7405f047f4c4c9fe10b62f3696feb549e34a469b2ac00614b28883f4662"
+    },
+    {
+      "opt": "O2",
+      "variant": "reference",
+      "returncode": 0,
+      "physical_bytes": 9068,
+      "physical_sha256": "26a60105e5570638e27b2ce2598c45e411a59da39b21a96af98f8f5264588e99",
+      "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\material-coordinate-hint\\final-probe-r2\\O2-reference\\receipt.json",
+      "receipt_sha256": "978ad843e85fac1fdacfa362cc6f80467f684bd75b6a9fa79fb668a1384d35d4"
+    },
+    {
+      "opt": "O2",
+      "variant": "candidate",
+      "returncode": 0,
+      "physical_bytes": 9068,
+      "physical_sha256": "26a60105e5570638e27b2ce2598c45e411a59da39b21a96af98f8f5264588e99",
+      "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\material-coordinate-hint\\final-probe-r2\\O2-candidate\\receipt.json",
+      "receipt_sha256": "e54475aedb917b05f0f51ce4b6c3048df0aa1642a884c49848ae7f76c77686d6"
+    }
+  ],
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\material-coordinate-hint\\final-probe-r2\\CHECKS.json",
+    "sha256": "16201da36d32c11cd53280eb46d47c509c57a6e4b213632e23fbec63adab1475"
+  },
+  "source_sha256": {
+    "app\\operational_b2\\material_coordinate_hint_patch.py": "8287705f96aac0cf9d705403b14f45eb1ae63d53c2df4d57319798e7d9059c61",
+    "app\\operational_b2\\tests\\material_coordinate_hint_run.py": "10e95a52c3a9ebff356127c0f653e54c8905178e79b7a745a0de1322627503cb",
+    "app\\operational_b2\\tests\\material_coordinate_hint_cases.inc": "2684db463fc780c7831e7325c6c6e4cd09502539fbd1811b05feec6198a15d82",
+    "app\\operational_b2\\MATERIAL_COORDINATE_HINT_INTERFACE.md": "7c21141b7e38e7e4a60e3d1bfa42e1201f037dc417b21b00665902c9b8811293"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "NATIVE_COMPONENT_ONLY_NOT_FIELD_OR_POPULATION_GO",
+  "status": "PASS_O0_O2",
+  "donor": "Exact original2a4347fc701 frozen GNU postimages; all43 component dependencies rebuilt independently O0/O2",
+  "phase_event": "READ_ONLY bb0a9793696 prerequisite, unchanged native gates",
+  "paths": [
+    "cold SAT dry1 reason9 -> CURRENT encoded CLEAR dry1, attempt11",
+    "cold SAT dry2 reason7 -> CURRENT encoded SAT dry1 reason9 -> CURRENT encoded CLEAR dry1, attempt12"
+  ],
+  "bounds": "At most two regime transitions; cold dry child disables opposite/saturated; CLEAR child disables CLEAR/saturated; dry1 cannot re-enter dry2 retry",
+  "preserved": "2100 captured normal warm/cold/previous-hint physical and metadata bytes EXACT all four runs; warm helper block remains literal",
+  "material_hint_integration": "Supports frozen previous-J and companion profile module; default body literal; current numerical Jacobian copied only, no physical providers/stocks",
+  "runs": [
+    {
+      "opt": "O0",
+      "variant": "reference",
+      "returncode": 0,
+      "targets": [
+        " COLD_WRONG_GRAPH           1 F           3           9           1  -5.4781385097536353       -5.4781385097536353       -5.5265673180784578       -5.4781385097536255     ",
+        " COLD_WRONG_GRAPH           2 F           3           7           1  -3.2727582824014827       -2.9927506067520673       -4.0222356297729611       -4.1156413168068200     "
+      ],
+      "normal_sha256": "efa35f30f9688d766869df852413c9ff8e48dde2f0718f88f50f82e982fb8589",
+      "normal_bytes": 2100
+    },
+    {
+      "opt": "O0",
+      "variant": "candidate",
+      "returncode": 0,
+      "targets": [
+        " COLD_WRONG_GRAPH           1 T           0           0          11  -3.5324459381122990       -3.5324459381122990       -5.5266645125564118       -3.5324459381122990     ",
+        " COLD_WRONG_GRAPH           2 T           0           0          12  -3.3104969153245580       -2.0162698446016498       -3.9723997226062262       -2.6125424696205988     "
+      ],
+      "normal_sha256": "efa35f30f9688d766869df852413c9ff8e48dde2f0718f88f50f82e982fb8589",
+      "normal_bytes": 2100
+    },
+    {
+      "opt": "O2",
+      "variant": "reference",
+      "returncode": 0,
+      "targets": [
+        " COLD_WRONG_GRAPH           1 F           3           9           1  -5.4781385097536353       -5.4781385097536353       -5.5265673180784578       -5.4781385097536255     ",
+        " COLD_WRONG_GRAPH           2 F           3           7           1  -3.2727582824014827       -2.9927506067520673       -4.0222356297729611       -4.1156413168068200     "
+      ],
+      "normal_sha256": "efa35f30f9688d766869df852413c9ff8e48dde2f0718f88f50f82e982fb8589",
+      "normal_bytes": 2100
+    },
+    {
+      "opt": "O2",
+      "variant": "candidate",
+      "returncode": 0,
+      "targets": [
+        " COLD_WRONG_GRAPH           1 T           0           0          11  -3.5324459381122990       -3.5324459381122990       -5.5266645125564118       -3.5324459381122990     ",
+        " COLD_WRONG_GRAPH           2 T           0           0          12  -3.3104969153245580       -2.0162698446016498       -3.9723997226062262       -2.6125424696205988     "
+      ],
+      "normal_sha256": "efa35f30f9688d766869df852413c9ff8e48dde2f0718f88f50f82e982fb8589",
+      "normal_bytes": 2100
+    }
+  ],
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\cold-composed-2a\\component-final\\CHECKS.json",
+    "sha256": "0a8bb43bc2b6385d4d18ea0a52520c79b4055de40a8c9de42cd5487de4dd5c27"
+  },
+  "source_sha256": {
+    "app\\operational_b2\\material_coordinate_hint_patch.py": "6880f1b2b85205c9b71f005802d5805428ade6f06d136fcd9a1dfa73dadc231a",
+    "app\\operational_b2\\cold_air_branch_retry_patch.py": "1cc9af57df0195ab170c5902c037d61361b7549fa40557eaacb45974d5a78bb7",
+    "app\\operational_b2\\cold_dry_air_retry_patch.py": "31a7a36050a731debf724f4a7e99aea5a1ec7501385172cff98576545888e1a6",
+    "app\\operational_b2\\tests\\cold_dry_air_driver.f90": "7d39d5629fccbe633876cab04e2712e0831d0060fef230cd5eecbf631e5bb720",
+    "app\\operational_b2\\tests\\cold_dry_air_run.py": "24c3fd0b90b8e72ca3612fc89c2e1f3beb4174bb65a1088cbdf8a9b490682fe4",
+    "app\\operational_b2\\tests\\build_cold_dry_air_candidate.py": "98f818954ed3def1210ecd7ac20bfa3966346bfe528adbd2b06b57605e6cb42c"
+  }
+}

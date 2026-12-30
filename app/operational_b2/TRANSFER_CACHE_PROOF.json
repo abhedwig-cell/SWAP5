@@ -1,0 +1,77 @@
+{
+  "scope": "ADDITIVE_LOCAL_NATIVE_TRANSFER_CACHE_COMPONENT_ONLY",
+  "native_owner_sha256": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+  "native_owner_LF_sha256": "9a5cfcd9d3f7c2640f90acabe52b468ff63c993a6b324c5bcbf35770c1bce4c1",
+  "source_sha256": {
+    "mod_operational_b2_transfer_cache.f90": "6f51ac6cec9ed88b9561c7a21e22e6b4594f0971d111522491935fd38cc043cc",
+    "transfer_cache_patch.py": "804c0cfaeeb5e53965494e5e1a69586ebd040cabf04a854d3aa6fc2fa2a04168",
+    "transfer_cache_driver.f90": "2052990df0cc2bde8af38dfb41a671b37af171123daeb3fc3f5b8c1cdbe82eea"
+  },
+  "full_output_words": {
+    "real64": 21,
+    "integer": 2,
+    "logical": 7
+  },
+  "O0_O2_full_result_words_and_stdout_exact": true,
+  "retained_real_public_requests": {
+    "input": "tests/b2-native/transfer_geometry_actual.in",
+    "input_sha256": "ce1bb1e2b9ff62cefbe459a9cee6edb44aa4b24d4497d8e12679dbcfb9ae70d3",
+    "provenance_sha256": "8676bf3b49c4f73a5ed6af027b916fb7af9fd8c7f698a46b2d3f00be7722e68d",
+    "records": 14,
+    "queries": 56,
+    "hits": 42,
+    "query_native_calls": 14,
+    "constructor_native_calls": 14,
+    "reference_oracle_calls_outside_cache": 56
+  },
+  "repeated_component": {
+    "queries": 60,
+    "hits": 44,
+    "query_native_calls": 16,
+    "constructor_native_calls": 4,
+    "reference_oracle_calls_outside_cache": 60
+  },
+  "results": {
+    "O0": {
+      "exe_sha256": "a8a92099459c68aaa3ba4fbb11e09bb4a546f4490d107776a7365e12db89f1bc",
+      "stdout_sha256": "588f4e7e5805d05871e703df6b7d94d083e27b91af9141d8bc93bb35bea90436",
+      "wall_seconds": 0.1957344000111334,
+      "driver_sha256": "2052990df0cc2bde8af38dfb41a671b37af171123daeb3fc3f5b8c1cdbe82eea",
+      "input_sha256": "ce1bb1e2b9ff62cefbe459a9cee6edb44aa4b24d4497d8e12679dbcfb9ae70d3"
+    },
+    "O2": {
+      "exe_sha256": "785bf40d164b9f3804357a7c6cb0fd9af77e25efb2ea1d1c9f9bc8f53afb63d9",
+      "stdout_sha256": "588f4e7e5805d05871e703df6b7d94d083e27b91af9141d8bc93bb35bea90436",
+      "wall_seconds": 0.11753580000367947,
+      "driver_sha256": "2052990df0cc2bde8af38dfb41a671b37af171123daeb3fc3f5b8c1cdbe82eea",
+      "input_sha256": "ce1bb1e2b9ff62cefbe459a9cee6edb44aa4b24d4497d8e12679dbcfb9ae70d3"
+    }
+  },
+  "guards": [
+    "unprepared",
+    "paired_geometry",
+    "unpaired_geometry",
+    "bare",
+    "owned_parameter_ref_geometry_copy",
+    "stale_geometry",
+    "unprepared_geometry",
+    "invalid_fixed_parameters",
+    "NaN_never_cached",
+    "negative_zero_distinct_both_keys",
+    "subnormal_query",
+    "ring_eviction"
+  ],
+  "generator_refusals": [
+    "unknown_owner",
+    "overwrite",
+    "outside_root",
+    "Git_worktree"
+  ],
+  "frozen_generator_location_independent": true,
+  "raw_protected_receipt_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-cache-proof",
+  "native_owner_unchanged": true,
+  "Shared_evaluate_probe_changed_by_this_task": false,
+  "full_model_integrated": false,
+  "whole_model_speed_claim": false,
+  "population_GO": false
+}

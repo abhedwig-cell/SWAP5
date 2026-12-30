@@ -1,0 +1,49 @@
+{
+  "scope": "Additive caller-owned prior cache. Focused native exact parity/stale rejection only; actual execution speed and seasonal integration must be measured separately. Initial changed-theta1 test correctly hit native closed-gas caloric refusal; final test asserts that same cached/reference refusal, not an accepted gas exchange.",
+  "results": {
+    "O0": {
+      "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+      "opt": "O0",
+      "driver": "pg62_prepared_driver",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+        "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+        "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+        "tests/b2-native/pg62_prepared_driver.f90": "8cf263cccbebacb1240146549d42e7fd37c2128776343939baff32f630d14e62"
+      },
+      "source_image_sha256": "7557d459abd345546dec2dcda693435729acdc72ff3414a78d55533988234de8",
+      "status": "PASS",
+      "compile_s": 3.38942040000984,
+      "compile_returncode": 0,
+      "compile_stderr": "",
+      "native_s": 0.2641957000014372,
+      "returncode": 0,
+      "stdout": "B2_NATIVE_PREPARED_PG62_PARITY_STALE=PASS\nCPU_REFERENCE_PREPARED    3.125000000000000E-02   0.000000000000000E+00\n",
+      "stderr": "",
+      "binary_sha256": "370f0fb5a7cd5e4003bf66ce042bd9ee8afbb596df2b1094ea66c30f5e97b8e2"
+    },
+    "O2": {
+      "qualification": "EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION",
+      "opt": "O2",
+      "driver": "pg62_prepared_driver",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+        "src/process/mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+        "src/process/mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+        "tests/b2-native/pg62_prepared_driver.f90": "8cf263cccbebacb1240146549d42e7fd37c2128776343939baff32f630d14e62"
+      },
+      "source_image_sha256": "7557d459abd345546dec2dcda693435729acdc72ff3414a78d55533988234de8",
+      "status": "PASS",
+      "compile_s": 15.828539199996158,
+      "compile_returncode": 0,
+      "compile_stderr": "",
+      "native_s": 0.23031769999943208,
+      "returncode": 0,
+      "stdout": "B2_NATIVE_PREPARED_PG62_PARITY_STALE=PASS\nCPU_REFERENCE_PREPARED    3.125000000000000E-02   0.000000000000000E+00\n",
+      "stderr": "",
+      "binary_sha256": "ed862f65e988051b0f2c2168551bcd8ce5e36c2f7241623e904fa02b256ff447"
+    }
+  }
+}

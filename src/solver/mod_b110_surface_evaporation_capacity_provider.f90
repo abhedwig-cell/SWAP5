@@ -25,6 +25,8 @@ module mod_b110_surface_evaporation_capacity_provider
   end type b110_surface_evaporation_capacity_provider_t
 
   public :: bind_b110_surface_evaporation_capacity_provider
+  ! Common stateless mean for explicit native application link adapters.
+  public :: restricted_b110_surface_hcomean
 
 contains
 

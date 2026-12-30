@@ -1,0 +1,64 @@
+{
+  "schema": "HELS752_NATIVE_MIXED_GROUND_ENDPOINT_COMPONENT_V1",
+  "status": "PASS",
+  "scope": "CAPTURED_HELS752_FIXED_GROUND_MIXED_CHART_COMPONENT_NOT_GLOBAL_ROOT_OR_FIELD_GO",
+  "source_files": {
+    "hels_mixed_endpoint_driver.f90": "65fcec6757f90dd00ce91c8f9ae3a9e40d164e41ee6f262454e938b6abd12253",
+    "hels_mixed_endpoint_run.py": "fd7b2d4378afa877a6fdcbbe5aebd14fed59c1195dce78fd4d8a990ece55e286",
+    "HELS_MIXED_ENDPOINT_COMPONENT.md": "72f8191d77852ae0aeaccf5d8f7ffecce22c338ff899128aec39594549c09e58"
+  },
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\hels752-mixed-endpoint-native-component\\RECEIPT.json",
+    "sha256": "1611bc7922939dff8b810466495b0e4928e5524b70ec3d75793badcfbf634466"
+  },
+  "actual_atmospheric_observer": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\hels-cat752-pivot-trace-native\\RECEIPT.json",
+    "sha256": "d1f82fcdbecb2bf5a63a3b848179e3f848e95098d8ba52fa571538c6cd3ca541",
+    "all271_other_objects_and_accepted_csvs_exact": true
+  },
+  "base_source_ref": "75251765453ffcb4e8cb7d9921934d876ffdc88a",
+  "base_exe_sha256": "ef9992e37f9a5d31a2af4627c6ecd2b4fc6b35bc1aa278b9abf4e9c929ba7422",
+  "native_sources": {
+    "mod_phase_energy13": "88bf03caea1ec716c1ad6347e33ccca540cf3f2de95b28e586724d988bee14bb",
+    "mod_pure_water_phase31": "a454311826cdd3ba9a1d5e4fcf4518176b730cc56a380b563078911d6baf6e55",
+    "mod_b2_surface_phase_pool": "77b7cad43fd4b7ca7ca926802ffdc6825048599c35cd0e102aa20c564882f9b1",
+    "mod_b2_canopy_capacity_release": "2b51851e2fa99a75b45d8f713f66c491ace02b515e923386d2e343e943b2f49f",
+    "mod_operational_b2_ground_pond": "c903a796b2242dfce320d82db62a38f86386ee5d669b411dc8c912eb2ea0c0f6",
+    "mod_b2_phase_trial_bounds": "b53c7ee109728f5502fc687ff58244098fead2c3a63349e51b0dea936adb3ad3",
+    "mod_b2_phase_coordinate": "a1b1c2d88f663a3b7453220982ab51bb81f2b347b4f6c1cbe75f56bae44dab27",
+    "mod_b2_air_condensate_export": "0fc878a5fecc5c85416ef2a67a22345b8b5add4748d393cad206ffc8f6a8b5a6"
+  },
+  "variants": {
+    "O0": {
+      "returncode": 0,
+      "exe_sha256": "d183e926c44d6733dca2f1d655e94b994e1b63181dfeaf22594c725bea9a5f06",
+      "stdout_sha256": "16606eb602ffb3bd6e21466bf88a129bba4cf86eead68b9fc995e3c5668f67eb",
+      "physical_sha256": "8320455c6372d5fc1741e4a27d5eab3ffe496fde3416acf13f6e3b459a424479"
+    },
+    "O2": {
+      "returncode": 0,
+      "exe_sha256": "ec48729d40262eb13b8e8e986c95701eca038b097599ea313aa55be42b6474dd",
+      "stdout_sha256": "16606eb602ffb3bd6e21466bf88a129bba4cf86eead68b9fc995e3c5668f67eb",
+      "physical_sha256": "8320455c6372d5fc1741e4a27d5eab3ffe496fde3416acf13f6e3b459a424479"
+    }
+  },
+  "physical_and_stdout_wordexact": true,
+  "captured_half_ice_heat_word_exact": -2.4240145241980035e-08,
+  "native_liquid_endpoint_heat_j_m2": -2.2737698396703634e-08,
+  "native_ice_endpoint_heat_j_m2": -2.5742592087256434e-08,
+  "mixed_chart_heat_span_j_m2": 3.0048936905528003e-09,
+  "fixed_ground_row_span_w_m2": 2.0867317276071355e-11,
+  "fixed_ground_row_endpoint_w_m2": [
+    1131.4125381524232,
+    1131.412538152444
+  ],
+  "represented_central_fd_derivative": 0.0,
+  "positive_deposition_mm": 9.008015140454464e-15,
+  "limits": [
+    "fixed CURRENT mixed ground chart only; no global atmospheric root absence",
+    "no complete field/campaign success",
+    "native residual identity used only for diagnostic row reconstruction",
+    "liquid/ice/deposition and native tiny positive liquid remainder retained, no floor",
+    "numerical inverse chart search is a proposal only, not implemented in this proof"
+  ]
+}

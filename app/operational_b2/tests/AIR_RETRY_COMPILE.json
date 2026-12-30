@@ -1,0 +1,43 @@
+{
+  "scope": "AIR_RETRY_COMPILE_ONLY_NOT_NATIVE_POINT_RECOVERY",
+  "original_source_sha256": "d891ffa4adbd6a816acf5c5f9b8285773efdbf2e583657901e019308073f3a49",
+  "patched_source_sha256": "03fc504a8349034b87a773d0cc33b32045343421ef82aaa1d69695aba266c405",
+  "dry_generator_sha256": "5792891abf451a5db74b473d02c3099bedce472a3df95b4ef438554617261f87",
+  "air_generator_sha256": "de2381624d200c05ad1d0867a3152480418018b6623db09eaf357e5e8a1b59ca",
+  "variants": [
+    {
+      "optimization": "O0",
+      "returncode": 0,
+      "stderr": "",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O0",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-current-trial-hint-O2\\gnu",
+        "-JC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2",
+        "-c",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm_dry_air_shared.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\air-O0.o"
+      ]
+    },
+    {
+      "optimization": "O2",
+      "returncode": 0,
+      "stderr": "",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O2",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-current-trial-hint-O2\\gnu",
+        "-JC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2",
+        "-c",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm_dry_air_shared.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\air-O2.o"
+      ]
+    }
+  ]
+}

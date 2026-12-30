@@ -1,0 +1,39 @@
+{
+  "scope": "ACTUAL_APP_ACCEPTANCE_GUARD_ONLY_NOT_FIELD_GO",
+  "donor_build_sha256": "c1b8c5c148ff64d38daaee42be0046ea76749ff75435f1584b05ecff3bf613a8",
+  "sources": {
+    "mod_operational_b2_boundary.f90": "37cb7146e839a3ab9bc549d60937c33497fa1a41d28d971fc277f8e6058b746b",
+    "native_daily_dispatch.f90": "b7d061003932b811fd236007a1eff65e874cc1569045304ca0a47840c8b93f05",
+    "native_dispatch.f90": "cee76c5878efab64137a63cf80e744bf5a24a3a966a210be6cfac309def586e0",
+    "mod_operational_b2_ground_callback.f90": "d2a695d3d4306fc1176739a5821f94f184f3d3767a7f79bab2dc7ed4669f947f"
+  },
+  "runs": {
+    "O0-water": {
+      "returncode": 1,
+      "exe_sha256": "f6bcf99fd7385164fe25f32d18883e57193f558580b044f728e5e7b2ef9f1ddc",
+      "expected_native_guard": "unadmitted NEXT proposal cannot accept water",
+      "no_native_state_or_output_created": true
+    },
+    "O0-material": {
+      "returncode": 1,
+      "exe_sha256": "f6bcf99fd7385164fe25f32d18883e57193f558580b044f728e5e7b2ef9f1ddc",
+      "expected_native_guard": "unadmitted NEXT proposal cannot commit material",
+      "no_native_state_or_output_created": true
+    },
+    "O2-water": {
+      "returncode": 1,
+      "exe_sha256": "103f10056830f975160e8cda86e2381af44287123c49a54ae54ac5eca98c107b",
+      "expected_native_guard": "unadmitted NEXT proposal cannot accept water",
+      "no_native_state_or_output_created": true
+    },
+    "O2-material": {
+      "returncode": 1,
+      "exe_sha256": "103f10056830f975160e8cda86e2381af44287123c49a54ae54ac5eca98c107b",
+      "expected_native_guard": "unadmitted NEXT proposal cannot commit material",
+      "no_native_state_or_output_created": true
+    }
+  },
+  "status": "PASS",
+  "full_receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-helsinki-cold-pond-forensic\\next-guards-r1\\RECEIPT.json",
+  "full_receipt_sha256": "8b22e42fff1dbb3003dfaaff3a0c8b68b12292187ceb53549f039aff59558a92"
+}

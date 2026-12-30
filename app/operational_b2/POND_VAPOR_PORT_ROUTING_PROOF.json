@@ -1,0 +1,16 @@
+{
+  "scope": "EXACT_EXTRACTED_NATIVE_BOUNDTOP_ROUTING_BLOCK_NOT_FULL_FIELD_GO",
+  "receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare-phase-entry-trace-native\\three-way-routing-r1\\RECEIPT.json",
+  "receipt_sha256": "6b1f50d83b53b2f27054d064d83a25f1280b7b12da56be77eba17579d1264b72",
+  "source_test": "tests/ground_vapor_ports_run.py",
+  "status": "PASS",
+  "O0_O2_words_exact": true,
+  "OFF_original_block_words_exact": true,
+  "limitations": [
+    "No full native trajectory or connected warm-composition admission tested by this routing component.",
+    "Whole-image original OFF proof remains mandatory before field launch."
+  ],
+  "native_owner_receipt_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare-phase-entry-trace-native\\three-way-owner-r1\\RECEIPT.json",
+  "native_owner_receipt_sha256": "7cec5eb5b0671dc544fdd55a98b43049a19bdefa19d8269558936afee5e20466",
+  "native_owner_scope": "Existing native PW31/E13 owner suite plus source-substitution negative; O0/O2 nonzero words exact, 18 signed-zero-byte differences retained."
+}

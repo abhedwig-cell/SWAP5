@@ -1,5 +1,5 @@
 module mod_root_micro_de_willigen_process
-  use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: iso_fortran_env, only: real64, int64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_root_micro_matric_flux_table, only: micro_matric_flux_table_t, evaluate_micro_matric_flux_table, MICRO_TABLE_OK
   implicit none
@@ -23,9 +23,38 @@ module mod_root_micro_de_willigen_process
     real(real64) :: leaf_pressure_cm=0.0_real64, reduction_factor=0.0_real64
     integer :: status=MICRO_DW_INVALID
   end type
-  public :: evaluate_micro_de_willigen,attribute_micro_root_stress_losses
+  type, public :: micro_lookup_diagnostics_t
+    integer :: setup_native_evaluations=0, newton_requests=0
+    integer :: newton_native_evaluations=0, newton_exact_hits=0
+    integer :: fresh_certificate_evaluations=0
+  end type
+  public :: evaluate_micro_de_willigen,attribute_micro_root_stress_losses,micro_dw_campbell_reduction
 
 contains
+
+  pure real(real64) function micro_dw_campbell_reduction(potential,hrel,exponent) result(reduced)
+    ! Same source Campbell closure potential/(1+hrel**exponent). Preserve its
+    ! ordinary arithmetic exactly. A huge finite bracket pressure can overflow
+    ! the intermediate positive power although the final ratio is finite.
+    ! Past the machine-safe power range use the identical reciprocal form.
+    ! Preconditions are the owning native solver's finite potential/hrel and
+    ! positive exponent; no head, oxygen, uptake or asymptotic floor is added.
+    real(real64),intent(in)::potential,hrel,exponent
+    real(real64)::inverse_power
+    if(hrel<0.0_real64)then
+      reduced=potential;return
+    endif
+    if(hrel>1.0_real64.and.exponent>1.0_real64)then
+      ! The factor2 reserves addition/rounding headroom in the ORIGINAL
+      ! denominator. It selects a representation, never a physical threshold.
+      if(log(hrel)>=(log(huge(1.0_real64))-log(2.0_real64))/exponent)then
+        inverse_power=(1.0_real64/hrel)**exponent
+        reduced=(potential*inverse_power)/(1.0_real64+inverse_power)
+        return
+      endif
+    endif
+    reduced=potential/(1.0_real64+hrel**exponent)
+  end function
 
   ! Literal B1.11 RootExtraction_MICRO/p_func attribution, without frost.
   ! These diagnostics allocate the one accepted uptake deficit, not a second
@@ -115,7 +144,8 @@ contains
   end subroutine attribute_micro_root_stress_losses
 
   subroutine evaluate_micro_de_willigen(parameters, pressure_head, thickness, root_length_density, stress_factor, &
-                                       rooted_nodes, potential_transpiration, tables, result, precise_pressure_search)
+                                       rooted_nodes, potential_transpiration, tables, result, precise_pressure_search, &
+                                       cache_matric_lookups, lookup_diagnostics)
     type(micro_de_willigen_parameters_t), intent(in) :: parameters
     real(real64), intent(in) :: pressure_head(:), thickness(:), root_length_density(:), stress_factor(:)
     integer, intent(in) :: rooted_nodes
@@ -123,14 +153,25 @@ contains
     type(micro_matric_flux_table_t), intent(in) :: tables(:)
     type(micro_de_willigen_result_t), intent(out) :: result
     logical,optional,intent(in)::precise_pressure_search
+    logical,optional,intent(in)::cache_matric_lookups
+    type(micro_lookup_diagnostics_t),optional,intent(out)::lookup_diagnostics
     integer, allocatable :: node_of(:)
     real(real64), allocatable :: pav(:), phiav(:), q(:), s(:), x(:), delta(:), candidate_sink(:)
     real(real64) :: total_length, r1, rho, fg, phi, conductivity, stem, dpl
     real(real64) :: sumq, lo, hi, mid, flo, fhi, fm, actual, value, soil_total, rounding_bound
     integer :: n, j, m, active_count, iteration, table_status, balance_attempt
     logical :: ok, bracketed,refine_search
+    logical :: use_lookup_cache
+    logical,allocatable :: lookup_ready(:)
+    integer(int64),allocatable :: lookup_head_bits(:)
+    real(real64),allocatable :: lookup_mflux(:),lookup_k(:)
+    integer(int64),allocatable :: setup_head_bits(:)
+    real(real64),allocatable :: setup_k(:)
 
     result=micro_de_willigen_result_t()
+    if(present(lookup_diagnostics))lookup_diagnostics=micro_lookup_diagnostics_t()
+    use_lookup_cache=.false.
+    if(present(cache_matric_lookups))use_lookup_cache=cache_matric_lookups
     refine_search=.false.
     if(present(precise_pressure_search))refine_search=precise_pressure_search
     n=size(pressure_head)
@@ -154,11 +195,14 @@ contains
     m=count(pressure_head(1:rooted_nodes)<0.0_real64.and.stress_factor(1:rooted_nodes)>0.0_real64)
     if(m==0) then
       call publish()
-      result%potential_root_sink(1:rooted_nodes)= &
-           root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
       return
     end if
     allocate(node_of(m),pav(m),phiav(m),q(m),s(m),x(m),delta(m))
+    if(use_lookup_cache)then
+      allocate(lookup_ready(m),lookup_head_bits(m),lookup_mflux(m),lookup_k(m))
+      allocate(setup_head_bits(m),setup_k(m))
+      lookup_ready=.false.
+    endif
     active_count=0
     do j=1,rooted_nodes
       if(pressure_head(j)>=0.0_real64.or.stress_factor(j)<=0.0_real64) cycle
@@ -180,7 +224,15 @@ contains
       if(.not.ieee_is_finite(q(active_count)).or..not.ieee_is_finite(s(active_count))) return
       if(q(active_count)<=0.0_real64.or.s(active_count)<=0.0_real64) return
       call evaluate_micro_matric_flux_table(tables(j),pressure_head(j),phiav(active_count),conductivity,table_status)
+      if(present(lookup_diagnostics)) &
+        lookup_diagnostics%setup_native_evaluations=lookup_diagnostics%setup_native_evaluations+1
       if(table_status/=MICRO_TABLE_OK) return
+      if(use_lookup_cache)then
+        ! Every residual restarts at PAV: keep that immutable setup key/value
+        ! separately from the last successful changing Newton head.
+        setup_head_bits(active_count)=transfer(pressure_head(j),0_int64)
+        setup_k(active_count)=conductivity
+      endif
     end do
 
     stem=parameters%stem_a1_per_cm*potential_transpiration+parameters%stem_a0_per_day
@@ -260,6 +312,8 @@ contains
         if(.not.ieee_is_finite(value).or.value<0.0_real64) return
         candidate_sink(node_of(j))=value
         call evaluate_micro_matric_flux_table(tables(node_of(j)),-x(j),phi,conductivity,table_status)
+        if(present(lookup_diagnostics)) &
+          lookup_diagnostics%fresh_certificate_evaluations=lookup_diagnostics%fresh_certificate_evaluations+1
         if(table_status/=MICRO_TABLE_OK) return
         soil_total=soil_total+s(j)*max(0.0_real64,phiav(j)-phi)
       end do
@@ -301,8 +355,6 @@ contains
       end if
     end if
     call publish()
-    result%potential_root_sink(1:rooted_nodes)= &
-         root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
     result%root_pressure_cm=mid
     result%leaf_pressure_cm=mid+dpl
     result%reduction_factor=1.0_real64
@@ -311,11 +363,67 @@ contains
 
   contains
 
+    subroutine numerical_lookup(i,head,mflux,kcond,lookup_status)
+      ! Local to THIS DW invocation: TABLES is immutable intent(in), and slot I
+      ! binds its actual NODE_OF table. The other complete key is HEAD's bits.
+      ! Only successful native outputs populate a slot; no state survives return.
+      integer,intent(in)::i
+      real(real64),intent(in)::head
+      real(real64),intent(out)::mflux,kcond
+      integer,intent(out)::lookup_status
+      integer(int64)::bits
+      if(present(lookup_diagnostics))lookup_diagnostics%newton_requests=lookup_diagnostics%newton_requests+1
+      if(use_lookup_cache)then
+        bits=transfer(head,0_int64)
+        if(bits==setup_head_bits(i))then
+          mflux=phiav(i);kcond=setup_k(i);lookup_status=MICRO_TABLE_OK
+          if(present(lookup_diagnostics))lookup_diagnostics%newton_exact_hits=lookup_diagnostics%newton_exact_hits+1
+          return
+        endif
+        if(lookup_ready(i))then
+          if(bits==lookup_head_bits(i))then
+            mflux=lookup_mflux(i);kcond=lookup_k(i);lookup_status=MICRO_TABLE_OK
+            if(present(lookup_diagnostics))lookup_diagnostics%newton_exact_hits=lookup_diagnostics%newton_exact_hits+1
+            return
+          endif
+        endif
+      endif
+      call evaluate_micro_matric_flux_table(tables(node_of(i)),head,mflux,kcond,lookup_status)
+      if(present(lookup_diagnostics)) &
+        lookup_diagnostics%newton_native_evaluations=lookup_diagnostics%newton_native_evaluations+1
+      if(use_lookup_cache.and.lookup_status==MICRO_TABLE_OK)then
+        lookup_head_bits(i)=bits;lookup_mflux(i)=mflux;lookup_k(i)=kcond;lookup_ready(i)=.true.
+      endif
+    end subroutine
+
     subroutine publish()
+      real(real64)::weight
+      integer::i
       allocate(result%root_extraction_sink(n),result%potential_root_sink(n))
       result%root_extraction_sink=candidate_sink
       result%potential_root_sink=0.0_real64
       result%actual_uptake_total=sum(candidate_sink)
+      if(rooted_nodes>0.and.potential_transpiration>0.0_real64)then
+        ! The source NIHIL cutoff still suppresses ACTUAL extraction. It must
+        ! not erase a positive requested potential from its layer receipt:
+        ! the native crop lineage correctly checks that receipt's completeness.
+        ! Reuse the same native root-length weighting as the ordinary route.
+        if(potential_transpiration<1.0e-10_real64)then
+          ! Validate new diagnostic work before products/sums under FPE traps.
+          total_length=0.0_real64
+          do i=1,rooted_nodes
+            if(thickness(i)>1.0_real64)then
+              if(root_length_density(i)>huge(1.0_real64)/thickness(i))return
+            endif
+            weight=root_length_density(i)*thickness(i)
+            if(total_length>huge(1.0_real64)-weight)return
+            total_length=total_length+weight
+          enddo
+        endif
+        if(.not.ieee_is_finite(total_length).or.total_length<=0.0_real64)return
+        result%potential_root_sink(1:rooted_nodes)= &
+             root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
+      endif
       result%status=MICRO_DW_OK
     end subroutine
 
@@ -327,7 +435,7 @@ contains
         if(hrel<0.0_real64) then
           reduced=potential_transpiration
         else
-          reduced=potential_transpiration/(1.0_real64+hrel**parameters%campbell_exponent)
+          reduced=micro_dw_campbell_reduction(potential_transpiration,hrel,parameters%campbell_exponent)
         end if
       else
         if(hrel<1.0_real64) then
@@ -356,7 +464,7 @@ contains
       do iteration=1,parameters%max_iterations
         delta=0.0_real64
         do i=1,m
-          call evaluate_micro_matric_flux_table(tables(node_of(i)),-x(i),mflux,kcond,lookup_status)
+          call numerical_lookup(i,-x(i),mflux,kcond,lookup_status)
           if(lookup_status/=MICRO_TABLE_OK) return
           if(mflux>phiav(i).or.x(i)>root_pressure) then
             x(i)=root_pressure
@@ -374,6 +482,8 @@ contains
           independent_soil_total=0.0_real64
           do i=1,m
             call evaluate_micro_matric_flux_table(tables(node_of(i)),-x(i),mflux,kcond,lookup_status)
+            if(present(lookup_diagnostics)) &
+              lookup_diagnostics%fresh_certificate_evaluations=lookup_diagnostics%fresh_certificate_evaluations+1
             if(lookup_status/=MICRO_TABLE_OK)return
             independent_soil_total=independent_soil_total+s(i)*max(0.0_real64,phiav(i)-mflux)
           end do
@@ -391,6 +501,8 @@ contains
       else
         do i=1,m
           call evaluate_micro_matric_flux_table(tables(node_of(i)),-x(i),mflux,kcond,lookup_status)
+          if(present(lookup_diagnostics)) &
+            lookup_diagnostics%fresh_certificate_evaluations=lookup_diagnostics%fresh_certificate_evaluations+1
           if(lookup_status/=MICRO_TABLE_OK) return
           water_total=water_total-s(i)*(phiav(i)-mflux)
         end do

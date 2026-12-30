@@ -1,0 +1,82 @@
+{
+  "qualification": "EXPERIMENTAL_NOT_QUALIFIED",
+  "qualified_kernel_source_commit": "ce7a4540ca0",
+  "scope": "Conditional six-source native material map including native source/outflow enthalpy observer; full runtime composition/cold admission proof separate",
+  "O0_O2_same_sources_and_stdout": true,
+  "variants": {
+    "O0": {
+      "qualification": "EXPERIMENTAL_NOT_QUALIFIED",
+      "opt": "O0",
+      "driver": "tests/b2-native/zero_end_throughflow_driver.f90",
+      "compile_s": 2.267173100000946,
+      "native_s": 0.1775707000051625,
+      "returncode": 0,
+      "stdout": " B2_ZERO_END_PHASE_THROUGHFLOW=PASS   5.5511151231257827E-017   9.2814644858663087E-013\n",
+      "stderr": "",
+      "command": [
+        "gfortran",
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\adapter\\mod_b2_phase_trial_bounds.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\adapter\\mod_b2_zero_end_phase_throughflow.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\tests\\b2-native\\zero_end_throughflow_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\zero-end-material-790\\zero_end_throughflow_driver.exe"
+      ],
+      "source_sha256": {
+        "src\\process\\mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src\\process\\mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src\\process\\mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src\\adapter\\mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src\\adapter\\mod_b2_zero_end_phase_throughflow.f90": "40f93cefb20f2ddd0f9e9e11329d0b27ca77ecab441259d44b9e40176077f44e",
+        "tests\\b2-native\\zero_end_throughflow_driver.f90": "ecd359e18eee8924289f82123d39c684c329c940be1d6a359d28625365559e2c"
+      },
+      "exe_sha256": "bb3104e65a87d32e02c6a1c60a72728b089944aa46d7891c9404530b9328b5f9",
+      "persisted_rerun_s": 0.04407530000025872,
+      "persisted_rerun_word_exact": true
+    },
+    "O2": {
+      "qualification": "EXPERIMENTAL_NOT_QUALIFIED",
+      "opt": "O2",
+      "driver": "tests/b2-native/zero_end_throughflow_driver.f90",
+      "compile_s": 6.161691100001917,
+      "native_s": 0.1590586000093026,
+      "returncode": 0,
+      "stdout": " B2_ZERO_END_PHASE_THROUGHFLOW=PASS   5.5511151231257827E-017   9.2814644858663087E-013\n",
+      "stderr": "",
+      "command": [
+        "gfortran",
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\process\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\adapter\\mod_b2_phase_trial_bounds.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\src\\adapter\\mod_b2_zero_end_phase_throughflow.f90",
+        "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\tests\\b2-native\\zero_end_throughflow_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\zero-end-material-790\\zero_end_throughflow_driver.exe"
+      ],
+      "source_sha256": {
+        "src\\process\\mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src\\process\\mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src\\process\\mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src\\adapter\\mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src\\adapter\\mod_b2_zero_end_phase_throughflow.f90": "40f93cefb20f2ddd0f9e9e11329d0b27ca77ecab441259d44b9e40176077f44e",
+        "tests\\b2-native\\zero_end_throughflow_driver.f90": "ecd359e18eee8924289f82123d39c684c329c940be1d6a359d28625365559e2c"
+      },
+      "exe_sha256": "3dc6ddf9710794e49fc5882427d3749117e241f1e299531d51ea18c0c55394b0",
+      "persisted_rerun_s": 0.042094700009329244,
+      "persisted_rerun_word_exact": true
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "scope": "THERMAL_INTERFACE_ONLY_NOT_B2_ET_REGIONAL_QUALIFICATION",
+  "source_ref": "50db6a81d3436b9db3a12a0b73bbb237963ba97a",
+  "baseline_executable_sha256": "15611ab64d0c3bc4bf6e5f0ede7649387cb9bfd570924b007c1d1515cdd3a35b",
+  "compiler_scope": "Only temperature.f90, tridag.f90 and test observer are rebuilt at stated O0/O2; remaining214 native objects are immutable original O2.",
+  "native_time_scheme": "backward Euler",
+  "csv_comparison": "All native bytes except the Generated at timestamp line; no numeric parsing tolerance.",
+  "profile_comparison": "Every real SoilTemperature(2) full profile versus prepared response, within same actual full1035 run. Observer reports last persisted checkpoint; profile mismatch is fatal at EVERY call.",
+  "tests": [
+    {
+      "cell": "catalunya_3513_2088",
+      "thermal_optimization": "O2",
+      "local_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-thermal-O2-r1\\catforest-current\\THERMAL_TEST.json",
+      "local_receipt_sha256": "6a9a63d3a1df45d16eaf401195496082b3c3593c313dd1ab69c24f904fcac86a",
+      "generated_source_sha256": {
+        "temperature.f90": "223bf8e6ab19ec55e22a9767967a7a2b46e2087e8a4f303cd5445d6aae907a19",
+        "tridag.f90": "ac271529005d8b3fd1181d3cf6876b220b8bb1493e2b26a72e2daa178293f49c"
+      },
+      "runs": {
+        "off": {
+          "seconds": 3.854568900016602,
+          "executable_sha256": "743c1b60f947ca6145fb65d41807daaa587fb20e02ca9d4d9afe825fd82f3ba0",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "eb3fddf1b56dd0b6a69a54f21dc812fb966c0e8a1ce3999776aa44a9d6fc28b7",
+          "physical_csv_sha256": "8331ff90516f511a03b32edc88c3c5c5cee435531d9207b90654e72540ef3f39"
+        },
+        "observed": {
+          "seconds": 8.84536430001026,
+          "executable_sha256": "2325e5430a6564d7a124692ecc79e92a56a3c8323485c291a05084e49c70508a",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "9b037e8620a036e9f97dc5234ec296b3efc57a237f45d0ab5b2b4494f0a69569",
+          "native_observer": "60000   0.0000000000000000        3.5385028240852989E-012",
+          "physical_csv_sha256": "8331ff90516f511a03b32edc88c3c5c5cee435531d9207b90654e72540ef3f39"
+        },
+        "committed": {
+          "seconds": 6.084916000021622,
+          "executable_sha256": "b8c608492d89d22ca4bccdb27f7c621e76b466945deb0404b5e35f8be24484cb",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "4d0fbaf9a988e86c5324ee38c02f315785c9a4e7cacde75b63460b866136a6eb",
+          "native_observer": "60000   0.0000000000000000        3.5385028240852989E-012",
+          "physical_csv_sha256": "8331ff90516f511a03b32edc88c3c5c5cee435531d9207b90654e72540ef3f39"
+        }
+      },
+      "refusal_checks": "NaN current-origin commit and repeated stale commit reject without changing actual native Tsoil in committed wrapper first actual timestep."
+    },
+    {
+      "cell": "helsinki_5146_4213",
+      "thermal_optimization": "O2",
+      "local_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-thermal-O2-r1\\helsinki-current\\THERMAL_TEST.json",
+      "local_receipt_sha256": "455e7d400ce4f2a4520783d247d0084443a82725347baa42d1eabd6761e1f7e4",
+      "generated_source_sha256": {
+        "temperature.f90": "223bf8e6ab19ec55e22a9767967a7a2b46e2087e8a4f303cd5445d6aae907a19",
+        "tridag.f90": "ac271529005d8b3fd1181d3cf6876b220b8bb1493e2b26a72e2daa178293f49c"
+      },
+      "runs": {
+        "off": {
+          "seconds": 5.741915099992184,
+          "executable_sha256": "578171900553b785ab8d97ea107d2e6060a06b15758458b0abc062642c124ba3",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "423acee401f84ea187be41fa89adce69f14fb8da0c571872923bcc7174eb904e",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        },
+        "observed": {
+          "seconds": 6.57244640000863,
+          "executable_sha256": "ac4514fd711d2e09c668bd26ad3f7e44532f8ac6f72a84497b84db6aca5aa4b5",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "9b6b50b8cba4422aa843fde78824f8f4d8939cad2deefbd5abb3da8d184eeb37",
+          "native_observer": "78000   0.0000000000000000        8.5620399659092072E-013",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        },
+        "committed": {
+          "seconds": 6.942259999981616,
+          "executable_sha256": "3eb82a24ad0b513e3bbac493aab370a8b5c1c1ae3d773636fc1df457853efa39",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "c086e5fa9b2e06b5ad1ece527b274efa1b228e66b1da0c4da3676dd61e4d079f",
+          "native_observer": "78000   0.0000000000000000        8.5620399659092072E-013",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        }
+      },
+      "refusal_checks": "NaN current-origin commit and repeated stale commit reject without changing actual native Tsoil in committed wrapper first actual timestep."
+    },
+    {
+      "cell": "helsinki_5146_4213",
+      "thermal_optimization": "O0",
+      "local_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-thermal-O0\\helsinki\\THERMAL_TEST.json",
+      "local_receipt_sha256": "d833dbf4f7f8137b4867e3137f8f7547997062d10ad646b6f54e42bc294ab800",
+      "generated_source_sha256": {
+        "temperature.f90": "223bf8e6ab19ec55e22a9767967a7a2b46e2087e8a4f303cd5445d6aae907a19",
+        "tridag.f90": "ac271529005d8b3fd1181d3cf6876b220b8bb1493e2b26a72e2daa178293f49c"
+      },
+      "runs": {
+        "off": {
+          "seconds": 5.724766100000124,
+          "executable_sha256": "06fa7db7ec2c17d25ac7da6dc92f9925615fc20419a916e0b3c3988ba0bee405",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "d34bd94daf6a2cf2776c4d1fa9d01d3f658b53112b2d1c7ce0c01cb60831b1cf",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        },
+        "observed": {
+          "seconds": 6.261273600015556,
+          "executable_sha256": "b0ddf2b859c9ba5f31c956cf68d15d674cdd1c2a19f14d3d736ed5c85bf485cc",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "a51aa85fd643f1705ab3e07770b5597b9b5e074557b39f67405b03729c232398",
+          "native_observer": "78000   0.0000000000000000        8.5620399659092072E-013",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        },
+        "committed": {
+          "seconds": 6.542936599988025,
+          "executable_sha256": "02f8ea8f2ee400bc91d6a9e61bc910faaf6c44e7a17d968cfde66a2f04556864",
+          "full1035_csv_exact_except_generation_timestamp": true,
+          "output_sha256": "1ad7c4305654f5e38397b025e41a7919fbc26bc12ca6a8846c0010cffc3208b2",
+          "native_observer": "78000   0.0000000000000000        8.5620399659092072E-013",
+          "physical_csv_sha256": "cc8e012c04689a77b53a06261432ed8fe9a746b1b7fe6c5f5e54b695a535378e"
+        }
+      },
+      "refusal_checks": "NaN current-origin commit and repeated stale commit reject without changing actual native Tsoil in committed wrapper first actual timestep."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Actual complete24h grass trajectory; no model evolution or669day claim",
+  "auditor_sha256": "93a92b84804120976cd8e0ab255d501a209e5d84448f7c4dc9a6cabc3bc0dcb4",
+  "streaming_receipts": "All96 records exactly equal original inventory/exterior audit",
+  "compact_summary_parity": true,
+  "input_sha256": {
+    "phase.in": "f45d69c44da85dc8ada4c12023493759e38e121b61ce99abd1c66285cf4f0a25",
+    "profiles.csv": "e438c68a569d4bd718ec03b40cf32d9a5bb25219e1548f7d70c78a7ff9fcf1ea",
+    "intervals.csv": "8566b7036b658cd1cc22cbf3ca148abe4c5c94538700ec5ddf3748015384204e",
+    "parameters.csv": "5afb41369a37e3dbaf518b4788127e229c9fd5a918fda04a5931ce032ab5ec2e"
+  },
+  "maximum_absolute_residual": {
+    "water_residual_mm": 1.0208567324809792e-10,
+    "enthalpy_residual_J_m2": 0.008689063122801599,
+    "root_residual_mm": 0.0,
+    "reported_storage_difference_J_m2": 3.3694959711283445e-08
+  },
+  "source_evidence": "SYMPHONICA commitdb2f4e2 original grass24h proof"
+}

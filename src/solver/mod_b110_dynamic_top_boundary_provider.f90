@@ -55,6 +55,8 @@ module mod_b110_dynamic_top_boundary_provider
     ! Zero retains the fixed-K contract; positive uses source MPVOLUME KsMpSs.
     real(real64) :: macropore_polygon_diameter_cm = 0.0_real64
     logical :: implicit_pond_evaporation = .false.
+    ! Explicit PW31 pool complementarity; legacy runoff profiles remain default.
+    logical :: instantaneous_overflow = .false.
   end type b110_dynamic_top_boundary_request_t
 
   type, public :: b110_dynamic_top_boundary_result_t
@@ -144,6 +146,11 @@ contains
       return
     end if
 
+    if(request%instantaneous_overflow)then
+      if(.not.point81.or.request%runoff_resistance_day/=0.0_real64.or.request%runoff_exponent/=1.0_real64)then
+        result%status=B110_DYN_TOP_UNSUPPORTED;result%route='instant-overflow-outside-point81-profile';return
+      endif
+    endif
     if(point81)then
       if(any(.not.ieee_is_finite([point_atmospheric,point_saturated,request%fixed_top_node_conductivity_cm_per_day])))then
         result%status=B110_DYN_TOP_INVALID_INPUT;result%route='point81-nonfinite';return
@@ -357,6 +364,13 @@ contains
         result%surface_head_dpressure_head_top = base_pond_dh_dhead * &
              (1.0_real64-p2*donor_dq_dh0max)
       end if
+    else if(request%instantaneous_overflow)then
+      ! Exact complementarity of the SAME native implicit surface equation.
+      ! R is integrated cm, not cm/day. Reuse native final Darcy flux below.
+      result%candidate_ponding_depth_cm=request%ponding_max_cm
+      result%runoff_depth_cm=(1.0_real64+p1)*(h0max-request%ponding_max_cm)
+      result%surface_head_derivative_available=.true.
+      result%surface_head_dpressure_head_top=0.0_real64
     else
       ! Once the no-runoff analytical solution exceeds the ponding threshold,
       ! branch selection must not depend on the current Newton candidate or dt
@@ -412,6 +426,8 @@ contains
     result%status = B110_DYN_TOP_AVAILABLE
     if (result%runoff_depth_cm == 0.0_real64) then
       result%route = 'ponded-head'
+    else if(request%instantaneous_overflow)then
+      result%route='ponded-head-instant-overflow'
     else if(request%runoff_exponent/=1.0_real64)then
       result%route='ponded-head-power-runoff'
     else

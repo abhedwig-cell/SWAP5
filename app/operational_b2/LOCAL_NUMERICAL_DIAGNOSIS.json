@@ -1,0 +1,146 @@
+{
+  "scope": "ACTUAL_NUMERICAL_FAILURE_DIAGNOSIS_NOT_POPULATION_GO",
+  "base_source": "2a4347fc701",
+  "base_executable_sha256": "71e12190bae52978c0dd2e9689f493dbb60408c73c7069e063ef79839e3d67f4",
+  "status": "ALL_CANDIDATES_STILL_REFUSE_NO_FULL1035",
+  "cases": [
+    {
+      "cell": "lemvig_4204_3702",
+      "original_receipt_sha256": "755d80d5a173688f2c41d7f5eeb07f78b17e3ed5e134c594d6d36d495100714f",
+      "terminal_trace": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-lem-bare-terminal-trace",
+      "bounded-dt": {
+        "raw_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-lemvig_4204_3702-bounded-dt",
+        "control": {
+          "status": "NATIVE_EXIT_PENDING_VALIDATION",
+          "build_receipt_sha256": "4af0e1d6e27d8e42234a6661eec687b862c8ac5544189dc8112f1b3c51508f7d",
+          "script_sha256": "63fc78b3957ba083af8867283dee536be8c2aa318d3ddc2bd208fe2a02343bdc",
+          "executable_sha256": "37f5c81f93c12ac5b11542941a073231083b840eca7b16b7aac91f365e6ec8ce",
+          "original_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-six-controls-optimized\\lemvig_4204_3702\\ON",
+          "scope": "NUMERICAL_SAME_S0_DT_RETRY_CANDIDATE_NOT_POPULATION_GO",
+          "pid": 10484,
+          "seconds": 18.37807750000502,
+          "returncode": 1,
+          "inputs_unchanged": true
+        },
+        "stdout_sha256": "0ffa4d12dbb7d594c2b30983efd2c40bb4c3539450070dc946a48ec9dabe2d79",
+        "boundary_sha256": "51e1954f10c02530231e6d4ede7c715d15a02885bd4403a83008a88a15b264b7",
+        "original_accepted_prefix_byte_exact": true,
+        "last_refusal_clock": [
+          "1419962.7584527479"
+        ],
+        "last_failed_residual": [
+          "-6.7341890578792987E-002  -6.7341890578792987E-002   24.048939788692156       -30.738016689836595        0.0000000000000000     "
+        ],
+        "last_accepted_row": "1419949.6655690018,13.092884016625675,0.42843741905150834,0.42843741905150834,-0.80976965407406136E-005,0.42843741905150834,0.36369122268404652E-003,0.0000000000000000,0.0000000000000000,0.0000000000000000,0.0000000000000000,0.22717902948554067,0.74708305947829290E-013",
+        "partial_daily_inspection": {
+          "passed_partial": true,
+          "days": 16,
+          "component_failures": [],
+          "surface_W": 9.954095571584887e-06,
+          "water_mm": 1.75602803409447e-08
+        },
+        "retries": 19
+      },
+      "phase-event": {
+        "raw_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-lemvig_4204_3702-phase-event",
+        "control": {
+          "status": "NATIVE_EXIT_PENDING_VALIDATION",
+          "build_receipt_sha256": "d64d57d31ecb5c5d9b91e29cea68b60c0ee9110cf1a4d7b44f59408fb637c8d1",
+          "script_sha256": "317ac9eaaa5b783af483601bc76c466b02777cd347850352c575a6043f18eb94",
+          "executable_sha256": "c09541a6669664fda0df4cf4364c757aeda42f9e4a23cd25358d2d8b617a053e",
+          "original_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-six-controls-optimized\\lemvig_4204_3702\\ON",
+          "scope": "NUMERICAL_PHASE_EVENT_CANDIDATE_NOT_POPULATION_GO",
+          "pid": 8616,
+          "seconds": 6.372350999998162,
+          "returncode": 1,
+          "inputs_unchanged": true
+        },
+        "stdout_sha256": "ffa64a3b958242a85b8bef64b23e54e0e0513a1ea3a56d219eaeb9c86f462841",
+        "boundary_sha256": "06db5f2aab8864d722ca5309b89880b7348e8de133dd2c70a756378ab839cae4",
+        "original_accepted_prefix_byte_exact": false,
+        "last_refusal_clock": [
+          "1188000.0000000000"
+        ],
+        "last_failed_residual": [
+          "0.0000000000000000        0.0000000000000000       -1.1546319456101628E-011  -9.6711180730402191E-013   0.0000000000000000     "
+        ],
+        "last_accepted_row": "1186991.9999523321,1008.0000476678833,0.57759393963655081,0.57759393963655081,-0.76780736630732080E-001,0.57759393963655081,0.22715806178366105E-001,0.0000000000000000,0.0000000000000000,0.0000000000000000,0.0000000000000000,-1.7507054360408654,0.92471450825358167E-009"
+      }
+    },
+    {
+      "cell": "kalmthout_3912_3140",
+      "original_receipt_sha256": "4ac981942b98ebef8581a1113b1b647511e9ffcea80534ff77f6ac2dfc8edbe8",
+      "terminal_trace": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-kalm-grass-terminal-trace",
+      "bounded-dt": {
+        "raw_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-kalmthout_3912_3140-bounded-dt",
+        "control": {
+          "status": "NATIVE_EXIT_PENDING_VALIDATION",
+          "build_receipt_sha256": "4af0e1d6e27d8e42234a6661eec687b862c8ac5544189dc8112f1b3c51508f7d",
+          "script_sha256": "63fc78b3957ba083af8867283dee536be8c2aa318d3ddc2bd208fe2a02343bdc",
+          "executable_sha256": "37f5c81f93c12ac5b11542941a073231083b840eca7b16b7aac91f365e6ec8ce",
+          "original_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-six-controls-optimized\\kalmthout_3912_3140\\ON",
+          "scope": "NUMERICAL_SAME_S0_DT_RETRY_CANDIDATE_NOT_POPULATION_GO",
+          "pid": 956,
+          "seconds": 84.11142870000913,
+          "returncode": 1,
+          "inputs_unchanged": true
+        },
+        "stdout_sha256": "3e20410a596b75c1dd56c4fd88eded2d418405cbf37608f9901c753e853f598b",
+        "boundary_sha256": "c752c7cbcabb532d15585ecc8cc28119ce96bde02e3f2cda5c6d00481be9339a",
+        "original_accepted_prefix_byte_exact": true,
+        "last_refusal_clock": [
+          "646569.51816184446"
+        ],
+        "last_failed_residual": [
+          "2.4376056728669937E-012  -2.7074831930379224E-013   1.2079226507921703E-012  -1.3494982908923703E-011   0.0000000000000000     "
+        ],
+        "last_accepted_row": "646568.21732085664,1.3008409594094066,-1.0926438126123139,0.10729378444003122,-0.39441481077183383E-005,-0.29300836293456067,0.25876812247988833E-004,0.82365660549396517E-005,0.82365062613517308E-005,0.24910198481453580E-005,0.15094211447078305E-001,7.2094714303119556,-0.64393911210214316E-008",
+        "partial_daily_inspection": {
+          "passed_partial": true,
+          "days": 7,
+          "component_failures": [],
+          "surface_W": 9.911023393593954e-06,
+          "water_mm": 4.07601241647626e-09
+        },
+        "retries": 13
+      },
+      "phase-event": {
+        "raw_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-kalmthout_3912_3140-phase-event",
+        "control": {
+          "status": "NATIVE_EXIT_PENDING_VALIDATION",
+          "build_receipt_sha256": "d64d57d31ecb5c5d9b91e29cea68b60c0ee9110cf1a4d7b44f59408fb637c8d1",
+          "script_sha256": "317ac9eaaa5b783af483601bc76c466b02777cd347850352c575a6043f18eb94",
+          "executable_sha256": "c09541a6669664fda0df4cf4364c757aeda42f9e4a23cd25358d2d8b617a053e",
+          "original_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-six-controls-optimized\\kalmthout_3912_3140\\ON",
+          "scope": "NUMERICAL_PHASE_EVENT_CANDIDATE_NOT_POPULATION_GO",
+          "pid": 25648,
+          "seconds": 14.040103799983626,
+          "returncode": 1,
+          "inputs_unchanged": true
+        },
+        "stdout_sha256": "a4ed13f72ea41c277d94ff0e0bdf00428cbf27d7b267bfb94abc99ccc5867444",
+        "boundary_sha256": "573dee513e53947d7a7bfcd49f2f2598b3ed7da54cfdbc95e6ce331fac7897f6",
+        "original_accepted_prefix_byte_exact": false,
+        "last_refusal_clock": [
+          "646000.27828838211"
+        ],
+        "last_failed_residual": [
+          "-6.5493366285807042E-010   3.9719252921945477E-009   4.4984414415694118E-008  -2.6608586978227322E-007   0.0000000000000000     "
+        ],
+        "last_accepted_row": "645200.13914429583,800.13914387672980,-1.1064099031114720,0.95890693239315553E-001,-0.67846121661222711E-001,-0.30110006864558658,0.15916665483661382E-001,0.52539650090726118E-002,0.52539217874611067E-002,0.91195076330831165E-003,0.11571713056330949E-001,6.9478662144649723,-0.22080454869025101E-010"
+      }
+    }
+  ],
+  "generator_sha256": {
+    "trace_existing_failure.py": "2fb2f992c5db92b12c5b2cbaae2bc12f0ad7c3d88363ff1f6a2d9fb4b1ad0320",
+    "boundary_timestep_retry_patch.py": "2acedfdb488a852bfbd5683970f639013d07e94d10ce47a2b4af6da4dcf4b1f5",
+    "phase_event_newton_patch.py": "ee1891c53de8e181d627bd8184ab3fd1b1c45f243329f83cce3a5208dcf66a1f"
+  },
+  "findings": [
+    "Terminal-only SAMEimage traces preserve original accepted bytes/inputs/refusal clock.",
+    "DT reduction passes both old failure clocks but stops later at existing native minimum; no floor/tolerance change.",
+    "Phase-knee line limiting makes Kalm residual max2.66e-7 W instead116W but cold dry complementarity still refuses.",
+    "Bare phase-knee solver reaches max1.15e-11 W but negative air condensate still refuses.",
+    "No candidate has full1035/669 admission. Composed cold-chart/branch tests are pending a complete dependent rebuild."
+  ]
+}

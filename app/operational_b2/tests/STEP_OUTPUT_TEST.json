@@ -1,0 +1,71 @@
+{
+  "scope": "NATIVE_IO_ONLY_NOT_MODEL_PHYSICS_OR_FIELD_THROUGHPUT",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "runner_sha256": "5dd47d83a9d7812b374554a733300ebdf9075a31e6a05a9688a9240c6b6a1eff",
+  "source_sha256": {
+    "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\app\\operational_b2\\mod_operational_b2_step_output.f90": "4c662bcf93965e128b80ea011e3c0a37b8231800849453ba87c42f201ca85660",
+    "C:\\Users\\Veldh012\\.codex\\worktrees\\symphonica-b2\\SWAP5\\app\\operational_b2\\tests\\step_output_driver.f90": "1f8397aa8eb9e3d8d570365a1a7207a2b8ebd256ca802ff0f2b5cf2370a5130e"
+  },
+  "runs": [
+    {
+      "optimization": "O0",
+      "mode": "old",
+      "returncode": 0,
+      "stdout": " ACCEPTED_STEP_IO_SECONDS   2.4089089000000001     \n",
+      "executable_sha256": "5df171f5749be57eb1d67205aefdc5ac3fc66ecdbb7fe1e9ac822adf132a9f79",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    },
+    {
+      "optimization": "O0",
+      "mode": "new",
+      "returncode": 0,
+      "stdout": " ACCEPTED_STEP_IO_SECONDS  0.12032650000000000     \n",
+      "executable_sha256": "5df171f5749be57eb1d67205aefdc5ac3fc66ecdbb7fe1e9ac822adf132a9f79",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    },
+    {
+      "optimization": "O0",
+      "mode": "fatal",
+      "returncode": 1,
+      "stdout": "",
+      "executable_sha256": "5df171f5749be57eb1d67205aefdc5ac3fc66ecdbb7fe1e9ac822adf132a9f79",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    },
+    {
+      "optimization": "O2",
+      "mode": "old",
+      "returncode": 0,
+      "stdout": " ACCEPTED_STEP_IO_SECONDS   2.1988249000000000     \n",
+      "executable_sha256": "ebeb4e367f7e99bcf93f816a065035383506be00cf02e8d3be5638fc786f81f2",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    },
+    {
+      "optimization": "O2",
+      "mode": "new",
+      "returncode": 0,
+      "stdout": " ACCEPTED_STEP_IO_SECONDS  0.12511470000000000     \n",
+      "executable_sha256": "ebeb4e367f7e99bcf93f816a065035383506be00cf02e8d3be5638fc786f81f2",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    },
+    {
+      "optimization": "O2",
+      "mode": "fatal",
+      "returncode": 1,
+      "stdout": "",
+      "executable_sha256": "ebeb4e367f7e99bcf93f816a065035383506be00cf02e8d3be5638fc786f81f2",
+      "rows": 10001,
+      "bytes": 2940172,
+      "output_sha256": "235ff901ea26a8cefc4a103d7ec05749e4d26973aee5988e426272959add47f2"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ module mod_closed_soil_freezing57
  public::create_soil_freezing57,seed_soil_freezing57,trial_soil_freezing57,commit_soil_freezing57
  public::partition_soil_freezing57,inspect_soil_freezing57,export_soil_freezing57,import_soil_freezing57
  public::inspect_trial_soil_freezing57
+ public::create_extended_soil_freezing57
 contains
  subroutine create_soil_freezing57(p,initial,identity,c,status)
   type(soil_freezing57_parameters_t),intent(in)::p
@@ -65,6 +66,25 @@ contains
   character(*),intent(in)::identity
   type(soil_freezing57_context_t),intent(out)::c
   integer,intent(out)::status
+  call create_soil_freezing57_impl(p,initial,identity,c,status,.false.)
+ end subroutine
+ ! Explicit research-domain opt-in; same native partition and caloric owners.
+ ! The original public factory retains its original -20..20 C admission.
+ subroutine create_extended_soil_freezing57(p,initial,identity,c,status)
+  type(soil_freezing57_parameters_t),intent(in)::p
+  type(soil_freezing57_initial_t),intent(in)::initial
+  character(*),intent(in)::identity
+  type(soil_freezing57_context_t),intent(out)::c
+  integer,intent(out)::status
+  call create_soil_freezing57_impl(p,initial,identity,c,status,.true.)
+ end subroutine
+ subroutine create_soil_freezing57_impl(p,initial,identity,c,status,extended_domain)
+  type(soil_freezing57_parameters_t),intent(in)::p
+  type(soil_freezing57_initial_t),intent(in)::initial
+  character(*),intent(in)::identity
+  type(soil_freezing57_context_t),intent(out)::c
+  integer,intent(out)::status
+  logical,intent(in)::extended_domain
   type(soil_freezing57_context_t)::v
   real(real128)::u
   integer::j,k
@@ -82,7 +102,11 @@ contains
   if(p%psi0>0.or.p%psi0< -1e6_real64.or.p%rho<=0.or.p%rho>1e6_real64.or.p%dz<=0.or.p%dz>1e4_real64)return
   if(p%tm/=273.15_real64.or.p%g<1.or.p%g>100.or.p%latent<1e3_real64.or.p%latent>1e7_real64)return
   if(min(p%water_cp,p%ice_cp)<=0.or.max(p%water_cp,p%ice_cp)>1e6_real64.or.p%background_capacity<0)return
-  if(p%tmin< -20.or.p%tmin>=0.or.p%tmax<=0.or.p%tmax>20)return
+  if(extended_domain)then
+   if(p%tmin< -50.or.p%tmin>=0.or.p%tmax<=0.or.p%tmax>65)return
+  else
+   if(p%tmin< -20.or.p%tmin>=0.or.p%tmax<=0.or.p%tmax>20)return
+  endif
   if(initial%temperature<p%tmin.or.initial%temperature>p%tmax)return
   v%p=p;v%initial=initial;v%identity=identity
   v%theta_total=retention(p,real(p%psi0,real128))

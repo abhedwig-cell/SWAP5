@@ -56,6 +56,8 @@ contains
   if(.not.all(ieee_is_finite([aggregates%potential_transpiration,aggregates%actual_root_uptake])))return
   if(min(aggregates%potential_transpiration,aggregates%actual_root_uptake)<0d0)return
   if(.not.development%growth_enabled)then
+   rates%physiology_disabled=.true.
+   rates%prepared_pgass_available=.true.;rates%prepared_pgass_kg_ch2o_ha_day=assimilation%actual_pgass
    ! Original update_wofost still advances TSUM/DVS when grass biomass is dormant.
    trial=prepared
    trial%evolution_continuation%temperature_sum=trial%evolution_continuation%temperature_sum+development%temperature_sum_increment

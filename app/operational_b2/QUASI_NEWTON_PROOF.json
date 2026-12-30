@@ -1,0 +1,448 @@
+{
+  "scope": "NATIVE_COMPONENT_ONLY_NOT_FULL_COLUMN",
+  "generator_sha256": "de06cff69f807beaa5e65ee18ee1a43613cd0b031ef1995c978e3197e2559b52",
+  "source_sha256": {
+    "ground_one_newton_driver.f90": "dc022113b112a398083f53fafe607fd463b0e50f49d82fa0a24315865bb06fb3",
+    "mod_b2_air_condensate_export.f90": "0fc878a5fecc5c85416ef2a67a22345b8b5add4748d393cad206ffc8f6a8b5a6",
+    "mod_b2_atmospheric_transfer.f90": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+    "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+    "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+    "mod_b2_phase_canopy.f90": "e27f749a07c5f73c22f3b62f115db5eb8a15e464fe98601b823fd0e3e05b0f45",
+    "mod_b2_phase_coordinate.f90": "a1b1c2d88f663a3b7453220982ab51bb81f2b347b4f6c1cbe75f56bae44dab27",
+    "mod_b2_phase_trial_bounds.f90": "b53c7ee109728f5502fc687ff58244098fead2c3a63349e51b0dea936adb3ad3",
+    "mod_b2_saturation_vapor.f90": "a719440bb0b0bbfad608f5f37f163bae5d3c81e4062ddb7210d7153de36e8d70",
+    "mod_b2_shared_surface_energy.f90": "35641b0582d35d361baafdcdf867e16e3c7e528100acca2217063deea9cb3267",
+    "mod_b2_shared_surface_energy_original_fd.f90": "ed29df0fcdad6bf4eeca34c5f803ecc13b5151a27bb03b2133c6d7b79d6abbc3",
+    "mod_b2_surface_phase_pool.f90": "2ddcb6d05ffb6103e07801e5c8d84b04c24fb42a6bc43450460faad2c61c1828",
+    "mod_b2_vegetation_root_composition.f90": "78ca7cabbe9a5f2ad6ebdfce83b201ae02b45bbc86bc78eceedc40c397904f8a",
+    "mod_b2_zero_end_phase_throughflow.f90": "40f93cefb20f2ddd0f9e9e11329d0b27ca77ecab441259d44b9e40176077f44e",
+    "mod_bartholomeus_factor_provider.f90": "f751585ab275954ad2f3424d769d5a165c0cad9a64f6a9a92e2426e9371cbe4f",
+    "mod_bartholomeus_macro.f90": "972243a4458d2ccf0af744cf1528de88f6636cbc7bbc219f1aa5e25db630b1a5",
+    "mod_bartholomeus_micro.f90": "c66e782e0d416b86701cdf652a7cd970da0a3d865b30adcf4a8c29b15488d36f",
+    "mod_bartholomeus_microbial.f90": "6520230700a68de8b8371a0a3ab526fc07493284d5e141d23cac343ed1a08e68",
+    "mod_bartholomeus_no_stress_gate.f90": "8f85be1ca4463f0c359cbee384f3fdf3165e8e6342ff5bddc5c574a9b3fed6c4",
+    "mod_bartholomeus_parameter_contract.f90": "0d7ab3b915e5ef15a1b334502034a91417b86fde0e63f122a28ddd2d4f881f6b",
+    "mod_bartholomeus_profile_response.f90": "28e3e54431c6fd893130c0911cd8d4e0421882b96317705ede2ad946337d7508",
+    "mod_bartholomeus_response.f90": "96795171b95083553a6ef7f4ccec95daa31e98c870fc449607264e56c29dd878",
+    "mod_bartholomeus_response_assembly.f90": "63bf8f2a4e1035c11e77d0a3ebf6fe0464313304f3fb2b54192b4101c60c8345",
+    "mod_bartholomeus_runtime_input.f90": "10aef5ceb4286bb487f6ddffd36d2bb993189d5d28ae1f025fa316c1c7fc2925",
+    "mod_bartholomeus_soil_diffusivity.f90": "3dd13ebae28f371094021788753d4ea4ff76e6538d15749fc347c04184f7f105",
+    "mod_bartholomeus_temperature.f90": "7afc0e6df26f93160a3b79b10007493a44ca9166e4325974d0bfa40060226b0d",
+    "mod_bartholomeus_waterfilm.f90": "a4efee774c596782fb2a3ed5281f8cd097fab6d24d10ac0923a8188a43da0986",
+    "mod_bartholomeus_waterfilm_independent.f90": "504be079f29605e9253c3a94fc7f366721968d76374394c089a6cc66d8b57e9b",
+    "mod_bartholomeus_waterfilm_provider.f90": "2185688f4436cae62ecc23a5700065d6daa4f1a8996699045d43b322b503188c",
+    "mod_operational_b2_canopy_closure.f90": "a106e20fbf9a71af9b4e2b46f51c92d2d1b9bb6931e295f21e6b41ccba8af624",
+    "mod_operational_b2_ground_callback.f90": "fed1ee756b296efa8dcb6a3d4dc4dd12b8889d6b9b488e51c91a4768770a427a",
+    "mod_operational_b2_ground_closure.f90": "9797696de51c39d813b565570bffe4b38d7951bd2519d0a8792dd4f40e3d245b",
+    "mod_operational_b2_wet_callback.f90": "0e6b397fe922730777dbeebce5d5e32446ccd700f1316d420a6bab89bfe5b9d7",
+    "mod_oxygen_macro_zero_depth.f90": "be8b0e6177fc3250eb57afbc05b177b8da52d8a7419bfbd973c127caeff33e22",
+    "mod_oxygen_scalar_bracket.f90": "605d88261f891788c501a517a734576347eecfe93fd2149ee9f94c8582c31da9",
+    "mod_phase_energy13.f90": "ed73011734dded875c4ddb3828b119970c85ae51f9f6ba6fec60fc8d40fc833a",
+    "mod_process_hydraulic_view.f90": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e",
+    "mod_pure_water_phase31.f90": "a454311826cdd3ba9a1d5e4fcf4518176b730cc56a380b563078911d6baf6e55",
+    "mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+    "mod_root_frost_stress.f90": "391eefc49ab3a2a0539b66bf071a32cbd304c1e51f2d17f24afb0420c68e31a0",
+    "mod_root_micro_de_willigen_process.f90": "93295d148f60a759424829e66ef55fd937d40f9f61461059fb65a3100beccdd2",
+    "mod_root_micro_matric_flux_table.f90": "d5d7c6f31cbfeeff017c0cf7d03117a4ee43ec88238335feef2d1a56758b3bed",
+    "mod_root_water_uptake_process.f90": "4a2a89214e8d7aa247f58426ad57b0f947afbc5f0dc422ce984b34af14038069",
+    "mod_soil_temperature_contract.f90": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74",
+    "mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+    "mod_transaction_reference.f90": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27"
+  },
+  "results": {
+    "O0": {
+      "original_fd": {
+        "returncode": 0,
+        "seconds": 1.4976869999954943,
+        "physical_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "summary_sha256": "f58eef3050e51aeb946949abaf6c0479dee6f2835c7646753b03373569dec892",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            156,
+            336
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              20,
+              60,
+              12
+            ],
+            [
+              307,
+              184,
+              60,
+              12
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CHORD_WORK": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "reference": {
+        "returncode": 0,
+        "seconds": 0.7754440999997314,
+        "physical_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "summary_sha256": "f58eef3050e51aeb946949abaf6c0479dee6f2835c7646753b03373569dec892",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            156,
+            336
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              20,
+              60,
+              12
+            ],
+            [
+              307,
+              184,
+              60,
+              12
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            0,
+            0,
+            12,
+            0
+          ],
+          "CHORD_WORK": [
+            0,
+            0,
+            12,
+            0
+          ]
+        }
+      },
+      "chord": {
+        "returncode": 0,
+        "seconds": 0.7954305000021122,
+        "physical_sha256": "172be0a4fbbd66d82ab48135f1805fb0409c47b638af86a9cd8436fa88a6f07b",
+        "summary_sha256": "02ec5684ac1d744de2768156342da11d08047e1c3bca39952c1149f1932439e7",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            117,
+            297
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              23,
+              45,
+              15
+            ],
+            [
+              307,
+              187,
+              45,
+              15
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            15,
+            6,
+            9,
+            0
+          ],
+          "CHORD_WORK": [
+            15,
+            6,
+            9,
+            0
+          ]
+        }
+      },
+      "fallback": {
+        "returncode": 0,
+        "seconds": 0.7808890999876894,
+        "physical_sha256": "c43bb0df205cb3be817765c687528c1c081c2c59eee0f389a28497550fdf1359",
+        "summary_sha256": "4fbaa03191a37a825e72d8c18af0668e96f2ca0bb189f475b0031d4813551715",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            147,
+            327
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              23,
+              60,
+              15
+            ],
+            [
+              307,
+              187,
+              60,
+              15
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            15,
+            6,
+            12,
+            3
+          ],
+          "CHORD_WORK": [
+            15,
+            6,
+            12,
+            3
+          ]
+        }
+      }
+    },
+    "O2": {
+      "original_fd": {
+        "returncode": 0,
+        "seconds": 0.9590609999722801,
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "summary_sha256": "f58eef3050e51aeb946949abaf6c0479dee6f2835c7646753b03373569dec892",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            156,
+            336
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              20,
+              60,
+              12
+            ],
+            [
+              307,
+              184,
+              60,
+              12
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CHORD_WORK": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "reference": {
+        "returncode": 0,
+        "seconds": 0.5627810999867506,
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "summary_sha256": "f58eef3050e51aeb946949abaf6c0479dee6f2835c7646753b03373569dec892",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            156,
+            336
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              20,
+              60,
+              12
+            ],
+            [
+              307,
+              184,
+              60,
+              12
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            0,
+            0,
+            12,
+            0
+          ],
+          "CHORD_WORK": [
+            0,
+            0,
+            12,
+            0
+          ]
+        }
+      },
+      "chord": {
+        "returncode": 0,
+        "seconds": 0.42439359999843873,
+        "physical_sha256": "fd72d11686763f0625d055439942074a83fcde5553fab89ef61d4af88c0a29b2",
+        "summary_sha256": "02ec5684ac1d744de2768156342da11d08047e1c3bca39952c1149f1932439e7",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            117,
+            297
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              23,
+              45,
+              15
+            ],
+            [
+              307,
+              187,
+              45,
+              15
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            15,
+            6,
+            9,
+            0
+          ],
+          "CHORD_WORK": [
+            15,
+            6,
+            9,
+            0
+          ]
+        }
+      },
+      "fallback": {
+        "returncode": 0,
+        "seconds": 0.42466720001539215,
+        "physical_sha256": "341c6fdc49d548e167c68c82156eee9e68b0cbb3a1e27c21344987a5a283ad42",
+        "summary_sha256": "4fbaa03191a37a825e72d8c18af0668e96f2ca0bb189f475b0031d4813551715",
+        "work": {
+          "evaluate_counts": [
+            4942,
+            147,
+            327
+          ],
+          "newton_FD_line_counts": [
+            [
+              80,
+              320,
+              1454,
+              1682
+            ],
+            [
+              22,
+              23,
+              60,
+              15
+            ],
+            [
+              307,
+              187,
+              60,
+              15
+            ]
+          ],
+          "CHORD_POSITIVE_WORK": [
+            15,
+            6,
+            12,
+            3
+          ],
+          "CHORD_WORK": [
+            15,
+            6,
+            12,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "proof_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-chord-proof\\results-r4",
+  "receipt_sha256": "7d8f20c0df5962d2737dbd7f1f639c5b8f3e7e0209b29e3ed587cf4dc87217ae",
+  "harness_sha256": "bb0945f0e9602fb8fd2f4e76c5526c3efc89157987449ed3178a9ffe9688d4ed",
+  "checks": {
+    "default_off_same_opt_original_fd_physical_words_exact": true,
+    "O0_O2_summary_all_350_float64_words_exact_each_mode": true,
+    "mandatory_full_checked_and_matched_each_mode_each_opt": [
+      4,
+      4
+    ],
+    "extreme_shortwave_original_refusal_retained": true,
+    "forced_singular_reused_matrix_refreshes": 3,
+    "vegetated_evaluate_calls_reference_chord": [
+      156,
+      117
+    ],
+    "vegetated_FD_columns_reference_chord": [
+      60,
+      45
+    ],
+    "bare_no_wet_context_unchanged_evaluate_calls": 4942,
+    "enabled_vs_reference_bitexact_claim": false,
+    "population_or_full_column_claim": false
+  },
+  "limitations": [
+    "Native component only: local shared atmosphere and phase canopy/ground; no soil solves or full trajectory.",
+    "Single subprocess wall measurements include unchanged bare/negative controls and process overhead; not a whole-model benchmark.",
+    "Enabled numerical path may change floating-point results within unchanged native admission gates.",
+    "Test-only telemetry and forced singular matrix are confined to frozen harness sources; production generator contains neither."
+  ]
+}
