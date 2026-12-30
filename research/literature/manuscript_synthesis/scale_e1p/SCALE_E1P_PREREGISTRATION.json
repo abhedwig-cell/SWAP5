@@ -1,0 +1,237 @@
+{
+  "schema": "PUB-SG.SCALE-E1P.preregistration.v1",
+  "registered_before_any_new_numerical_execution": true,
+  "status": "PREREGISTERED_RESEARCH_DESIGN_NO_RUNS",
+  "workstream": "PUB-SG / SCALE",
+  "work_unit": "SCALE-E1P",
+  "naming": "The chat proposal SCALE-E2 is renamed E1P because the existing PUB-SG scientific contract reserves E2 for the wider groundwater-depth and forcing matrix. E1P is a bounded E1 mechanism/production-interface follow-up, not E2 completion.",
+  "canonical_baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+  "e1_evidence_revision": "c309f2ae8c70f1e5a72d1c005d677b0d0cfaeab4",
+  "e1_pr": 2140,
+  "source_git_blobs": {
+    "c309f2ae8c70f1e5a72d1c005d677b0d0cfaeab4": {
+      "research/literature/manuscript_synthesis/SCALE_E1_SPATIAL_RESULT.md": "77799a8ab118d2d8c675e7c0f415947bc5f2c889",
+      "research/literature/manuscript_synthesis/SCALE_E1_SPATIAL_RESULT.json": "8f6b6a5adfea4f1e9d6fc5ce09b4f3d500b2dc74",
+      "research/literature/manuscript_synthesis/SCALE_E1_SPATIAL_GRID.py": "d674b00ee6d588bfb2ac1332af3356c7dff2c399",
+      "research/literature/manuscript_synthesis/SCALE_E1_FEEDBACK_RESULT.md": "15df3bab109988a54cf86db3c08a167624f3876c",
+      "research/literature/manuscript_synthesis/SCALE_E1_FEEDBACK_RESULT.json": "76c52ac70f9cad34b7ebc574fb026ac41455ff5d",
+      "research/literature/manuscript_synthesis/SCALE_E1_FEEDBACK_MF6.py": "6ce827d009bb4bf9bc1ab83bee95ff094ad1fd24",
+      "research/literature/manuscript_synthesis/SCALE_E1_FEEDBACK_ORACLE.py": "35fb1542c543e86645dc179b0b44b76c4134255c",
+      "research/literature/manuscript_synthesis/SCALE_E1_EFFECTIVE.patch": "ba53d47f96e8044c2a71be0fcb291c928debcaad",
+      "research/literature/manuscript_synthesis/SCALE_E1_EFFECTIVE_RESULT.md": "fca57705f76769e765979ec0baef92ea2a833e89",
+      "research/literature/manuscript_synthesis/SCALE_E1_TRAJECTORY.patch": "118b84b52921be4326a6169d2d9b6d39a1f8bfa8"
+    },
+    "cd00a529353ceeb01e0e265d79c9fd1a33f41920": {
+      "docs/publications/PUB-SG_SCIENTIFIC_CONTRACT.md": "e928faaa7616375b9e8904119eba9bab5eed9066",
+      "docs/integration/SWAP5_MODFLOW6_FIXED_INTERFACE_CLOSEOUT.md": "9e996a4432c2bc28353f37d9dc5ad6f226a3987c",
+      "integration/f-gc/F-GC49_STATUS.json": "1541805ab45c2d1d6f185b1e9a431d690df985af",
+      "integration/f-gc/F-GC_FIXED_INTERFACE_COUPLING_CONTRACT.json": "27caad3fda4194071a77f17b7f733e8e57f29e3a",
+      "integration/f-gc/F-GC_FIXED_INTERFACE_CANONICAL_ADMISSION.json": "84402a58a98489db403a4484ac1baee306590626",
+      "integration/f-gc/F-GC_FIXED_INTERFACE_STOPPING_COMPAT_PREREGISTRATION.json": "3e9dcc2570fd47ac1c1524de1de86f01b873fb49",
+      "src/runtime/mod_fmr_groundwater_head_forcing_adapter.f90": "47f18ca9241c00429bf35096fef8aac35726c2d7",
+      "src/runtime/mod_fmr_groundwater_participant_registry.f90": "f487ff8398f70c0735d43962c8d4984c5f2dd2cd",
+      "src/runtime/mod_fmr_groundwater_swap_participant.f90": "49ba8ef25f524e67672bf7239670f79c48a5bcc0",
+      "src/runtime/mod_fmr_production_application_bootstrap.f90": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e",
+      "src/runtime/mod_groundwater_coupling_contract.f90": "fc598d14eabafcb025bb55621f7b00d6d1816f10",
+      "src/adapter/fmr_groundwater_application_runtime.py": "28e087a35a6da161e6f5fc8e1cd8a064b295c462",
+      "src/adapter/modflow6_groundwater_application_service.py": "997d7c332a1356227b998472d521e74e5a828bf2",
+      "tests/fgc/support/mod_fgc49d_application_context_fixture.f90": "0d9f7d7ddbcb580e68519396745e45801a174561",
+      "tests/fgc/run_fgc49d_live_production_application_context.sh": "4a707c8091c26e70d0fae1cb50dfad282a42d523",
+      "tests/fgc/test_fgc49d_live_production_application_context.py": "5eb851118fb9a925407f8491de69e89263cc01bb",
+      "tests/fsi/fsi04_real_headcalc_stubs.f90": "23c00e4a188e88bc36ef95cbe4faaacdd6aad639",
+      "tests/fgc/run_fgc_fixed_interface_closeout.sh": "89fc777c23ee6cfcefc0fcf47a71bf5d8d055b09"
+    }
+  },
+  "historical_low05a_reference": {
+    "commit": "85fca2c965b38d15bb3a2157d07fef00146e9aca",
+    "path": "tests/fmig431/test_low05a_progress.f90",
+    "blob": "37fe23a581b58d3864cd013495fbde78a58b0b91"
+  },
+  "materials_cofgen_1_to_6_decimal_strings": {
+    "B01": [
+      "0.02",
+      "0.427494",
+      "31.225016",
+      "0.021659",
+      "0.98087",
+      "1.734737"
+    ],
+    "B03": [
+      "0.02",
+      "0.44279",
+      "19.077237",
+      "0.014993",
+      "0.139209",
+      "1.50488"
+    ],
+    "effective": [
+      "2.00000000000000004e-02",
+      "4.35142000000000029e-01",
+      "2.51511265000000002e+01",
+      "1.91065837655260660e-02",
+      "4.01230057992658817e-01",
+      "1.58544969822988002e+00"
+    ]
+  },
+  "cofgen_remaining": "E1 patch: 7=1-1/6, 8=4, 12=0.99*3; original LOW05-A fixture index 10=4.75, 11=0.999, 22=-1e6, 23=1e-12; others zero. KSATEXM disabled. Verify exact material mapping before pilot; no refit.",
+  "fit_scope": "Effective fit used seven pressure heads -90 to -60 cm; wet -25 cm is extrapolation. Report initial storage per tile, weighted initial and final storage and storage changes; do not interpret close uptake as equivalent absolute storage.",
+  "geometry": {
+    "depth_cm": 3,
+    "four_cell_widths_cm": [
+      0.5,
+      0.5,
+      1,
+      1
+    ],
+    "four_cell_centres_cm": [
+      -0.25,
+      -0.75,
+      -1.5,
+      -2.5
+    ],
+    "four_cell_distances_cm": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      0.5
+    ],
+    "D2": "split each of four cells into eight equal subcells",
+    "reference_surface_elevation_m": 0,
+    "lower_face_elevation_m": -0.03,
+    "initial_pressure_profile": "h(z)=h_b+z_b(cm)-z(cm); evaluate constitutive water content for each material; independent zero prior right derivative only for hydrostatic equilibrium"
+  },
+  "boundary_semantics": {
+    "legacy": "Historical E1 used DATE5/HBOT5 time-table selection; SCALE_E1_TRAJECTORY.patch retains provenance that earlier LOW05-A fixed-original-proposal replay was bit-identical. Do not assert a different realized within-window trajectory without a matched replay.",
+    "production": "Admitted typed bottom_mode=5, ordinary_prescribed_head=false, no allocated legacy_swbotb5_control; h_b(cm)=100*(H_m-z_bottom_m), zero top flux.",
+    "comparison": "Same target hydraulic head and origin for production and independent trials; historical E1 is context, not an equality or pass target."
+  },
+  "representations": {
+    "explicit": {
+      "materials": [
+        "B01",
+        "B03"
+      ],
+      "area_fractions": [
+        0.5,
+        0.5
+      ]
+    },
+    "effective": {
+      "materials": [
+        "effective"
+      ],
+      "area_fractions": [
+        1.0
+      ]
+    },
+    "homogeneous_n1": {
+      "materials": [
+        "B01",
+        "B01"
+      ],
+      "area_fractions": [
+        0.5,
+        0.5
+      ]
+    },
+    "homogeneous_11": {
+      "materials": [
+        "B01"
+      ],
+      "area_fractions": [
+        1.0
+      ]
+    }
+  },
+  "groundwater": {
+    "model": "one confined active GWF cell and CHD neighbour, 1 m x 1 m, saturated thickness 1 m; identical confined geometry and datum for both representations",
+    "C": [
+      0.005,
+      0.02
+    ],
+    "window_day": 0.5,
+    "cell_area_m2": 1,
+    "storage_role": "HEAD_STATE_CAPACITANCE",
+    "ss_per_m": "C/2 (for 1 m thickness)",
+    "horizontal_K_m_per_day": "C for unit geometry, thickness 1m and 0.5d",
+    "initial_head_m": "z_bottom_m + h0_cm/100",
+    "chd_head_m": "H0 + 2*free_rise_cm/100",
+    "free_head_rise_cm": 1,
+    "drainage_owner": "NONE",
+    "root_extraction": false,
+    "sto_not_independent_physical_storage": true
+  },
+  "numerical_design": {
+    "solver": "Reference",
+    "fixed_budget_fixture_route": "Use F-GC49D production registry/context/ABI, direct typed registry bind with its default disabled optional temporal_budget_policy, as in existing production qualification fixture. This is a fixed-budget research configuration, not the general application bootstrap policy.",
+    "bootstrap_policy_check": "The production bootstrap auto-enables the history-dependent policy (coefficient 0.65, floor 1e-5 cm), which can overwrite the explicit temporal budget. Do not disable/change this owner. Run a separately identified observation of it only when available; do not combine with D0/D1/D2.",
+    "levels": {
+      "D1": {
+        "nodes": 4,
+        "budget_cm": "0.0025"
+      },
+      "D0": {
+        "nodes": 4,
+        "budget_cm": "0.005"
+      },
+      "D2": {
+        "nodes": 32,
+        "budget_cm": "0.0025"
+      }
+    },
+    "temporal_certificate_limit": 1,
+    "mass_tolerance_cm": 1e-12,
+    "retry_scale": 0.5,
+    "max_halvings": 28,
+    "max_accepted_substeps": 512,
+    "max_coupling_iterations": 40,
+    "mf6_version": "6.8.0",
+    "mf6_archive_sha256": "33edf988b672a9f282d6773304c079d0f180541f6fe0c6555265d9c71841256e",
+    "require_effective_config_receipt": true,
+    "predictor_seed": "Use separately declared numerical initial predictor metadata via the existing plan composition; do not misrepresent synthetic seed as a measured prescribed-qbot derivative; physical correctors request real accepted-trajectory tangent. Freeze seed before any production run.",
+    "IMS": "Use existing one-cell compatible stopping controls only after checking residual budget applicability to this linear geometry. Preserve 1e-15 m/s gate; no relaxation."
+  },
+  "matrix": {
+    "primary_count": 24,
+    "pilot_D1_count": 8,
+    "refinement_count": 16,
+    "zero_exchange_count": 4,
+    "homogeneous_control_count": 2,
+    "oracle": "Fresh constant-WEL MODFLOW q(H), independent real-SWAP accepted-origin trials at matching head and discretization; bracket and root satisfy existing physical residual gate. One separate oracle per primary case, reusing verified groundwater relation only within identical geometry/configuration.",
+    "optional_interaction": "32 cells / 0.005 cm only as separately registered follow-up; no converged-order or error-bound claim."
+  },
+  "acceptance_unchanged": {
+    "authority": "F-GC fixed interface canonical admission and F-GC49D; no existing test or contract change",
+    "flux_residual_m_per_s": 1e-15,
+    "independent_head_guard_m": 5e-10,
+    "independent_physical_residual_m_per_s": 1e-15,
+    "mass": "existing unrounded SWAP and native MF6 budget, binary API component identity, stopping-flow gate where applicable",
+    "transaction": "all preflights; exactly one prepared solve/window; MODFLOW finalize then SWAP commits then ledger commits; rejected trials zero state/mass; committed-only restart",
+    "historical_difference_not_a_gate": true
+  },
+  "decomposition": {
+    "common_head_aggregation": "Ueff(Hexp_oracle)-Uexp(Hexp_oracle)",
+    "feedback": "Ueff(Heff_oracle)-Ueff(Hexp_oracle)",
+    "contrast": "D=Yeff-Yexp; Dprod_D0 = Doracle_D2 + (Doracle_D1-Doracle_D2) + (Doracle_D0-Doracle_D1) + (Dprod_D0-Doracle_D0); all signed absolute units before percentages",
+    "coupling": "Yprod-Yoracle for each representation and same discrete setting; independent physical residual at production endpoint plus head guard required",
+    "time": "D0-D1 per representation",
+    "space": "D1-D2 per representation",
+    "solver": "Reference only; no separate solver convergence-order claim or independent error bound",
+    "metrics": [
+      "tile uptake",
+      "weighted uptake",
+      "initial/final storage and storage change",
+      "final head",
+      "signed flux residuals",
+      "native component budgets",
+      "accepted/rejected trials",
+      "revisions",
+      "ledger commits",
+      "elapsed costs",
+      "fresh-process replay",
+      "O0/O2"
+    ]
+  },
+  "claim_ceiling": "Synthetic one-window mechanism on exact materials and two C values; no field-scale transferability, no broad E2, no production admission, no change to legacy or canonical criteria."
+}
