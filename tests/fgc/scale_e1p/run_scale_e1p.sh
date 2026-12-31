@@ -15,14 +15,30 @@ export PYTHONDONTWRITEBYTECODE=1
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 mkdir -p "$BUILD/downloads" "$BUILD/modflow-bin"
-python3 - <<PYMF6
-from pathlib import Path
-from flopy.utils.get_modflow import run_main
-run_main(Path("$BUILD/modflow-bin"),owner="MODFLOW-ORG",repo="modflow6",release_id="6.8.0",
-         subset={"mf6","libmf6.so"},downloads_dir=Path("$BUILD/downloads"),force=True,quiet=False)
-PYMF6
+# Use the exact release asset previously resolved by the pinned FloPy
+# downloader. Direct public asset retrieval avoids anonymous API rate limits.
+# Check the unchanged preregistered archive hash BEFORE extracting anything.
 ARCHIVE="$BUILD/downloads/modflow6-6.8.0-linux.zip"
+curl --fail --location --retry 3 --silent --show-error \
+  "https://github.com/MODFLOW-ORG/modflow6/releases/download/6.8.0/mf6.8.0_linux.zip" \
+  -o "$ARCHIVE"
 echo "33edf988b672a9f282d6773304c079d0f180541f6fe0c6555265d9c71841256e  $ARCHIVE" | sha256sum -c -
+python3 - "$ARCHIVE" "$BUILD/modflow-bin" <<'PYMF6'
+from pathlib import Path
+from zipfile import ZipFile
+from shutil import copyfileobj
+import sys
+archive, destination=Path(sys.argv[1]), Path(sys.argv[2])
+with ZipFile(archive) as source:
+    for name in ("mf6", "libmf6.so"):
+        members=[m for m in source.infolist() if not m.is_dir() and Path(m.filename).name==name]
+        if len(members)!=1:
+            raise RuntimeError(f"expected exactly one {name} in pinned release archive: {len(members)}")
+        target=destination/name
+        with source.open(members[0]) as src,target.open("wb") as dst:
+            copyfileobj(src,dst)
+        target.chmod(0o755)
+PYMF6
 {
   git rev-parse HEAD
   gfortran --version

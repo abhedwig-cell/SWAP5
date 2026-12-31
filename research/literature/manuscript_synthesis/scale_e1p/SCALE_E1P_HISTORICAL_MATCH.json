@@ -1,0 +1,3049 @@
+{
+  "schema": "PUB-SG.SCALE-E1P.historical_common_head_match.v1",
+  "historical_revision": "c309f2ae8c70f1e5a72d1c005d677b0d0cfaeab4",
+  "historical_git_blob": "76c52ac70f9cad34b7ebc574fb026ac41455ff5d",
+  "historical_result_file_sha256": "297a66f9846a061212acb32f9be3afac6a70421f22a1a34e69c934dfd103b1b1",
+  "new_revision": "e82ba608cd035f8f29db5a44c9b7b409d204811e",
+  "new_run_id": 52854501503,
+  "artifact_id": 18288741411,
+  "scope": "observational match of actual trial uptake and accepted substep count at common lower-face heads; not exhaustive trajectory/candidate state equivalence or production qualification",
+  "matching_rule": "absolute head-rise difference < 1e-11 cm; same initial regime, material and D1 grid/budget; match observations from historical bisection and typed-fixed-head oracle; duplicates across C retained",
+  "counts": {
+    "matched_tile_observations": 324,
+    "unique_regime_material_head": 303,
+    "identical_accepted_substep_counts": 324,
+    "new_roots_in_legacy_bracket": 8
+  },
+  "max_matched_uptake_difference_cm": 2.220446049250313e-16,
+  "max_root_uptake_difference_cm": 1.5261891750384393e-10,
+  "cases": {
+    "D1_dry_C0005_explicit": {
+      "historical_uptake_cm": 0.00229558227435539,
+      "new_uptake_cm": 0.002295582218853509,
+      "difference_cm": -5.550188086900221e-11,
+      "historical_root_rise_cm": 0.5408835709095001,
+      "new_root_rise_cm": 0.5408835578709636,
+      "historical_bracket_cm": [
+        0.5408835411071777,
+        0.5408836007118225
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B01",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B03",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B01",
+          "historical_uptake_cm": 0.0049685393849506765,
+          "new_uptake_cm": 0.0049685393849506765,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B03",
+          "historical_uptake_cm": 0.0035412571416111316,
+          "new_uptake_cm": 0.0035412571416111316,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B01",
+          "historical_uptake_cm": 0.0024760379841316515,
+          "new_uptake_cm": 0.0024760379841316515,
+          "historical_accepted_substeps": 62,
+          "new_accepted_substeps": 62
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B03",
+          "historical_uptake_cm": 0.001767137244175876,
+          "new_uptake_cm": 0.001767137244175876,
+          "historical_accepted_substeps": 62,
+          "new_accepted_substeps": 62
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "B01",
+          "historical_uptake_cm": 0.003720225538460631,
+          "new_uptake_cm": 0.003720225538460631,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "B03",
+          "historical_uptake_cm": 0.0026533250593812063,
+          "new_uptake_cm": 0.0026533250593812063,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.625,
+          "new_head_rise_cm": 0.6250000000000089,
+          "material": "B01",
+          "historical_uptake_cm": 0.0030976213992351953,
+          "new_uptake_cm": 0.0030976213992351953,
+          "historical_accepted_substeps": 69,
+          "new_accepted_substeps": 69
+        },
+        {
+          "historical_head_rise_cm": 0.625,
+          "new_head_rise_cm": 0.6250000000000089,
+          "material": "B03",
+          "historical_uptake_cm": 0.002210012991120003,
+          "new_uptake_cm": 0.002210012991120003,
+          "historical_accepted_substeps": 68,
+          "new_accepted_substeps": 68
+        },
+        {
+          "historical_head_rise_cm": 0.5625,
+          "new_head_rise_cm": 0.5624999999999991,
+          "material": "B01",
+          "historical_uptake_cm": 0.0027866963365433817,
+          "new_uptake_cm": 0.0027866963365433817,
+          "historical_accepted_substeps": 65,
+          "new_accepted_substeps": 65
+        },
+        {
+          "historical_head_rise_cm": 0.5625,
+          "new_head_rise_cm": 0.5624999999999991,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019885202639429167,
+          "new_uptake_cm": 0.0019885202639429167,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.53125,
+          "new_head_rise_cm": 0.5312500000000053,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026313374215929386,
+          "new_uptake_cm": 0.0026313374215929386,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.53125,
+          "new_head_rise_cm": 0.5312500000000053,
+          "material": "B03",
+          "historical_uptake_cm": 0.0018778146285391983,
+          "new_uptake_cm": 0.0018778146285391983,
+          "historical_accepted_substeps": 62,
+          "new_accepted_substeps": 62
+        },
+        {
+          "historical_head_rise_cm": 0.546875,
+          "new_head_rise_cm": 0.5468750000000022,
+          "material": "B01",
+          "historical_uptake_cm": 0.0027090063780291773,
+          "new_uptake_cm": 0.0027090063780291773,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.546875,
+          "new_head_rise_cm": 0.5468750000000022,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019331645224740512,
+          "new_uptake_cm": 0.0019331645224740512,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5390625,
+          "new_head_rise_cm": 0.5390624999999982,
+          "material": "B01",
+          "historical_uptake_cm": 0.00267017189844887,
+          "new_uptake_cm": 0.00267017189844887,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5390625,
+          "new_head_rise_cm": 0.5390624999999982,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019054890971581528,
+          "new_uptake_cm": 0.0019054890971581528,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.54296875,
+          "new_head_rise_cm": 0.5429687499999947,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026895868919937227,
+          "new_uptake_cm": 0.0026895868919937227,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.54296875,
+          "new_head_rise_cm": 0.5429687499999947,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019193265422279282,
+          "new_uptake_cm": 0.0019193265422279282,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.541015625,
+          "new_head_rise_cm": 0.5410156249999964,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679881027052966,
+          "new_uptake_cm": 0.002679881027053077,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.541015625,
+          "new_head_rise_cm": 0.5410156249999964,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019124077664964823,
+          "new_uptake_cm": 0.0019124077664964823,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5400390625,
+          "new_head_rise_cm": 0.5400390624999973,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026750264314487904,
+          "new_uptake_cm": 0.0026750264314487904,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5400390625,
+          "new_head_rise_cm": 0.5400390624999973,
+          "material": "B03",
+          "historical_uptake_cm": 0.001908948418527956,
+          "new_uptake_cm": 0.001908948418527956,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.54052734375,
+          "new_head_rise_cm": 0.5405273437499969,
+          "material": "B01",
+          "historical_uptake_cm": 0.002677453721425249,
+          "new_uptake_cm": 0.002677453721425249,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.54052734375,
+          "new_head_rise_cm": 0.5405273437499969,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019106780891873232,
+          "new_uptake_cm": 0.0019106780891873232,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.540771484375,
+          "new_head_rise_cm": 0.5407714843749911,
+          "material": "B01",
+          "historical_uptake_cm": 0.002678667372282839,
+          "new_uptake_cm": 0.002678667372282617,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.540771484375,
+          "new_head_rise_cm": 0.5407714843749911,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019115429270106787,
+          "new_uptake_cm": 0.0019115429270106787,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408935546875,
+          "new_head_rise_cm": 0.5408935546874938,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679274199178905,
+          "new_uptake_cm": 0.002679274199178905,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408935546875,
+          "new_head_rise_cm": 0.5408935546874938,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119753465455247,
+          "new_uptake_cm": 0.0019119753465455247,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.54083251953125,
+          "new_head_rise_cm": 0.5408325195312425,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026789707856085254,
+          "new_uptake_cm": 0.0026789707856084144,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.54083251953125,
+          "new_head_rise_cm": 0.5408325195312425,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019117591367261433,
+          "new_uptake_cm": 0.0019117591367261433,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.540863037109375,
+          "new_head_rise_cm": 0.5408630371093626,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026791224923629064,
+          "new_uptake_cm": 0.0026791224923629064,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.540863037109375,
+          "new_head_rise_cm": 0.5408630371093626,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019118672416231774,
+          "new_uptake_cm": 0.0019118672416229554,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408782958984375,
+          "new_head_rise_cm": 0.5408782958984282,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679198345763356,
+          "new_uptake_cm": 0.002679198345763356,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408782958984375,
+          "new_head_rise_cm": 0.5408782958984282,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119212940810204,
+          "new_uptake_cm": 0.0019119212940810204,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408859252929688,
+          "new_head_rise_cm": 0.5408859252929554,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679236272469243,
+          "new_uptake_cm": 0.002679236272469132,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408859252929688,
+          "new_head_rise_cm": 0.5408859252929554,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119483203124954,
+          "new_uptake_cm": 0.0019119483203124954,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408821105957031,
+          "new_head_rise_cm": 0.5408821105956862,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026792173091158,
+          "new_uptake_cm": 0.002679217309115578,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408821105957031,
+          "new_head_rise_cm": 0.5408821105956862,
+          "material": "B03",
+          "historical_uptake_cm": 0.001911934807196758,
+          "new_uptake_cm": 0.0019119348071965359,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408840179443359,
+          "new_head_rise_cm": 0.5408840179443208,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679226790792355,
+          "new_uptake_cm": 0.002679226790792355,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408840179443359,
+          "new_head_rise_cm": 0.5408840179443208,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119415637545156,
+          "new_uptake_cm": 0.0019119415637545156,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408830642700195,
+          "new_head_rise_cm": 0.5408830642700035,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026792220499539665,
+          "new_uptake_cm": 0.0026792220499539665,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408830642700195,
+          "new_head_rise_cm": 0.5408830642700035,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119381854757478,
+          "new_uptake_cm": 0.0019119381854757478,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408835411071777,
+          "new_head_rise_cm": 0.5408835411071622,
+          "material": "B01",
+          "historical_uptake_cm": 0.0026792244203731608,
+          "new_uptake_cm": 0.0026792244203729387,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408835411071777,
+          "new_head_rise_cm": 0.5408835411071622,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119398746150207,
+          "new_uptake_cm": 0.0019119398746150207,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408837795257568,
+          "new_head_rise_cm": 0.5408837795257471,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679225605582869,
+          "new_uptake_cm": 0.002679225605582647,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408837795257568,
+          "new_head_rise_cm": 0.5408837795257471,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119407191847682,
+          "new_uptake_cm": 0.0019119407191847682,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408836603164673,
+          "new_head_rise_cm": 0.5408836603164602,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679225012978015,
+          "new_uptake_cm": 0.002679225012978015,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408836603164673,
+          "new_head_rise_cm": 0.5408836603164602,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119402968998944,
+          "new_uptake_cm": 0.0019119402968998944,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408836007118225,
+          "new_head_rise_cm": 0.5408836007118056,
+          "material": "B01",
+          "historical_uptake_cm": 0.002679224716675699,
+          "new_uptake_cm": 0.002679224716675477,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408836007118225,
+          "new_head_rise_cm": 0.5408836007118056,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119400857574576,
+          "new_uptake_cm": 0.0019119400857574576,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.5408835709095001,
+          "new_head_rise_cm": 0.5408835709094895,
+          "material": "B01",
+          "historical_uptake_cm": 0.00267922456852443,
+          "new_uptake_cm": 0.0026792245685242078,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5408835709095001,
+          "new_head_rise_cm": 0.5408835709094895,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019119399801863501,
+          "new_uptake_cm": 0.0019119399801863501,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        }
+      ]
+    },
+    "D1_dry_C0005_effective": {
+      "historical_uptake_cm": 0.002285090667670575,
+      "new_uptake_cm": 0.0022850906126397064,
+      "difference_cm": -5.5030868750804984e-11,
+      "historical_root_rise_cm": 0.542981892824173,
+      "new_root_rise_cm": 0.5429818797856756,
+      "historical_bracket_cm": [
+        0.5429818630218506,
+        0.5429819226264954
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "effective",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "effective",
+          "historical_uptake_cm": 0.004218770202669919,
+          "new_uptake_cm": 0.004218770202669919,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "effective",
+          "historical_uptake_cm": 0.0021037174508078405,
+          "new_uptake_cm": 0.0021037174508078405,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "effective",
+          "historical_uptake_cm": 0.0031598341662126828,
+          "new_uptake_cm": 0.0031598341662126828,
+          "historical_accepted_substeps": 76,
+          "new_accepted_substeps": 76
+        },
+        {
+          "historical_head_rise_cm": 0.625,
+          "new_head_rise_cm": 0.6250000000000089,
+          "material": "effective",
+          "historical_uptake_cm": 0.002631422594514765,
+          "new_uptake_cm": 0.002631422594514765,
+          "historical_accepted_substeps": 69,
+          "new_accepted_substeps": 69
+        },
+        {
+          "historical_head_rise_cm": 0.5625,
+          "new_head_rise_cm": 0.5624999999999991,
+          "material": "effective",
+          "historical_uptake_cm": 0.002367481439734198,
+          "new_uptake_cm": 0.002367481439734198,
+          "historical_accepted_substeps": 65,
+          "new_accepted_substeps": 65
+        },
+        {
+          "historical_head_rise_cm": 0.53125,
+          "new_head_rise_cm": 0.5312500000000053,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022355772954167907,
+          "new_uptake_cm": 0.0022355772954167907,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.546875,
+          "new_head_rise_cm": 0.5468750000000022,
+          "material": "effective",
+          "historical_uptake_cm": 0.002301522403253653,
+          "new_uptake_cm": 0.002301522403253653,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5390625,
+          "new_head_rise_cm": 0.5390624999999982,
+          "material": "effective",
+          "historical_uptake_cm": 0.00226854784315611,
+          "new_uptake_cm": 0.00226854784315611,
+          "historical_accepted_substeps": 63,
+          "new_accepted_substeps": 63
+        },
+        {
+          "historical_head_rise_cm": 0.54296875,
+          "new_head_rise_cm": 0.5429687499999947,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022850351965797433,
+          "new_uptake_cm": 0.0022850351965797433,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.544921875,
+          "new_head_rise_cm": 0.5449218749999929,
+          "material": "effective",
+          "historical_uptake_cm": 0.002293278713844993,
+          "new_uptake_cm": 0.002293278713844993,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5439453125,
+          "new_head_rise_cm": 0.5439453124999938,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022891569336944695,
+          "new_uptake_cm": 0.0022891569336944695,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.54345703125,
+          "new_head_rise_cm": 0.5434570312499942,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022870960597576317,
+          "new_uptake_cm": 0.0022870960597576317,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.543212890625,
+          "new_head_rise_cm": 0.543212890625,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022860656268237634,
+          "new_uptake_cm": 0.0022860656268237634,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5430908203125,
+          "new_head_rise_cm": 0.5430908203124973,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022855504113654668,
+          "new_uptake_cm": 0.0022855504113654668,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.54302978515625,
+          "new_head_rise_cm": 0.543029785156246,
+          "material": "effective",
+          "historical_uptake_cm": 0.00228529280388845,
+          "new_uptake_cm": 0.00228529280388845,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.542999267578125,
+          "new_head_rise_cm": 0.5429992675781259,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285164000213058,
+          "new_uptake_cm": 0.002285164000213058,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429840087890625,
+          "new_head_rise_cm": 0.5429840087890603,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022850995983909606,
+          "new_uptake_cm": 0.0022850995983909606,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429763793945312,
+          "new_head_rise_cm": 0.542976379394533,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022850673974841307,
+          "new_uptake_cm": 0.0022850673974841307,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429801940917969,
+          "new_head_rise_cm": 0.5429801940918022,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022850834979372125,
+          "new_uptake_cm": 0.0022850834979372125,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429821014404297,
+          "new_head_rise_cm": 0.5429821014404368,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285091548164031,
+          "new_uptake_cm": 0.002285091548164031,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429811477661133,
+          "new_head_rise_cm": 0.5429811477661195,
+          "material": "effective",
+          "historical_uptake_cm": 0.0022850875230506773,
+          "new_uptake_cm": 0.0022850875230506773,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429816246032715,
+          "new_head_rise_cm": 0.5429816246032781,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285089535607243,
+          "new_uptake_cm": 0.002285089535607243,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429818630218506,
+          "new_head_rise_cm": 0.542981863021863,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285090541885637,
+          "new_uptake_cm": 0.002285090541885637,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429819822311401,
+          "new_head_rise_cm": 0.5429819822311499,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285091045024723,
+          "new_uptake_cm": 0.002285091045024945,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.5429819226264954,
+          "new_head_rise_cm": 0.5429819226265065,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285090793455291,
+          "new_uptake_cm": 0.002285090793455291,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        },
+        {
+          "historical_head_rise_cm": 0.542981892824173,
+          "new_head_rise_cm": 0.5429818928241792,
+          "material": "effective",
+          "historical_uptake_cm": 0.002285090667670575,
+          "new_uptake_cm": 0.002285090667670575,
+          "historical_accepted_substeps": 64,
+          "new_accepted_substeps": 64
+        }
+      ]
+    },
+    "D1_dry_C0020_explicit": {
+      "historical_uptake_cm": 0.0035056885808842364,
+      "new_uptake_cm": 0.0035056885411161587,
+      "difference_cm": -3.9768077719770645e-11,
+      "historical_root_rise_cm": 0.8247155845165253,
+      "new_root_rise_cm": 0.8247155752032942,
+      "historical_bracket_cm": [
+        0.8247155547142029,
+        0.8247156143188477
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B01",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B03",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B01",
+          "historical_uptake_cm": 0.0049685393849506765,
+          "new_uptake_cm": 0.0049685393849506765,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B03",
+          "historical_uptake_cm": 0.0035412571416111316,
+          "new_uptake_cm": 0.0035412571416111316,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B01",
+          "historical_uptake_cm": 0.0024760379841316515,
+          "new_uptake_cm": 0.0024760379841316515,
+          "historical_accepted_substeps": 62,
+          "new_accepted_substeps": 62
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B03",
+          "historical_uptake_cm": 0.001767137244175876,
+          "new_uptake_cm": 0.001767137244175876,
+          "historical_accepted_substeps": 62,
+          "new_accepted_substeps": 62
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "B01",
+          "historical_uptake_cm": 0.003720225538460631,
+          "new_uptake_cm": 0.003720225538460631,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "B03",
+          "historical_uptake_cm": 0.0026533250593812063,
+          "new_uptake_cm": 0.0026533250593812063,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "B01",
+          "historical_uptake_cm": 0.0043438644678919225,
+          "new_uptake_cm": 0.0043438644678919225,
+          "historical_accepted_substeps": 79,
+          "new_accepted_substeps": 79
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "B03",
+          "historical_uptake_cm": 0.0030970731018618025,
+          "new_uptake_cm": 0.0030970731018618025,
+          "historical_accepted_substeps": 81,
+          "new_accepted_substeps": 81
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "B01",
+          "historical_uptake_cm": 0.004031920910758879,
+          "new_uptake_cm": 0.004031920910758879,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "B03",
+          "historical_uptake_cm": 0.0028751441057943694,
+          "new_uptake_cm": 0.0028751441057943694,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.84375,
+          "new_head_rise_cm": 0.8437500000000098,
+          "material": "B01",
+          "historical_uptake_cm": 0.004187864337620528,
+          "new_uptake_cm": 0.004187864337620528,
+          "historical_accepted_substeps": 79,
+          "new_accepted_substeps": 79
+        },
+        {
+          "historical_head_rise_cm": 0.84375,
+          "new_head_rise_cm": 0.8437500000000098,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029860951998599283,
+          "new_uptake_cm": 0.0029860951998599283,
+          "historical_accepted_substeps": 80,
+          "new_accepted_substeps": 80
+        },
+        {
+          "historical_head_rise_cm": 0.828125,
+          "new_head_rise_cm": 0.8281250000000018,
+          "material": "B01",
+          "historical_uptake_cm": 0.00410988632264242,
+          "new_uptake_cm": 0.00410988632264242,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.828125,
+          "new_head_rise_cm": 0.8281250000000018,
+          "material": "B03",
+          "historical_uptake_cm": 0.002930616642065287,
+          "new_uptake_cm": 0.002930616642065287,
+          "historical_accepted_substeps": 79,
+          "new_accepted_substeps": 79
+        },
+        {
+          "historical_head_rise_cm": 0.8203125,
+          "new_head_rise_cm": 0.8203125000000089,
+          "material": "B01",
+          "historical_uptake_cm": 0.004070896025902715,
+          "new_uptake_cm": 0.004070896025902826,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8203125,
+          "new_head_rise_cm": 0.8203125000000089,
+          "material": "B03",
+          "historical_uptake_cm": 0.002902879088727106,
+          "new_uptake_cm": 0.002902879088727328,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82421875,
+          "new_head_rise_cm": 0.8242187500000053,
+          "material": "B01",
+          "historical_uptake_cm": 0.004090386917880662,
+          "new_uptake_cm": 0.004090386917880662,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.82421875,
+          "new_head_rise_cm": 0.8242187500000053,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029167472193134536,
+          "new_uptake_cm": 0.0029167472193134536,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.826171875,
+          "new_head_rise_cm": 0.8261718750000036,
+          "material": "B01",
+          "historical_uptake_cm": 0.004100132740980311,
+          "new_uptake_cm": 0.004100132740980311,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.826171875,
+          "new_head_rise_cm": 0.8261718750000036,
+          "material": "B03",
+          "historical_uptake_cm": 0.00292368144438937,
+          "new_uptake_cm": 0.00292368144438937,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8251953125,
+          "new_head_rise_cm": 0.8251953125000044,
+          "material": "B01",
+          "historical_uptake_cm": 0.004095259798003847,
+          "new_uptake_cm": 0.004095259798003847,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8251953125,
+          "new_head_rise_cm": 0.8251953125000044,
+          "material": "B03",
+          "historical_uptake_cm": 0.002920214318536063,
+          "new_uptake_cm": 0.002920214318536063,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82470703125,
+          "new_head_rise_cm": 0.8247070312500049,
+          "material": "B01",
+          "historical_uptake_cm": 0.00409282335008565,
+          "new_uptake_cm": 0.00409282335008565,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.82470703125,
+          "new_head_rise_cm": 0.8247070312500049,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029184807655957545,
+          "new_uptake_cm": 0.0029184807655957545,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.824951171875,
+          "new_head_rise_cm": 0.8249511718749991,
+          "material": "B01",
+          "historical_uptake_cm": 0.004094041572080598,
+          "new_uptake_cm": 0.004094041572080598,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.824951171875,
+          "new_head_rise_cm": 0.8249511718749991,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029193475412336856,
+          "new_uptake_cm": 0.0029193475412336856,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8248291015625,
+          "new_head_rise_cm": 0.8248291015624964,
+          "material": "B01",
+          "historical_uptake_cm": 0.004093432460592017,
+          "new_uptake_cm": 0.004093432460592017,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8248291015625,
+          "new_head_rise_cm": 0.8248291015624964,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029189141532066643,
+          "new_uptake_cm": 0.0029189141532066643,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82476806640625,
+          "new_head_rise_cm": 0.8247680664062562,
+          "material": "B01",
+          "historical_uptake_cm": 0.0040931279052162095,
+          "new_uptake_cm": 0.0040931279052162095,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.82476806640625,
+          "new_head_rise_cm": 0.8247680664062562,
+          "material": "B03",
+          "historical_uptake_cm": 0.00291869745934914,
+          "new_uptake_cm": 0.00291869745934914,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.824737548828125,
+          "new_head_rise_cm": 0.824737548828125,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092975627620232,
+          "new_uptake_cm": 0.004092975627620232,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.824737548828125,
+          "new_head_rise_cm": 0.824737548828125,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185891124594576,
+          "new_uptake_cm": 0.0029185891124594576,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247222900390625,
+          "new_head_rise_cm": 0.8247222900390705,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092899488845281,
+          "new_uptake_cm": 0.004092899488845281,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247222900390625,
+          "new_head_rise_cm": 0.8247222900390705,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185349390243864,
+          "new_uptake_cm": 0.0029185349390243864,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247146606445312,
+          "new_head_rise_cm": 0.8247146606445321,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092861419463634,
+          "new_uptake_cm": 0.004092861419463634,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247146606445312,
+          "new_head_rise_cm": 0.8247146606445321,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185078523092933,
+          "new_uptake_cm": 0.0029185078523092933,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247184753417969,
+          "new_head_rise_cm": 0.8247184753418013,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092880454153902,
+          "new_uptake_cm": 0.004092880454153902,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247184753417969,
+          "new_head_rise_cm": 0.8247184753418013,
+          "material": "B03",
+          "historical_uptake_cm": 0.002918521395666618,
+          "new_uptake_cm": 0.002918521395666618,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247165679931641,
+          "new_head_rise_cm": 0.8247165679931667,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092870936808657,
+          "new_uptake_cm": 0.004092870936808657,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247165679931641,
+          "new_head_rise_cm": 0.8247165679931667,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185146239880666,
+          "new_uptake_cm": 0.0029185146239880666,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247156143188477,
+          "new_head_rise_cm": 0.8247156143188494,
+          "material": "B01",
+          "historical_uptake_cm": 0.00409286617813609,
+          "new_uptake_cm": 0.00409286617813609,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247156143188477,
+          "new_head_rise_cm": 0.8247156143188494,
+          "material": "B03",
+          "historical_uptake_cm": 0.002918511238148458,
+          "new_uptake_cm": 0.002918511238148458,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247151374816895,
+          "new_head_rise_cm": 0.8247151374816908,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092863798799806,
+          "new_uptake_cm": 0.004092863798799695,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247151374816895,
+          "new_head_rise_cm": 0.8247151374816908,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185095452288756,
+          "new_uptake_cm": 0.0029185095452288756,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247153759002686,
+          "new_head_rise_cm": 0.8247153759002757,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092864988467948,
+          "new_uptake_cm": 0.004092864988467948,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247153759002686,
+          "new_head_rise_cm": 0.8247153759002757,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185103916886668,
+          "new_uptake_cm": 0.0029185103916886668,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247154951095581,
+          "new_head_rise_cm": 0.8247154951095625,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092865583301908,
+          "new_uptake_cm": 0.004092865583301908,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247154951095581,
+          "new_head_rise_cm": 0.8247154951095625,
+          "material": "B03",
+          "historical_uptake_cm": 0.0029185108149185623,
+          "new_uptake_cm": 0.0029185108149187844,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247155547142029,
+          "new_head_rise_cm": 0.824715554714206,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092865880718999,
+          "new_uptake_cm": 0.004092865880718999,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247155547142029,
+          "new_head_rise_cm": 0.824715554714206,
+          "material": "B03",
+          "historical_uptake_cm": 0.002918511026533732,
+          "new_uptake_cm": 0.002918511026533732,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8247155845165253,
+          "new_head_rise_cm": 0.8247155845165333,
+          "material": "B01",
+          "historical_uptake_cm": 0.004092866029427378,
+          "new_uptake_cm": 0.0040928660294276,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8247155845165253,
+          "new_head_rise_cm": 0.8247155845165333,
+          "material": "B03",
+          "historical_uptake_cm": 0.002918511132341095,
+          "new_uptake_cm": 0.002918511132341095,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        }
+      ]
+    },
+    "D1_dry_C0020_effective": {
+      "historical_uptake_cm": 0.003481191869594502,
+      "new_uptake_cm": 0.0034811918932509123,
+      "difference_cm": 2.365641016410791e-11,
+      "historical_root_rise_cm": 0.8259404003620148,
+      "new_root_rise_cm": 0.8259404059499431,
+      "historical_bracket_cm": [
+        0.8259403705596924,
+        0.8259404301643372
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "effective",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "effective",
+          "historical_uptake_cm": 0.004218770202669919,
+          "new_uptake_cm": 0.004218770202669919,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "effective",
+          "historical_uptake_cm": 0.0021037174508078405,
+          "new_uptake_cm": 0.0021037174508078405,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000062,
+          "material": "effective",
+          "historical_uptake_cm": 0.0031598341662126828,
+          "new_uptake_cm": 0.0031598341662126828,
+          "historical_accepted_substeps": 76,
+          "new_accepted_substeps": 76
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "effective",
+          "historical_uptake_cm": 0.003688943270201195,
+          "new_uptake_cm": 0.003688943270201195,
+          "historical_accepted_substeps": 81,
+          "new_accepted_substeps": 81
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034242966111255324,
+          "new_uptake_cm": 0.0034242966111255324,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.84375,
+          "new_head_rise_cm": 0.8437500000000098,
+          "material": "effective",
+          "historical_uptake_cm": 0.0035566060166738467,
+          "new_uptake_cm": 0.0035566060166739577,
+          "historical_accepted_substeps": 80,
+          "new_accepted_substeps": 80
+        },
+        {
+          "historical_head_rise_cm": 0.828125,
+          "new_head_rise_cm": 0.8281250000000018,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034904501690931067,
+          "new_uptake_cm": 0.0034904501690931067,
+          "historical_accepted_substeps": 79,
+          "new_accepted_substeps": 79
+        },
+        {
+          "historical_head_rise_cm": 0.8203125,
+          "new_head_rise_cm": 0.8203125000000089,
+          "material": "effective",
+          "historical_uptake_cm": 0.003457367116714072,
+          "new_uptake_cm": 0.003457367116714072,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82421875,
+          "new_head_rise_cm": 0.8242187500000053,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034739034052948536,
+          "new_uptake_cm": 0.0034739034052948536,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.826171875,
+          "new_head_rise_cm": 0.8261718750000036,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034821718085447095,
+          "new_uptake_cm": 0.0034821718085447095,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8251953125,
+          "new_head_rise_cm": 0.8251953125000044,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034780375853394885,
+          "new_uptake_cm": 0.0034780375853394885,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82568359375,
+          "new_head_rise_cm": 0.825683593750004,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034801046915470257,
+          "new_uptake_cm": 0.0034801046915470257,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.825927734375,
+          "new_head_rise_cm": 0.8259277343749982,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481138248697224,
+          "new_uptake_cm": 0.003481138248697224,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8260498046875,
+          "new_head_rise_cm": 0.8260498046875009,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481655028283792,
+          "new_uptake_cm": 0.003481655028283792,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.82598876953125,
+          "new_head_rise_cm": 0.8259887695312496,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034813966384061867,
+          "new_uptake_cm": 0.0034813966384061867,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.825958251953125,
+          "new_head_rise_cm": 0.8259582519531294,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034812674435306112,
+          "new_uptake_cm": 0.0034812674435306112,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259429931640625,
+          "new_head_rise_cm": 0.8259429931640638,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481202846108644,
+          "new_uptake_cm": 0.003481202846108644,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259353637695312,
+          "new_head_rise_cm": 0.8259353637695366,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481170547401491,
+          "new_uptake_cm": 0.003481170547401491,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259391784667969,
+          "new_head_rise_cm": 0.8259391784668058,
+          "material": "effective",
+          "historical_uptake_cm": 0.00348118669675479,
+          "new_uptake_cm": 0.00348118669675479,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259410858154297,
+          "new_head_rise_cm": 0.8259410858154403,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481194771431606,
+          "new_uptake_cm": 0.003481194771431606,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259401321411133,
+          "new_head_rise_cm": 0.825940132141123,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034811907340931425,
+          "new_uptake_cm": 0.0034811907340932535,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259406089782715,
+          "new_head_rise_cm": 0.8259406089782817,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034811927527624853,
+          "new_uptake_cm": 0.0034811927527624853,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259403705596924,
+          "new_head_rise_cm": 0.8259403705596968,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034811917434277584,
+          "new_uptake_cm": 0.0034811917434277584,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259404897689819,
+          "new_head_rise_cm": 0.8259404897689837,
+          "material": "effective",
+          "historical_uptake_cm": 0.0034811922480950663,
+          "new_uptake_cm": 0.0034811922480950663,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259404301643372,
+          "new_head_rise_cm": 0.8259404301643403,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481191995761357,
+          "new_uptake_cm": 0.003481191995761357,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.8259404003620148,
+          "new_head_rise_cm": 0.825940400362013,
+          "material": "effective",
+          "historical_uptake_cm": 0.003481191869594502,
+          "new_uptake_cm": 0.003481191869594502,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        }
+      ]
+    },
+    "D1_wet_C0005_explicit": {
+      "historical_uptake_cm": 0.002790320216665809,
+      "new_uptake_cm": 0.002790320134397617,
+      "difference_cm": -8.226819225853887e-11,
+      "historical_root_rise_cm": 0.4419359862804413,
+      "new_root_rise_cm": 0.4419359732419248,
+      "historical_bracket_cm": [
+        0.4419359564781189,
+        0.44193601608276367
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B01",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B03",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B01",
+          "historical_uptake_cm": 0.00815158167226171,
+          "new_uptake_cm": 0.00815158167226171,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B03",
+          "historical_uptake_cm": 0.004464680329244297,
+          "new_uptake_cm": 0.004464680329244297,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B01",
+          "historical_uptake_cm": 0.004078515222061929,
+          "new_uptake_cm": 0.004078515222061929,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B03",
+          "historical_uptake_cm": 0.0022347754808702547,
+          "new_uptake_cm": 0.0022347754808702547,
+          "historical_accepted_substeps": 60,
+          "new_accepted_substeps": 60
+        },
+        {
+          "historical_head_rise_cm": 0.25,
+          "new_head_rise_cm": 0.2500000000000002,
+          "material": "B01",
+          "historical_uptake_cm": 0.0020329730786299294,
+          "new_uptake_cm": 0.0020329730786299294,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.25,
+          "new_head_rise_cm": 0.2500000000000002,
+          "material": "B03",
+          "historical_uptake_cm": 0.0011148972502890153,
+          "new_uptake_cm": 0.0011148972502890153,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.375,
+          "new_head_rise_cm": 0.3750000000000031,
+          "material": "B01",
+          "historical_uptake_cm": 0.0030593407934347283,
+          "new_uptake_cm": 0.0030593407934347283,
+          "historical_accepted_substeps": 53,
+          "new_accepted_substeps": 53
+        },
+        {
+          "historical_head_rise_cm": 0.375,
+          "new_head_rise_cm": 0.3750000000000031,
+          "material": "B03",
+          "historical_uptake_cm": 0.001676519275352728,
+          "new_uptake_cm": 0.001676519275352728,
+          "historical_accepted_substeps": 53,
+          "new_accepted_substeps": 53
+        },
+        {
+          "historical_head_rise_cm": 0.4375,
+          "new_head_rise_cm": 0.4375000000000018,
+          "material": "B01",
+          "historical_uptake_cm": 0.0035689762409443215,
+          "new_uptake_cm": 0.0035689762409443215,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4375,
+          "new_head_rise_cm": 0.4375000000000018,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019556849859867498,
+          "new_uptake_cm": 0.0019556849859867498,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.46875,
+          "new_head_rise_cm": 0.4687500000000011,
+          "material": "B01",
+          "historical_uptake_cm": 0.0038237596361445636,
+          "new_uptake_cm": 0.0038237596361445636,
+          "historical_accepted_substeps": 60,
+          "new_accepted_substeps": 60
+        },
+        {
+          "historical_head_rise_cm": 0.46875,
+          "new_head_rise_cm": 0.4687500000000011,
+          "material": "B03",
+          "historical_uptake_cm": 0.0020952410455827852,
+          "new_uptake_cm": 0.0020952410455827852,
+          "historical_accepted_substeps": 59,
+          "new_accepted_substeps": 59
+        },
+        {
+          "historical_head_rise_cm": 0.453125,
+          "new_head_rise_cm": 0.45312499999999867,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036963703618648758,
+          "new_uptake_cm": 0.0036963703618646537,
+          "historical_accepted_substeps": 59,
+          "new_accepted_substeps": 59
+        },
+        {
+          "historical_head_rise_cm": 0.453125,
+          "new_head_rise_cm": 0.45312499999999867,
+          "material": "B03",
+          "historical_uptake_cm": 0.002025466042079982,
+          "new_uptake_cm": 0.002025466042079982,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4453125,
+          "new_head_rise_cm": 0.4453125000000002,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036326738754950405,
+          "new_uptake_cm": 0.0036326738754950405,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4453125,
+          "new_head_rise_cm": 0.4453125000000002,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019905753892579536,
+          "new_uptake_cm": 0.0019905753892579536,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44140625,
+          "new_head_rise_cm": 0.4414062499999982,
+          "material": "B01",
+          "historical_uptake_cm": 0.003600825219871595,
+          "new_uptake_cm": 0.003600825219871595,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44140625,
+          "new_head_rise_cm": 0.4414062499999982,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019731303345784656,
+          "new_uptake_cm": 0.0019731303345784656,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.443359375,
+          "new_head_rise_cm": 0.44335937499999645,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036167495881369582,
+          "new_uptake_cm": 0.0036167495881369582,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.443359375,
+          "new_head_rise_cm": 0.44335937499999645,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019818528986712547,
+          "new_uptake_cm": 0.0019818528986712547,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4423828125,
+          "new_head_rise_cm": 0.44238281249999734,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036087874141126353,
+          "new_uptake_cm": 0.0036087874141126353,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4423828125,
+          "new_head_rise_cm": 0.44238281249999734,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019774916258112896,
+          "new_uptake_cm": 0.0019774916258112896,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44189453125,
+          "new_head_rise_cm": 0.4418945312499978,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036048063195184277,
+          "new_uptake_cm": 0.0036048063195184277,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44189453125,
+          "new_head_rise_cm": 0.4418945312499978,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975310982491374,
+          "new_uptake_cm": 0.001975310982491374,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.442138671875,
+          "new_head_rise_cm": 0.44213867187499756,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036067968674471373,
+          "new_uptake_cm": 0.0036067968674471373,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.442138671875,
+          "new_head_rise_cm": 0.44213867187499756,
+          "material": "B03",
+          "historical_uptake_cm": 0.001976401304725428,
+          "new_uptake_cm": 0.001976401304725428,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4420166015625,
+          "new_head_rise_cm": 0.44201660156250044,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036058015936406562,
+          "new_uptake_cm": 0.0036058015936406562,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4420166015625,
+          "new_head_rise_cm": 0.44201660156250044,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975856143751953,
+          "new_uptake_cm": 0.001975856143751953,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44195556640625,
+          "new_head_rise_cm": 0.4419555664062491,
+          "material": "B01",
+          "historical_uptake_cm": 0.003605303956619066,
+          "new_uptake_cm": 0.003605303956619066,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44195556640625,
+          "new_head_rise_cm": 0.4419555664062491,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019755835631574126,
+          "new_uptake_cm": 0.0019755835631574126,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.441925048828125,
+          "new_head_rise_cm": 0.44192504882812345,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036050551380786278,
+          "new_uptake_cm": 0.0036050551380786278,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.441925048828125,
+          "new_head_rise_cm": 0.44192504882812345,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975447272833275,
+          "new_uptake_cm": 0.001975447272833275,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4419403076171875,
+          "new_head_rise_cm": 0.4419403076171835,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051795473515114,
+          "new_uptake_cm": 0.0036051795473512893,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4419403076171875,
+          "new_head_rise_cm": 0.4419403076171835,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019755154179976753,
+          "new_uptake_cm": 0.0019755154179976753,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44193267822265625,
+          "new_head_rise_cm": 0.44193267822265625,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051173427156247,
+          "new_uptake_cm": 0.0036051173427156247,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44193267822265625,
+          "new_head_rise_cm": 0.44193267822265625,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754813454160303,
+          "new_uptake_cm": 0.0019754813454160303,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4419364929199219,
+          "new_head_rise_cm": 0.4419364929199199,
+          "material": "B01",
+          "historical_uptake_cm": 0.003605148445033679,
+          "new_uptake_cm": 0.003605148445033679,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4419364929199219,
+          "new_head_rise_cm": 0.4419364929199199,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754983817068528,
+          "new_uptake_cm": 0.0019754983817068528,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44193458557128906,
+          "new_head_rise_cm": 0.44193458557129084,
+          "material": "B01",
+          "historical_uptake_cm": 0.003605132893874652,
+          "new_uptake_cm": 0.003605132893874652,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44193458557128906,
+          "new_head_rise_cm": 0.44193458557129084,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754898635615525,
+          "new_uptake_cm": 0.0019754898635615525,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44193553924560547,
+          "new_head_rise_cm": 0.44193553924560813,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051406694541654,
+          "new_uptake_cm": 0.0036051406694541654,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44193553924560547,
+          "new_head_rise_cm": 0.44193553924560813,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754941226344247,
+          "new_uptake_cm": 0.0019754941226344247,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44193601608276367,
+          "new_head_rise_cm": 0.4419360160827668,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051445572438112,
+          "new_uptake_cm": 0.0036051445572438112,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44193601608276367,
+          "new_head_rise_cm": 0.4419360160827668,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754962521705277,
+          "new_uptake_cm": 0.0019754962521705277,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.44193577766418457,
+          "new_head_rise_cm": 0.44193577766418746,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051426133492104,
+          "new_uptake_cm": 0.0036051426133492104,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44193577766418457,
+          "new_head_rise_cm": 0.44193577766418746,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975495187402476,
+          "new_uptake_cm": 0.001975495187402476,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4419358968734741,
+          "new_head_rise_cm": 0.4419358968734799,
+          "material": "B01",
+          "historical_uptake_cm": 0.003605143585296622,
+          "new_uptake_cm": 0.003605143585296622,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4419358968734741,
+          "new_head_rise_cm": 0.4419358968734799,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975495719786613,
+          "new_uptake_cm": 0.001975495719786613,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4419359564781189,
+          "new_head_rise_cm": 0.44193595647812334,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051440712701055,
+          "new_uptake_cm": 0.0036051440712701055,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4419359564781189,
+          "new_head_rise_cm": 0.44193595647812334,
+          "material": "B03",
+          "historical_uptake_cm": 0.0019754959859785703,
+          "new_uptake_cm": 0.0019754959859785703,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.4419359862804413,
+          "new_head_rise_cm": 0.44193598628044506,
+          "material": "B01",
+          "historical_uptake_cm": 0.0036051443142570694,
+          "new_uptake_cm": 0.0036051443142570694,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4419359862804413,
+          "new_head_rise_cm": 0.44193598628044506,
+          "material": "B03",
+          "historical_uptake_cm": 0.001975496119074549,
+          "new_uptake_cm": 0.001975496119074549,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        }
+      ]
+    },
+    "D1_wet_C0005_effective": {
+      "historical_uptake_cm": 0.0027799693483783194,
+      "new_uptake_cm": 0.002779969383352343,
+      "difference_cm": 3.4974023677136756e-11,
+      "historical_root_rise_cm": 0.4440061151981354,
+      "new_root_rise_cm": 0.4440061207860668,
+      "historical_bracket_cm": [
+        0.444006085395813,
+        0.44400614500045776
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "effective",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "effective",
+          "historical_uptake_cm": 0.006257948901416954,
+          "new_uptake_cm": 0.006257948901416954,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "effective",
+          "historical_uptake_cm": 0.0031304027730103545,
+          "new_uptake_cm": 0.0031304027730103545,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.25,
+          "new_head_rise_cm": 0.2500000000000002,
+          "material": "effective",
+          "historical_uptake_cm": 0.0015603437522417885,
+          "new_uptake_cm": 0.0015603437522417885,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.375,
+          "new_head_rise_cm": 0.3750000000000031,
+          "material": "effective",
+          "historical_uptake_cm": 0.002348037185629037,
+          "new_uptake_cm": 0.002348037185629037,
+          "historical_accepted_substeps": 53,
+          "new_accepted_substeps": 53
+        },
+        {
+          "historical_head_rise_cm": 0.4375,
+          "new_head_rise_cm": 0.4375000000000018,
+          "material": "effective",
+          "historical_uptake_cm": 0.002739241520550717,
+          "new_uptake_cm": 0.002739241520550717,
+          "historical_accepted_substeps": 57,
+          "new_accepted_substeps": 57
+        },
+        {
+          "historical_head_rise_cm": 0.46875,
+          "new_head_rise_cm": 0.4687500000000011,
+          "material": "effective",
+          "historical_uptake_cm": 0.002934827636665638,
+          "new_uptake_cm": 0.002934827636665638,
+          "historical_accepted_substeps": 59,
+          "new_accepted_substeps": 59
+        },
+        {
+          "historical_head_rise_cm": 0.453125,
+          "new_head_rise_cm": 0.45312499999999867,
+          "material": "effective",
+          "historical_uptake_cm": 0.0028370426406465477,
+          "new_uptake_cm": 0.0028370426406465477,
+          "historical_accepted_substeps": 59,
+          "new_accepted_substeps": 59
+        },
+        {
+          "historical_head_rise_cm": 0.4453125,
+          "new_head_rise_cm": 0.4453125000000002,
+          "material": "effective",
+          "historical_uptake_cm": 0.002788145794211161,
+          "new_uptake_cm": 0.002788145794211161,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44140625,
+          "new_head_rise_cm": 0.4414062499999982,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027636971667355237,
+          "new_uptake_cm": 0.0027636971667355237,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.443359375,
+          "new_head_rise_cm": 0.44335937499999645,
+          "material": "effective",
+          "historical_uptake_cm": 0.002775921501697587,
+          "new_uptake_cm": 0.002775921501697587,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4443359375,
+          "new_head_rise_cm": 0.44433593749999556,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027820336532635714,
+          "new_uptake_cm": 0.0027820336532635714,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44384765625,
+          "new_head_rise_cm": 0.443847656249996,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027789775788074067,
+          "new_uptake_cm": 0.0027789775788074067,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.444091796875,
+          "new_head_rise_cm": 0.4440917968749958,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027805056163672237,
+          "new_uptake_cm": 0.0027805056163672237,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4439697265625,
+          "new_head_rise_cm": 0.44396972656249867,
+          "material": "effective",
+          "historical_uptake_cm": 0.002779741597670249,
+          "new_uptake_cm": 0.002779741597670249,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44403076171875,
+          "new_head_rise_cm": 0.44403076171875,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027801236070392754,
+          "new_uptake_cm": 0.0027801236070392754,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.444000244140625,
+          "new_head_rise_cm": 0.44400024414062433,
+          "material": "effective",
+          "historical_uptake_cm": 0.002779932602360091,
+          "new_uptake_cm": 0.002779932602360091,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4440155029296875,
+          "new_head_rise_cm": 0.4440155029296844,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027800281047010156,
+          "new_uptake_cm": 0.0027800281047010156,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400787353515625,
+          "new_head_rise_cm": 0.44400787353515714,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799803535308865,
+          "new_uptake_cm": 0.0027799803535308865,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4440040588378906,
+          "new_head_rise_cm": 0.44400405883788796,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799564779456,
+          "new_uptake_cm": 0.0027799564779456,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400596618652344,
+          "new_head_rise_cm": 0.44400596618652255,
+          "material": "effective",
+          "historical_uptake_cm": 0.002779968415738132,
+          "new_uptake_cm": 0.002779968415738132,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400691986083984,
+          "new_head_rise_cm": 0.44400691986083984,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799743846346203,
+          "new_uptake_cm": 0.0027799743846346203,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400644302368164,
+          "new_head_rise_cm": 0.4440064430236812,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799714001863762,
+          "new_uptake_cm": 0.0027799714001863762,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400620460510254,
+          "new_head_rise_cm": 0.4440062046051019,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799699079624762,
+          "new_uptake_cm": 0.002779969907962254,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.444006085395813,
+          "new_head_rise_cm": 0.44400608539580944,
+          "material": "effective",
+          "historical_uptake_cm": 0.002779969161850193,
+          "new_uptake_cm": 0.002779969161850193,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.44400614500045776,
+          "new_head_rise_cm": 0.4440061450004529,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799695349064457,
+          "new_uptake_cm": 0.0027799695349062237,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        },
+        {
+          "historical_head_rise_cm": 0.4440061151981354,
+          "new_head_rise_cm": 0.44400611519813116,
+          "material": "effective",
+          "historical_uptake_cm": 0.0027799693483783194,
+          "new_uptake_cm": 0.0027799693483783194,
+          "historical_accepted_substeps": 58,
+          "new_accepted_substeps": 58
+        }
+      ]
+    },
+    "D1_wet_C0020_explicit": {
+      "historical_uptake_cm": 0.004797054585691685,
+      "new_uptake_cm": 0.004797054433072767,
+      "difference_cm": -1.5261891750384393e-10,
+      "historical_root_rise_cm": 0.7601473033428192,
+      "new_root_rise_cm": 0.7601472791284314,
+      "historical_bracket_cm": [
+        0.7601472735404968,
+        0.7601473331451416
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B01",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "B03",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B01",
+          "historical_uptake_cm": 0.00815158167226171,
+          "new_uptake_cm": 0.00815158167226171,
+          "historical_accepted_substeps": 86,
+          "new_accepted_substeps": 86
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "B03",
+          "historical_uptake_cm": 0.004464680329244297,
+          "new_uptake_cm": 0.004464680329244297,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B01",
+          "historical_uptake_cm": 0.004078515222061929,
+          "new_uptake_cm": 0.004078515222061929,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "B03",
+          "historical_uptake_cm": 0.0022347754808702547,
+          "new_uptake_cm": 0.0022347754808702547,
+          "historical_accepted_substeps": 60,
+          "new_accepted_substeps": 60
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000007,
+          "material": "B01",
+          "historical_uptake_cm": 0.006115816284677278,
+          "new_uptake_cm": 0.006115816284677278,
+          "historical_accepted_substeps": 73,
+          "new_accepted_substeps": 73
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000007,
+          "material": "B03",
+          "historical_uptake_cm": 0.003350368546904736,
+          "new_uptake_cm": 0.003350368546904736,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "B01",
+          "historical_uptake_cm": 0.007133910305084257,
+          "new_uptake_cm": 0.007133910305084257,
+          "historical_accepted_substeps": 80,
+          "new_accepted_substeps": 80
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "B03",
+          "historical_uptake_cm": 0.003907688895165684,
+          "new_uptake_cm": 0.003907688895165684,
+          "historical_accepted_substeps": 82,
+          "new_accepted_substeps": 82
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "B01",
+          "historical_uptake_cm": 0.006624908759890857,
+          "new_uptake_cm": 0.006624908759891079,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "B03",
+          "historical_uptake_cm": 0.0036290648890959787,
+          "new_uptake_cm": 0.0036290648890959787,
+          "historical_accepted_substeps": 78,
+          "new_accepted_substeps": 78
+        },
+        {
+          "historical_head_rise_cm": 0.78125,
+          "new_head_rise_cm": 0.78125,
+          "material": "B01",
+          "historical_uptake_cm": 0.006370374820550362,
+          "new_uptake_cm": 0.00637037482055014,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.78125,
+          "new_head_rise_cm": 0.78125,
+          "material": "B03",
+          "historical_uptake_cm": 0.0034897288872639542,
+          "new_uptake_cm": 0.0034897288872639542,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.765625,
+          "new_head_rise_cm": 0.7656250000000031,
+          "material": "B01",
+          "historical_uptake_cm": 0.006243107183171892,
+          "new_uptake_cm": 0.006243107183171892,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.765625,
+          "new_head_rise_cm": 0.7656250000000031,
+          "material": "B03",
+          "historical_uptake_cm": 0.003420046982344882,
+          "new_uptake_cm": 0.003420046982344882,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7578125,
+          "new_head_rise_cm": 0.7578124999999991,
+          "material": "B01",
+          "historical_uptake_cm": 0.006179458038974017,
+          "new_uptake_cm": 0.006179458038974017,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7578125,
+          "new_head_rise_cm": 0.7578124999999991,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033852104391085547,
+          "new_uptake_cm": 0.0033852104391085547,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76171875,
+          "new_head_rise_cm": 0.7617187500000011,
+          "material": "B01",
+          "historical_uptake_cm": 0.0062112872496093985,
+          "new_uptake_cm": 0.0062112872496093985,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76171875,
+          "new_head_rise_cm": 0.7617187500000011,
+          "material": "B03",
+          "historical_uptake_cm": 0.0034026309433783375,
+          "new_uptake_cm": 0.0034026309433783375,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.759765625,
+          "new_head_rise_cm": 0.7597656249999973,
+          "material": "B01",
+          "historical_uptake_cm": 0.006195377141249292,
+          "new_uptake_cm": 0.006195377141249292,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.759765625,
+          "new_head_rise_cm": 0.7597656249999973,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033939207303137486,
+          "new_uptake_cm": 0.0033939207303137486,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7607421875,
+          "new_head_rise_cm": 0.7607421874999964,
+          "material": "B01",
+          "historical_uptake_cm": 0.0062033322072188035,
+          "new_uptake_cm": 0.0062033322072188035,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7607421875,
+          "new_head_rise_cm": 0.7607421874999964,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033982758466155616,
+          "new_uptake_cm": 0.0033982758466155616,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76025390625,
+          "new_head_rise_cm": 0.7602539062499969,
+          "material": "B01",
+          "historical_uptake_cm": 0.006199354677180802,
+          "new_uptake_cm": 0.006199354677180802,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76025390625,
+          "new_head_rise_cm": 0.7602539062499969,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033960982909064796,
+          "new_uptake_cm": 0.0033960982909064796,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760009765625,
+          "new_head_rise_cm": 0.7600097656249971,
+          "material": "B01",
+          "historical_uptake_cm": 0.00619736590995168,
+          "new_uptake_cm": 0.006197365909951458,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760009765625,
+          "new_head_rise_cm": 0.7600097656249971,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033950095112205148,
+          "new_uptake_cm": 0.0033950095112205148,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601318359375,
+          "new_head_rise_cm": 0.7601318359374942,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198360293750538,
+          "new_uptake_cm": 0.006198360293750316,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601318359375,
+          "new_head_rise_cm": 0.7601318359374942,
+          "material": "B03",
+          "historical_uptake_cm": 0.003395553901216264,
+          "new_uptake_cm": 0.003395553901216264,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76019287109375,
+          "new_head_rise_cm": 0.7601928710937456,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198857485511633,
+          "new_uptake_cm": 0.006198857485511633,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.76019287109375,
+          "new_head_rise_cm": 0.7601928710937456,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033958260960995634,
+          "new_uptake_cm": 0.0033958260960995634,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760162353515625,
+          "new_head_rise_cm": 0.7601623535156199,
+          "material": "B01",
+          "historical_uptake_cm": 0.00619860888964241,
+          "new_uptake_cm": 0.00619860888964241,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760162353515625,
+          "new_head_rise_cm": 0.7601623535156199,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956899986673506,
+          "new_uptake_cm": 0.0033956899986673506,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601470947265625,
+          "new_head_rise_cm": 0.7601470947265598,
+          "material": "B01",
+          "historical_uptake_cm": 0.00619848459169936,
+          "new_uptake_cm": 0.006198484591699138,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601470947265625,
+          "new_head_rise_cm": 0.7601470947265598,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956219499442497,
+          "new_uptake_cm": 0.0033956219499442497,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601547241210938,
+          "new_head_rise_cm": 0.7601547241210871,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198546740671773,
+          "new_uptake_cm": 0.006198546740671551,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601547241210938,
+          "new_head_rise_cm": 0.7601547241210871,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956559743062442,
+          "new_uptake_cm": 0.0033956559743062442,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601509094238281,
+          "new_head_rise_cm": 0.7601509094238235,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198515666185678,
+          "new_uptake_cm": 0.006198515666185678,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601509094238281,
+          "new_head_rise_cm": 0.7601509094238235,
+          "material": "B03",
+          "historical_uptake_cm": 0.003395638962125247,
+          "new_uptake_cm": 0.003395638962125247,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601490020751953,
+          "new_head_rise_cm": 0.7601490020751944,
+          "material": "B01",
+          "historical_uptake_cm": 0.00619850012894263,
+          "new_uptake_cm": 0.00619850012894263,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601490020751953,
+          "new_head_rise_cm": 0.7601490020751944,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956304560347483,
+          "new_uptake_cm": 0.0033956304560347483,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601480484008789,
+          "new_head_rise_cm": 0.7601480484008771,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198492360321106,
+          "new_uptake_cm": 0.006198492360321106,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601480484008789,
+          "new_head_rise_cm": 0.7601480484008771,
+          "material": "B03",
+          "historical_uptake_cm": 0.003395626202989499,
+          "new_uptake_cm": 0.003395626202989499,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601475715637207,
+          "new_head_rise_cm": 0.7601475715637185,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198488476010233,
+          "new_uptake_cm": 0.006198488476010233,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601475715637207,
+          "new_head_rise_cm": 0.7601475715637185,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956240764669854,
+          "new_uptake_cm": 0.0033956240764669854,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601473331451416,
+          "new_head_rise_cm": 0.7601473331451392,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198486533854686,
+          "new_uptake_cm": 0.006198486533854686,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601473331451416,
+          "new_head_rise_cm": 0.7601473331451392,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956230132057286,
+          "new_uptake_cm": 0.0033956230132057286,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760147213935852,
+          "new_head_rise_cm": 0.7601472139358467,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198485562777023,
+          "new_uptake_cm": 0.006198485562777023,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.760147213935852,
+          "new_head_rise_cm": 0.7601472139358467,
+          "material": "B03",
+          "historical_uptake_cm": 0.003395622481574989,
+          "new_uptake_cm": 0.003395622481574989,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601472735404968,
+          "new_head_rise_cm": 0.7601472735404902,
+          "material": "B01",
+          "historical_uptake_cm": 0.006198486048315743,
+          "new_uptake_cm": 0.006198486048315743,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601472735404968,
+          "new_head_rise_cm": 0.7601472735404902,
+          "material": "B03",
+          "historical_uptake_cm": 0.003395622747390137,
+          "new_uptake_cm": 0.003395622747390137,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601473033428192,
+          "new_head_rise_cm": 0.7601473033428174,
+          "material": "B01",
+          "historical_uptake_cm": 0.0061984862910853256,
+          "new_uptake_cm": 0.0061984862910853256,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.7601473033428192,
+          "new_head_rise_cm": 0.7601473033428174,
+          "material": "B03",
+          "historical_uptake_cm": 0.0033956228802980437,
+          "new_uptake_cm": 0.0033956228802980437,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        }
+      ]
+    },
+    "D1_wet_C0020_effective": {
+      "historical_uptake_cm": 0.004767346335667444,
+      "new_uptake_cm": 0.004767346207508405,
+      "difference_cm": -1.281590389368148e-10,
+      "historical_root_rise_cm": 0.7616327106952667,
+      "new_root_rise_cm": 0.761632690206171,
+      "historical_bracket_cm": [
+        0.7616326808929443,
+        0.7616327404975891
+      ],
+      "new_root_inside_historical_bracket": true,
+      "matched_tile_samples": [
+        {
+          "historical_head_rise_cm": 0.0,
+          "new_head_rise_cm": 0.0,
+          "material": "effective",
+          "historical_uptake_cm": -0.0,
+          "new_uptake_cm": -0.0,
+          "historical_accepted_substeps": 1,
+          "new_accepted_substeps": 1
+        },
+        {
+          "historical_head_rise_cm": 1.0,
+          "new_head_rise_cm": 1.0000000000000009,
+          "material": "effective",
+          "historical_uptake_cm": 0.006257948901416954,
+          "new_uptake_cm": 0.006257948901416954,
+          "historical_accepted_substeps": 87,
+          "new_accepted_substeps": 87
+        },
+        {
+          "historical_head_rise_cm": 0.5,
+          "new_head_rise_cm": 0.5000000000000004,
+          "material": "effective",
+          "historical_uptake_cm": 0.0031304027730103545,
+          "new_uptake_cm": 0.0031304027730103545,
+          "historical_accepted_substeps": 61,
+          "new_accepted_substeps": 61
+        },
+        {
+          "historical_head_rise_cm": 0.75,
+          "new_head_rise_cm": 0.7500000000000007,
+          "material": "effective",
+          "historical_uptake_cm": 0.004694583059692281,
+          "new_uptake_cm": 0.004694583059692281,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.875,
+          "new_head_rise_cm": 0.8750000000000036,
+          "material": "effective",
+          "historical_uptake_cm": 0.005476376714856235,
+          "new_uptake_cm": 0.005476376714856235,
+          "historical_accepted_substeps": 80,
+          "new_accepted_substeps": 80
+        },
+        {
+          "historical_head_rise_cm": 0.8125,
+          "new_head_rise_cm": 0.8125000000000049,
+          "material": "effective",
+          "historical_uptake_cm": 0.005085503928639046,
+          "new_uptake_cm": 0.005085503928639046,
+          "historical_accepted_substeps": 77,
+          "new_accepted_substeps": 77
+        },
+        {
+          "historical_head_rise_cm": 0.78125,
+          "new_head_rise_cm": 0.78125,
+          "material": "effective",
+          "historical_uptake_cm": 0.004890049616611769,
+          "new_uptake_cm": 0.004890049616611769,
+          "historical_accepted_substeps": 75,
+          "new_accepted_substeps": 75
+        },
+        {
+          "historical_head_rise_cm": 0.765625,
+          "new_head_rise_cm": 0.7656250000000031,
+          "material": "effective",
+          "historical_uptake_cm": 0.004792317925116363,
+          "new_uptake_cm": 0.004792317925116363,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7578125,
+          "new_head_rise_cm": 0.7578124999999991,
+          "material": "effective",
+          "historical_uptake_cm": 0.004743450893599732,
+          "new_uptake_cm": 0.004743450893599732,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.76171875,
+          "new_head_rise_cm": 0.7617187500000011,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767884509850884,
+          "new_uptake_cm": 0.004767884509850884,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.759765625,
+          "new_head_rise_cm": 0.7597656249999973,
+          "material": "effective",
+          "historical_uptake_cm": 0.004755667726824342,
+          "new_uptake_cm": 0.004755667726824342,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7607421875,
+          "new_head_rise_cm": 0.7607421874999964,
+          "material": "effective",
+          "historical_uptake_cm": 0.004761776124615258,
+          "new_uptake_cm": 0.004761776124615258,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.76123046875,
+          "new_head_rise_cm": 0.761230468749996,
+          "material": "effective",
+          "historical_uptake_cm": 0.004764830318802815,
+          "new_uptake_cm": 0.004764830318802815,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.761474609375,
+          "new_head_rise_cm": 0.7614746093750013,
+          "material": "effective",
+          "historical_uptake_cm": 0.004766357414719202,
+          "new_uptake_cm": 0.004766357414719202,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7615966796875,
+          "new_head_rise_cm": 0.761596679687504,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767120962383409,
+          "new_uptake_cm": 0.004767120962383409,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.76165771484375,
+          "new_head_rise_cm": 0.7616577148437553,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767502736141571,
+          "new_uptake_cm": 0.004767502736141571,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.761627197265625,
+          "new_head_rise_cm": 0.7616271972656297,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767311849268596,
+          "new_uptake_cm": 0.004767311849268596,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616424560546875,
+          "new_head_rise_cm": 0.7616424560546897,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767407292706638,
+          "new_uptake_cm": 0.004767407292706638,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616348266601562,
+          "new_head_rise_cm": 0.7616348266601625,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767359570987839,
+          "new_uptake_cm": 0.004767359570987839,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616310119628906,
+          "new_head_rise_cm": 0.7616310119628933,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767335710128329,
+          "new_uptake_cm": 0.004767335710128329,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616329193115234,
+          "new_head_rise_cm": 0.7616329193115279,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767347640558306,
+          "new_uptake_cm": 0.004767347640558306,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.761631965637207,
+          "new_head_rise_cm": 0.7616319656372106,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767341675343317,
+          "new_uptake_cm": 0.004767341675343317,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616324424743652,
+          "new_head_rise_cm": 0.7616324424743692,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767344657950812,
+          "new_uptake_cm": 0.004767344657950812,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616326808929443,
+          "new_head_rise_cm": 0.7616326808929486,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767346149254337,
+          "new_uptake_cm": 0.004767346149254337,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616328001022339,
+          "new_head_rise_cm": 0.761632800102241,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767346894906321,
+          "new_uptake_cm": 0.004767346894906321,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616327404975891,
+          "new_head_rise_cm": 0.7616327404975975,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767346522080329,
+          "new_uptake_cm": 0.004767346522080551,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        },
+        {
+          "historical_head_rise_cm": 0.7616327106952667,
+          "new_head_rise_cm": 0.7616327106952703,
+          "material": "effective",
+          "historical_uptake_cm": 0.004767346335667444,
+          "new_uptake_cm": 0.004767346335667444,
+          "historical_accepted_substeps": 74,
+          "new_accepted_substeps": 74
+        }
+      ]
+    }
+  }
+}
