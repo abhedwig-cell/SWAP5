@@ -1,0 +1,42 @@
+--- a/SWAP/RWU_micro.f90
++++ b/SWAP/RWU_micro.f90
+@@ -959,15 +959,17 @@
+    if (iMethod == 2) then
+       if (allocated(K_table)) deallocate(K_table); allocate(K_table(Mcount, numlay))
+       if (allocated(M_table)) deallocate(M_table); allocate(M_table(Mcount, numlay))
+-      start = int(100.d0*dlog10(-wiltpoint))
+-      if (start > Mcount) call swap_error ("get_mflp_k", "Adapt Mcount or wiltpoint in source code.")
++      start = ceiling(100.d0*dlog10(-wiltpoint))
++      if (start < 2 .or. start > Mcount) call swap_error ("get_mflp_k", "Adapt Mcount or wiltpoint in source code.")
+       do lay = 1, numlay
+-         phead1 = -10.d0**(dble(start)/100.d0)
++         ! The last table entry represents the exact (possibly off-grid) cutoff.
++         phead1 = wiltpoint
+          ! find first Node of the Layer
+          i        = nod1lay(lay)
+          wcontent = watcon(i, phead1)
+          conduc1  = hconduc(i, phead1, wcontent, 10.d0)
+          M_table(start,lay) = 0.0d0
++         K_table(start,lay) = conduc1
+          do count = start-1, 1, -1
+             phead2             = -10.d0**(dble(count)/100.d0)
+             wcontent           = watcon(i, phead2)
+@@ -999,11 +1001,14 @@
+       else  
+ !        direct access table, with linear interpolation
+          logphead = 100.d0*dlog10(-H)
+-         count    = int(logphead)
++         start    = ceiling(100.d0*dlog10(-wiltpoint))
++         count    = min(int(logphead), start-1)
+          c0       = dble(count)
+-         c1       = dble(count+1)
+-         M        = (logphead-c0)*M_table(count+1,lay) + (c1-logphead)*M_table(count,lay)
+-         if (Kpresent) K = (logphead-c0)*K_table(count+1,lay) + (c1-logphead)*K_table(count,lay)
++         c1       = min(dble(count+1), 100.d0*dlog10(-wiltpoint))
++         ! Normalize interpolation in the shortened last interval.
++         M        = ((logphead-c0)*M_table(count+1,lay) + (c1-logphead)*M_table(count,lay))/(c1-c0)
++         if (Kpresent) K = ((logphead-c0)*K_table(count+1,lay) + &
++                           (c1-logphead)*K_table(count,lay))/(c1-c0)
+       end if
+    end if
+ 
