@@ -33,6 +33,8 @@ IMS_PROFILES = {
     "baseline": {"rclose": STOPPING_FLOW_GATE},
     "tight_rclose": {"rclose": 2.5e-12},
     "tight_rclose_no_relax": {"rclose": 2.5e-12, "under_relaxation": "NONE"},
+    # Symmetric one-active-cell confined system only; separate post-pilot diagnostic.
+    "tight_rclose_no_relax_cg": {"rclose": 2.5e-12, "under_relaxation": "NONE", "linear_acceleration":"CG"},
 }
 REPRESENTATION = {"explicit": 1, "effective": 2, "homogeneous_n1": 3, "homogeneous_11": 4}
 
@@ -189,7 +191,7 @@ def mf_model(workdir, href, capacitance, rise_cm, source=None, ims_profile="base
     # Existing one-cell fixed-interface compatible stopping settings. The
     # actual independent physical and native-budget gates still apply.
     profile=IMS_PROFILES[ims_profile]
-    extra={"under_relaxation":profile["under_relaxation"]} if "under_relaxation" in profile else {}
+    extra={k:profile[k] for k in ("under_relaxation","linear_acceleration") if k in profile}
     flopy.mf6.ModflowIms(sim, complexity="MODERATE", outer_dvclose=1e-14,
                        inner_dvclose=1e-15, rcloserecord=[profile["rclose"], "STRICT"],
                        outer_maximum=100, inner_maximum=100, **extra)
@@ -429,6 +431,7 @@ def main():
             "ims_inner_dvclose_m":1e-15,"ims_outer_dvclose_m":1e-14,
             "ims_rclose_m3_day":IMS_PROFILES[args.ims_profile]["rclose"],
             "ims_profile":args.ims_profile,"ims_under_relaxation":IMS_PROFILES[args.ims_profile].get("under_relaxation","MODERATE default"),
+            "ims_linear_acceleration":IMS_PROFILES[args.ims_profile].get("linear_acceleration","MODERATE default"),
             "independent_oracle_ims_profile":"baseline","unchanged_native_stopping_flow_gate":STOPPING_FLOW_GATE,
             "analytic_confined_dq_dh_per_s":float(case["C"])/WINDOW_SECONDS}
         fixture=Fixture(args.fixture,case)

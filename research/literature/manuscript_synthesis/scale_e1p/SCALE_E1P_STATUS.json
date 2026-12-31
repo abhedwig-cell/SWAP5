@@ -3,7 +3,7 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "STOPPING_DIAGNOSTIC_IDENTIFIES_COMPATIBLE_CANDIDATE_FULL_D1_REPLAY_REQUIRED",
+  "state": "SELECTED_PROFILE_13_OF_14_PASS_ONE_NATIVE_CONVERGENCE_REFUSAL",
   "checkpoint": "commit correcting research runner area accounting and adding passive convergence trace",
   "implementation": "Fortran fixture compiled and executed at O0/O2; Python runner correction uses already-cell-area-weighted FGC49D ledger; no Fortran or canonical change",
   "test_status": "O0/O2 corrected live pilot: 10/14 pass including all controls; two dry C=.005 head guards and two wet C=.020 native convergence refusals; independent oracle 14/14 complete",
@@ -28,7 +28,7 @@
     "verify supported fixed-budget registry route and geometry",
     "read existing production participant, context, service and independently verify head/flux endpoint"
   ],
-  "next_safe_step": "complete 14-case D1 replay tight_rclose_no_relax at O0/O2 and fresh O0 repeat; inspect all gates, controls and reproducibility; no D0/D2 until review and existing owner gate verification",
+  "next_safe_step": "one separately registered CG solver-setting discriminator for symmetric one-active-cell system, entire D1 replay O0/O2/fresh O0. No mixed profiles, no increased iteration count, no D0/D2 until fully accepted.",
   "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
   "publication_scope": "separate research branch only, source and gates untouched",
   "first_pilot": {
@@ -61,5 +61,27 @@
     "artifact": 18315534511,
     "conclusion": "tight_rclose 0/4 pass, tight_rclose_no_relax 4/4 pass at both O0/O2",
     "result": "SCALE_E1P_STOPPING_DIAGNOSTIC_RESULT.json"
+  },
+  "selected_pilot": {
+    "commit": "6ad751958c0352596b7bef66e2a615e171ad8767",
+    "workflow_run": 52932667593,
+    "artifact": 18316024269,
+    "result": "SCALE_E1P_SELECTED_PILOT_RESULT.json",
+    "conclusion": "13/14 pass O0/O2/fresh O0; wet C=.005 effective refused native convergence at iteration 40; origin unchanged"
+  },
+  "owner_gate_verification": {
+    "exact_pinned_baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+    "workflow": 52487647633,
+    "job": 162377566678,
+    "conclusion": "success",
+    "verified_log_markers": [
+      "FGC49D_LIVE_PRODUCTION_FMR_ABI=PASS",
+      "FGC44_STOPPING_COMPATIBILITY_CONTRACT=PASS",
+      "F_GC_CLOSEOUT_REAL_E2E_FRESH_PROCESS_REPLAY=PASS",
+      "FGC24_TRUE_PROCESS_SPLIT_EQUIVALENCE_O0=PASS",
+      "FGC24_TRUE_PROCESS_SPLIT_EQUIVALENCE_O2=PASS",
+      "F_GC_CLOSEOUT_FIXED_INTERFACE_GATE_PASS"
+    ],
+    "branch_comparison": "6 commits ahead, 0 behind, 17 added research-only files, no existing production source/owner gate modifications; inherited baseline owner evidence, not new admission or new owner gate run"
   }
 }

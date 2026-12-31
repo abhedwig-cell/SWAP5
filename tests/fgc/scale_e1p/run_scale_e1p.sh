@@ -7,7 +7,7 @@ OUTPUT="$(realpath -m "${SCALE_E1P_OUTPUT:?set a new output directory}")"
 PHASE="${SCALE_E1P_PHASE:-pilot}"
 PROFILE="${SCALE_E1P_IMS_PROFILE:-baseline}"
 REPEAT_O0="${SCALE_E1P_REPEAT_O0:-0}"
-[[ "$PROFILE" == baseline || "$PROFILE" == tight_rclose || "$PROFILE" == tight_rclose_no_relax ]] || { echo "invalid IMS profile"; exit 2; }
+[[ "$PROFILE" == baseline || "$PROFILE" == tight_rclose || "$PROFILE" == tight_rclose_no_relax || "$PROFILE" == tight_rclose_no_relax_cg ]] || { echo "invalid IMS profile"; exit 2; }
 [[ "$REPEAT_O0" == 0 || "$REPEAT_O0" == 1 ]] || { echo "invalid replay selector"; exit 2; }
 [[ "$PHASE" == pilot || "$PHASE" == full || "$PHASE" == stopping-diagnostic ]] || { echo "invalid phase"; exit 2; }
 command -v gfortran >/dev/null || { echo "BLOCKED: gfortran unavailable"; exit 2; }

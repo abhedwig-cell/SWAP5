@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--mf6",required=True,type=Path)
     parser.add_argument("--libmf6",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
-    parser.add_argument("--ims-profile",choices=("baseline","tight_rclose","tight_rclose_no_relax"),default="baseline")
+    parser.add_argument("--ims-profile",choices=("baseline","tight_rclose","tight_rclose_no_relax","tight_rclose_no_relax_cg"),default="baseline")
     parser.add_argument("--diagnostic",action="store_true")
     args=parser.parse_args()
     if args.diagnostic and (args.level!="D1" or args.ims_profile=="baseline"):

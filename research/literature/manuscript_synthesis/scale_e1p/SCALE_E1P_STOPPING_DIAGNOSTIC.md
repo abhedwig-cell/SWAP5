@@ -17,3 +17,17 @@ Report both individual outcomes, native convergence trace, independent physical 
 SCALE_E1P_PHASE=stopping-diagnostic SCALE_E1P_OUTPUT=/absolute/new/evidence/diagnostic \
   bash tests/fgc/scale_e1p/run_scale_e1p.sh
 ```
+
+## 2026-12-31: follow-up discriminator, registered after selected profile replay
+
+The full selected-profile D1 run [52932667593](https://github.com/abhedwig-cell/SWAP5/actions/runs/52932667593) returned 13/14 PASS at O0, O2 and fresh O0. All six controls pass. The sole refusal is wet C=.005 effective, at 40 native iterations, final candidate head error -1.892e-10 m and physical flux residual +5.225e-17 m/s, both within existing gates but native MF6 convergence false; committed ledger and state remain origin. From iteration 3 the head is already within 2e-10 m of the root but changes by about 1e-13 m per iteration. Native convergence is independently required. It is not permissible to combine one baseline-profile accepted case with thirteen accepted cases from the new profile and claim a common 14-case experiment.
+
+The saturated, confined, constant-property one-active-cell GWF matrix is symmetric (the fixed CHD neighbor is prescribed and the API response changes only the scalar diagonal/source). Conjugate gradient is a legitimate linear-solver choice for that limited configuration. Register exactly one additional discriminator: `tight_rclose_no_relax_cg` changes only explicit IMS `LINEAR_ACCELERATION CG` relative to the selected profile, with the same rclose, outer and inner head tolerances, no underrelaxation, 40 coupling iterations, unchanged physical/native/component/transaction gates, unchanged independent oracle. The observed small native progress does not establish a general cause beyond this fixture; the new profile is not a proposed general MODFLOW default.
+
+Run the entire D1 matrix, O0/O2 plus fresh O0, so no successful cases are silently replaced or mixed. If any case still refuses, stop refinement and retain the evidence for owner diagnosis rather than tuning further after the fact. Check D0/D2 only after a common-profile D1 PASS and the existing owner gate verification. The existing owner gate has already been verified successful on exact pinned baseline `cd00a529353ceeb01e0e265d79c9fd1a33f41920` ([run 52487647633](https://github.com/abhedwig-cell/SWAP5/actions/runs/52487647633)); unchanged production/owner-test sources justify not repeating this expensive gate. No production admission is claimed.
+
+```bash
+SCALE_E1P_PHASE=pilot SCALE_E1P_IMS_PROFILE=tight_rclose_no_relax_cg \
+  SCALE_E1P_REPEAT_O0=1 SCALE_E1P_OUTPUT=/absolute/new/evidence/cg_pilot \
+  bash tests/fgc/scale_e1p/run_scale_e1p.sh
+```
