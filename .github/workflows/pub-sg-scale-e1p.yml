@@ -27,7 +27,7 @@ jobs:
       - run: |
           python3 -m pip install git+https://github.com/Deltares/xmipy.git@9769f8cd4bc6153c71bcc360f602a931b102d902 git+https://github.com/modflowpy/flopy.git@1a783da6582f8203190a8d6b1d7a60659022afdb
       - run: |
-          export SCALE_E1P_PHASE=pilot
+          export SCALE_E1P_PHASE=stopping-diagnostic
           export SCALE_E1P_OUTPUT="${RUNNER_TEMP}/scale-e1p-evidence"
           mkdir -p "$SCALE_E1P_OUTPUT"
           bash tests/fgc/scale_e1p/run_scale_e1p.sh 2>&1 | tee "$SCALE_E1P_OUTPUT/runner.log"

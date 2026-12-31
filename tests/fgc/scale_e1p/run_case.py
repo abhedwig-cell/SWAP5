@@ -28,6 +28,12 @@ HEAD_GUARD = 5e-10
 ROOT_WIDTH_M = 5e-11   # reference search precision, not a production gate
 MASS_TOL_CM = 1e-12
 STOPPING_FLOW_GATE = 4.32e-11
+# Separately registered, internal IMS controls; native/physical acceptance gates above remain frozen.
+IMS_PROFILES = {
+    "baseline": {"rclose": STOPPING_FLOW_GATE},
+    "tight_rclose": {"rclose": 2.5e-12},
+    "tight_rclose_no_relax": {"rclose": 2.5e-12, "under_relaxation": "NONE"},
+}
 REPRESENTATION = {"explicit": 1, "effective": 2, "homogeneous_n1": 3, "homogeneous_11": 4}
 
 
@@ -173,7 +179,7 @@ class Fixture:
         return handle.value, [list(seed[3*i:3*i+3]) for i in range(self.npart)]
 
 
-def mf_model(workdir, href, capacitance, rise_cm, source=None):
+def mf_model(workdir, href, capacitance, rise_cm, source=None, ims_profile="baseline"):
     """Exactly the unit-confined two-cell model, absolute datum aligned.
     source=None selects the live API; numeric source selects independent WEL.
     """
@@ -182,9 +188,11 @@ def mf_model(workdir, href, capacitance, rise_cm, source=None):
     flopy.mf6.ModflowTdis(sim, time_units="DAYS", nper=1, perioddata=[(DURATION_DAY, 1, 1.0)])
     # Existing one-cell fixed-interface compatible stopping settings. The
     # actual independent physical and native-budget gates still apply.
+    profile=IMS_PROFILES[ims_profile]
+    extra={"under_relaxation":profile["under_relaxation"]} if "under_relaxation" in profile else {}
     flopy.mf6.ModflowIms(sim, complexity="MODERATE", outer_dvclose=1e-14,
-                       inner_dvclose=1e-15, rcloserecord=[STOPPING_FLOW_GATE, "STRICT"],
-                       outer_maximum=100, inner_maximum=100)
+                       inner_dvclose=1e-15, rcloserecord=[profile["rclose"], "STRICT"],
+                       outer_maximum=100, inner_maximum=100, **extra)
     gwf = flopy.mf6.ModflowGwf(sim, modelname="GWF_1", model_nam_file="GWF_1.nam",
                              list="GWF_1.lst", save_flows=True)
     flopy.mf6.ModflowGwfdis(gwf, nlay=1, nrow=1, ncol=2, delr=1.0, delc=1.0,
@@ -281,7 +289,7 @@ def endpoint_oracle(fixture, exe, c, rise, output):
     return root,m,hfree
 
 
-def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
+def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output, ims_profile="baseline"):
     from xmipy import XmiWrapper
     sys.path.insert(0,str(ROOT/"src/adapter"))
     from fmr_groundwater_application_runtime import FmrGroundwaterApplicationRuntime
@@ -344,7 +352,7 @@ def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
     output["area_fractions"]=fractions
     with tempfile.TemporaryDirectory(prefix="scale-e1p-api-") as directory:
         work=Path(directory)
-        mf_model(work,fixture.href,c,rise)
+        mf_model(work,fixture.href,c,rise,ims_profile=ims_profile)
         raw=XmiWrapper(lib_path=libmf6,working_directory=work)
         raw.initialize()
         try:
@@ -404,6 +412,7 @@ def main():
     parser.add_argument("--libmf6",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
     parser.add_argument("--common-reference",type=Path)
+    parser.add_argument("--ims-profile",choices=IMS_PROFILES,default="baseline")
     args=parser.parse_args()
     case=read_case(args.case_id)
     record={"case":case,"status":"NOT_COMPLETED"}
@@ -418,7 +427,9 @@ def main():
             "nodes":int(case["nodes"]),"seed_qbot_step_cm_day":1e-4,
             "storage_role":"HEAD_STATE_CAPACITANCE","drainage_owner":"NONE",
             "ims_inner_dvclose_m":1e-15,"ims_outer_dvclose_m":1e-14,
-            "ims_rclose_m3_day":STOPPING_FLOW_GATE,
+            "ims_rclose_m3_day":IMS_PROFILES[args.ims_profile]["rclose"],
+            "ims_profile":args.ims_profile,"ims_under_relaxation":IMS_PROFILES[args.ims_profile].get("under_relaxation","MODERATE default"),
+            "independent_oracle_ims_profile":"baseline","unchanged_native_stopping_flow_gate":STOPPING_FLOW_GATE,
             "analytic_confined_dq_dh_per_s":float(case["C"])/WINDOW_SECONDS}
         fixture=Fixture(args.fixture,case)
         c,rise=float(case["C"]),float(case["free_head_rise_cm"])
@@ -432,7 +443,7 @@ def main():
                     "uptake_cm":weighted([t["uptake_cm"] for t in tiles])}
             else:
                 record["common_explicit_head"]={"status":"BLOCKED_EXPLICIT_ORACLE"}
-        production(fixture,args.libmf6.resolve(),args.mf6.resolve(),c,rise,root,slope,hfree,record)
+        production(fixture,args.libmf6.resolve(),args.mf6.resolve(),c,rise,root,slope,hfree,record,args.ims_profile)
         record["status"]="PASS"
     except Exception as exc:
         record["status"]="REFUSED_OR_FAILED"

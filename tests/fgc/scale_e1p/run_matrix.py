@@ -10,6 +10,7 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
+DIAGNOSTIC_CASES=("D1_dry_C0005_explicit","D1_dry_C0005_effective","D1_wet_C0020_explicit","D1_wet_C0020_effective")
 MATRIX=ROOT/"research/literature/manuscript_synthesis/scale_e1p/SCALE_E1P_EXPERIMENT_MATRIX.csv"
 
 def main():
@@ -19,9 +20,16 @@ def main():
     parser.add_argument("--mf6",required=True,type=Path)
     parser.add_argument("--libmf6",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--ims-profile",choices=("baseline","tight_rclose","tight_rclose_no_relax"),default="baseline")
+    parser.add_argument("--diagnostic",action="store_true")
     args=parser.parse_args()
+    if args.diagnostic and (args.level!="D1" or args.ims_profile=="baseline"):
+        parser.error("diagnostic requires D1 and a separately registered IMS profile")
     args.output.mkdir(parents=True,exist_ok=True)
     cases=[row for row in csv.DictReader(MATRIX.open()) if row["level"]==args.level]
+    if args.diagnostic:
+        cases=[row for row in cases if row["case_id"] in DIAGNOSTIC_CASES]
+        assert len(cases)==len(DIAGNOSTIC_CASES)
     summary=[]
     for row in cases:
         key=row["case_id"]
@@ -30,7 +38,7 @@ def main():
             raise RuntimeError(f"refusing overwrite of raw case evidence {target}")
         cmd=[sys.executable,str(HERE/"run_case.py"),"--case-id",key,
              "--fixture",str(args.fixture.resolve()),"--mf6",str(args.mf6.resolve()),
-             "--libmf6",str(args.libmf6.resolve()),"--output",str(target)]
+             "--libmf6",str(args.libmf6.resolve()),"--output",str(target),"--ims-profile",args.ims_profile]
         if row["representation"]=="effective":
             cmd+=["--common-reference",str(args.output/(key.removesuffix("_effective")+"_explicit.json"))]
         run=subprocess.run(cmd)

@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$ROOT"
 OUTPUT="$(realpath -m "${SCALE_E1P_OUTPUT:?set a new output directory}")"
 PHASE="${SCALE_E1P_PHASE:-pilot}"
-[[ "$PHASE" == pilot || "$PHASE" == full ]] || { echo "invalid phase"; exit 2; }
+[[ "$PHASE" == pilot || "$PHASE" == full || "$PHASE" == stopping-diagnostic ]] || { echo "invalid phase"; exit 2; }
 command -v gfortran >/dev/null || { echo "BLOCKED: gfortran unavailable"; exit 2; }
 python3 -c 'import flopy, xmipy, numpy'
 mkdir -p "$OUTPUT"
@@ -150,6 +150,14 @@ for OPT in O0 O2; do
     objects+=("$obj")
   done
   gfortran -shared -fopenmp "-$OPT" "${objects[@]}" -o "$objdir/libscale_e1p.so"
+  if [[ "$PHASE" == stopping-diagnostic ]]; then
+    for profile in tight_rclose tight_rclose_no_relax; do
+      python3 tests/fgc/scale_e1p/run_matrix.py --level D1 --fixture "$objdir/libscale_e1p.so" \
+        --mf6 "$BUILD/modflow-bin/mf6" --libmf6 "$BUILD/modflow-bin/libmf6.so" \
+        --diagnostic --ims-profile "$profile" --output "$OUTPUT/$profile/$OPT/D1" || fail=1
+    done
+    continue
+  fi
   levels=(D1)
   if [[ "$PHASE" == full ]]; then
     if [[ "$GRID" == 4 ]]; then levels=(D1 D0); else levels=(D2); fi
@@ -161,5 +169,11 @@ for OPT in O0 O2; do
   done
 done
 done
-python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT" || fail=1
+if [[ "$PHASE" == stopping-diagnostic ]]; then
+  for profile in tight_rclose tight_rclose_no_relax; do
+    python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT/$profile" --diagnostic || fail=1
+  done
+else
+  python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT" || fail=1
+fi
 exit "$fail"

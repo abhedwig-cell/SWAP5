@@ -3,10 +3,10 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "REPLAY_INFRASTRUCTURE_BLOCKED_RETRY_DIRECT_PINNED_MF6_ASSET",
+  "state": "FROZEN_D1_REPLAY_10_OF_14_PASS_STOPPING_DIAGNOSTIC_REGISTERED",
   "checkpoint": "commit correcting research runner area accounting and adding passive convergence trace",
   "implementation": "Fortran fixture compiled and executed at O0/O2; Python runner correction uses already-cell-area-weighted FGC49D ledger; no Fortran or canonical change",
-  "test_status": "Pilot1 failure: 7/14 cases passed each O0/O2; all 14 independent oracles complete; original runner misinterpreted weighted tile ledger; local correction validated on all 12 published receipts, not live qualification",
+  "test_status": "O0/O2 corrected live pilot: 10/14 pass including all controls; two dry C=.005 head guards and two wet C=.020 native convergence refusals; independent oracle 14/14 complete",
   "qualification_status": "HOLD_FOR_REVIEW",
   "canonical_admission_status": "OUT_OF_SCOPE",
   "interfaces_changed": [],
@@ -28,7 +28,7 @@
     "verify supported fixed-budget registry route and geometry",
     "read existing production participant, context, service and independently verify head/flux endpoint"
   ],
-  "next_safe_step": "retry exact same corrected D1 frozen configuration with direct, SHA256-verified public MF6 release asset; no numerical controls changed",
+  "next_safe_step": "run separately registered four-case IMS diagnostic (two profiles at O0/O2); original frozen pilot remains failed; no D0/D2 before all D1 cases pass under reviewed configuration",
   "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
   "publication_scope": "separate research branch only, source and gates untouched",
   "first_pilot": {
@@ -45,5 +45,14 @@
     "conclusion": "BLOCKED_INFRASTRUCTURE_BEFORE_COMPILATION_MF6_API_RATE_LIMIT_403",
     "artifact_zip_sha256_from_upload_log": "39f62007440b1de41ab5651c792565ef3c9aaef4e829077c7497b9d45e1c1c4c"
   },
-  "historical_match": "SCALE_E1P_HISTORICAL_MATCH.json; all eight roots in historical bracket and 324 common-head tile observations agree at max 2.220446049250313e-16 cm; scope observational only"
+  "historical_match": "SCALE_E1P_HISTORICAL_MATCH.json; all eight roots in historical bracket and 324 common-head tile observations agree at max 2.220446049250313e-16 cm; scope observational only",
+  "third_pilot": {
+    "commit": "b122e44bdec42cb7c7dd2c6c80aeeb0e063783ba",
+    "workflow_run": 52931416306,
+    "artifact": 18315798329,
+    "conclusion": "failure",
+    "results": "SCALE_E1P_PILOT3_RESULT.json",
+    "accepted_cases_per_optimization": 10,
+    "refused_cases_per_optimization": 4
+  }
 }

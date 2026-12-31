@@ -53,9 +53,14 @@ def contrasts(exp,eff):
 
 def main():
     directory=Path(sys.argv[1])
+    diagnostic="--diagnostic" in sys.argv[2:]
+    if diagnostic:
+        from run_matrix import DIAGNOSTIC_CASES
     rows=list(csv.DictReader((DESIGN/"SCALE_E1P_EXPERIMENT_MATRIX.csv").open()))
+    if diagnostic:
+        rows=[r for r in rows if r["case_id"] in DIAGNOSTIC_CASES]
     evidence={}
-    report={"scope":"research-only contrast; no change to canonical acceptance",
+    report={"scope":"research-only targeted stopping diagnostic, not full pilot" if diagnostic else "research-only contrast; no change to canonical acceptance",
             "reproducibility":{},"independent_oracle_contrasts":{},"contrasts":{},"decomposition":{},"controls":{},"refusals":[]}
     fail=False
     independent={}
