@@ -48,6 +48,34 @@ def weighted(values):
     return math.fsum(values) / len(values)
 
 
+def accepted_storage_and_exchange(initial, end, fractions):
+    """Ledger amounts are already cell-area weighted (F-GC49B/D context).
+
+    Keep each column's physical gate in native cm, and check its cell-area
+    contribution separately. Summing the ledger amounts gives the cell uptake;
+    averaging them again would weight the tiles twice.
+    """
+    require(len(initial)==len(end)==len(fractions) and math.fsum(fractions)==1.0,
+            "tile fractions")
+    tiles=[]
+    for a,b,fraction in zip(initial,end,fractions,strict=True):
+        require(fraction>0, "positive tile fraction")
+        delta=b["storage_cm"]-a["storage_cm"]
+        ledger=b["swap_outward_m"]
+        residual=delta+100*ledger/fraction
+        tiles.append({"area_fraction":fraction,"storage_change_cm":delta,
+            "cell_weighted_swap_outward_m":ledger,
+            "native_column_mass_residual_cm":residual,
+            "weighted_mass_residual_cm":fraction*residual})
+        require(abs(b["ledger_residual_m"])<=MASS_TOL_CM*0.01,"interface ledger balance")
+        require(abs(residual)<=MASS_TOL_CM,"SWAP accepted physical storage/exchange balance")
+    uptake=-100*math.fsum(r["swap_outward_m"] for r in end)
+    cell_residual=math.fsum(f*(b["storage_cm"]-a["storage_cm"])
+                            for a,b,f in zip(initial,end,fractions,strict=True))-uptake
+    require(abs(cell_residual)<=MASS_TOL_CM,"cell area-weighted SWAP storage/exchange balance")
+    return uptake,tiles,cell_residual
+
+
 def qswap(tiles):
     """Positive outward from SWAP; input tile uptake is positive inward (cm)."""
     return -0.01 * weighted([t["uptake_cm"] for t in tiles]) / WINDOW_SECONDS
@@ -273,15 +301,47 @@ def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
                 self.counter[name]+=1
                 return method(*args,**kwargs)
             return wrapped
+    trace=[]
+    class ObservedSession(Modflow6PreparedSolveSession):
+        def publish_and_solve_iteration(self,bindings,terms):
+            status,iterate=super().publish_and_solve_iteration(bindings,terms)
+            point={"solve_status":int(status),"terms":[{
+                "hcof_m2_per_day":t.hcof_m2_per_day,"rhs_m3_per_day":t.rhs_m3_per_day}
+                for t in terms]}
+            if iterate is not None:
+                head=float(iterate.head_m[0])
+                point.update({"iteration":iterate.iteration,"head_m":head,
+                    "modflow_converged":bool(iterate.modflow_converged),
+                    "head_minus_oracle_m":head-root})
+            trace.append(point)
+            return status,iterate
+    class ObservedRuntime(FmrGroundwaterApplicationRuntime):
+        def evaluate_groundwater_fluxes(self,terms,cell_heads_m):
+            fluxes=super().evaluate_groundwater_fluxes(terms,cell_heads_m)
+            trace[-1]["q_groundwater_m_per_s"]=list(fluxes)
+            return fluxes
+        def trial_cell_heads(self,cell_heads_m):
+            batch=super().trial_cell_heads(cell_heads_m)
+            trace[-1]["corrector_valid"]=bool(batch.valid)
+            trace[-1]["q_swap_candidate_m_per_s"]=list(batch.cell_q_swap_m_per_s)
+            trace[-1]["dq_swap_dh_per_s"]=list(batch.cell_dq_swap_dh_per_s)
+            if batch.valid:
+                trace[-1]["candidate_independent_physical_residual_m_per_s"]=(
+                    batch.cell_q_swap_m_per_s[0]-(cell_heads_m[0]-hfree)/slope)
+            trace[-1]["authoritative_receipts_after_trial"]=fixture.receipt()
+            return batch
+    output["iteration_trace"]=trace
     handle, seed = fixture.plan()
     output["predictor_fd_heads_m"]=seed
     initial=fixture.receipt()
     require(all(r["revision"]==0 and r["ledger_commits"]==0 for r in initial),"dirty origin")
     output["initial_receipts"]=initial
-    runtime=FmrGroundwaterApplicationRuntime(fixture.lib_path,handle)
+    runtime=ObservedRuntime(fixture.lib_path,handle)
     require(len(runtime.tiles)==fixture.npart and all(t.groundwater_cell_id==830101 for t in runtime.tiles),
             "topology routing")
     require(all(t.area_fraction==1/fixture.npart for t in runtime.tiles),"area fractions")
+    fractions=[t.area_fraction for t in runtime.tiles]
+    output["area_fractions"]=fractions
     with tempfile.TemporaryDirectory(prefix="scale-e1p-api-") as directory:
         work=Path(directory)
         mf_model(work,fixture.href,c,rise)
@@ -291,7 +351,7 @@ def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
             require("6.8.0" in raw.get_version(),"MODFLOW library version")
             kernel=CountingKernel(raw)
             raw.prepare_time_step(0.0)
-            session=Modflow6PreparedSolveSession(kernel,"GWF_1","API_SWAP",
+            session=ObservedSession(kernel,"GWF_1","API_SWAP",
                                                  Fgc34CtypesPublisher(fixture.lib_path),solution_id=1)
             result=run_groundwater_application_window(runtime,session,GroundwaterApplicationServiceConfig(
                 flux_tolerance_m_per_s=FLUX_TOL,max_coupling_iterations=40))
@@ -299,6 +359,8 @@ def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
                 "iterations":result.iterations,"failure_stage":result.failure_stage,
                 "heads_m":list(result.final_heads_m),"residuals_m_per_s":list(result.final_residuals_m_per_s),
                 "calls":kernel.counter,"tile_receipts":fixture.receipt()}
+            require(all(t.get("authoritative_receipts_after_trial")==initial for t in trace
+                        if "authoritative_receipts_after_trial" in t),"tentative trial changed authority")
             if not result.published:
                 require(fixture.receipt()==initial, "refused window altered committed authority")
             require(result.status==GroundwaterApplicationServiceStatus.OK and result.published,
@@ -312,16 +374,17 @@ def production(fixture, libmf6, exe, c, rise, root, slope, hfree, output):
             runtime.release()
         end=fixture.receipt()
         require(all(r["revision"]==1 and r["ledger_commits"]==1 for r in end),"tile exactly-once publication")
-        for a,b in zip(initial,end,strict=True):
-            require(abs(b["ledger_residual_m"])<=MASS_TOL_CM*0.01,"interface ledger balance")
-            require(abs(b["storage_cm"]-a["storage_cm"]+100*b["swap_outward_m"])<=MASS_TOL_CM,
-                    "SWAP accepted physical storage/exchange balance")
-        uptake=-100*weighted([r["swap_outward_m"] for r in end])
+        uptake,closure,cell_residual=accepted_storage_and_exchange(initial,end,fractions)
+        output["production"]["tile_mass_closure"]=closure
+        output["production"]["cell_weighted_mass_residual_cm"]=cell_residual
         head=result.final_heads_m[0]
         q=-uptake*0.01/WINDOW_SECONDS
         # The binary API package must match its actual groundwater flux,
         # not the accepted SWAP flux (which may differ within FLUX_TOL).
-        q_gw=q-result.final_residuals_m_per_s[0]
+        q_gw=trace[-1]["q_groundwater_m_per_s"][0]
+        q_corrector=trace[-1]["q_swap_candidate_m_per_s"][0]
+        require(abs(q-q_corrector)*WINDOW_SECONDS*100<=MASS_TOL_CM,
+                "committed ledger and final corrector exchange disagree")
         output["production"].update({"uptake_cm":uptake,"head_m":head,"q_swap_m_per_s":q,
             "q_groundwater_m_per_s":q_gw,
             "native_budget":native_budget(work,expected_api=q_gw*DAY_SECONDS),

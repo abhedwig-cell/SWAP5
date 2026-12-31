@@ -3,11 +3,11 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "PILOT_IMPLEMENTED_AWAITING_LIVE_VALIDATION",
-  "checkpoint": "commit introducing additive fixture and runner",
-  "implementation": "candidate FGC49D-based Fortran fixture, fresh real-SWAP and WEL oracle, matrix runner and signed comparison; not compiled",
-  "test_status": "PASS: static Python syntax, shell syntax, grid generation and synthetic arithmetic; BLOCKED_LOCAL: gfortran absent; no numerical execution",
-  "qualification_status": "NOT_RUN",
+  "state": "PILOT1_FAILED_AREA_LEDGER_DIAGNOSTIC_CORRECTED_REPLAY_REQUIRED",
+  "checkpoint": "commit correcting research runner area accounting and adding passive convergence trace",
+  "implementation": "Fortran fixture compiled and executed at O0/O2; Python runner correction uses already-cell-area-weighted FGC49D ledger; no Fortran or canonical change",
+  "test_status": "Pilot1 failure: 7/14 cases passed each O0/O2; all 14 independent oracles complete; original runner misinterpreted weighted tile ledger; local correction validated on all 12 published receipts, not live qualification",
+  "qualification_status": "HOLD_FOR_REVIEW",
   "canonical_admission_status": "OUT_OF_SCOPE",
   "interfaces_changed": [],
   "invariants": [
@@ -28,7 +28,14 @@
     "verify supported fixed-budget registry route and geometry",
     "read existing production participant, context, service and independently verify head/flux endpoint"
   ],
-  "next_safe_step": "collect exact-head research pilot workflow or run locally in qualified environment; inspect compile closure and all D1 cases; no refinement before review",
+  "next_safe_step": "repeat same D1 frozen configuration O0/O2 with corrected ledger check and passive trace; investigate 2 head-guard and 2 native convergence refusals; no D0/D2 before review",
   "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
-  "publication_scope": "separate research branch only, source and gates untouched"
+  "publication_scope": "separate research branch only, source and gates untouched",
+  "first_pilot": {
+    "commit": "e82ba608cd035f8f29db5a44c9b7b409d204811e",
+    "workflow_run": 52854501503,
+    "artifact": 18288741411,
+    "conclusion": "failure",
+    "review": "SCALE_E1P_PILOT1_RESULT.json"
+  }
 }

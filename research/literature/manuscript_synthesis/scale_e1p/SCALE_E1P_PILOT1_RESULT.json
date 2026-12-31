@@ -1,0 +1,1835 @@
+{
+  "schema": "PUB-SG.SCALE-E1P.pilot1.review.v1",
+  "tested_commit": "e82ba608cd035f8f29db5a44c9b7b409d204811e",
+  "run_id": 52854501503,
+  "job_id": 163620175188,
+  "artifact_id": 18288741411,
+  "artifact_zip_sha256": "5781dcc9aa546174502f8c208ded8060e825ef8a57bcc5aa754298ca5cfc369c",
+  "phase": "D1",
+  "status": "HOLD_FOR_REVIEW_ORIGINAL_PILOT_FAILED",
+  "counts_per_optimization": {
+    "PASS": 7,
+    "REFUSED_OR_FAILED": 7,
+    "published": 12
+  },
+  "oracle_contrasts": {
+    "dry_C0005": {
+      "explicit_uptake_cm": 0.002295582218853509,
+      "effective_uptake_cm": 0.0022850906126397064,
+      "common_head_aggregation_cm": -1.9347762747701225e-05,
+      "feedback_cm": 8.856156533898485e-06,
+      "coupled_contrast_cm": -1.049160621380274e-05,
+      "common_head_aggregation_percent": -0.8428259545138029,
+      "feedback_percent": 0.3857913021438869,
+      "coupled_contrast_percent": -0.45703465236991603,
+      "scope": "independent SWAP and fresh MF6=WEL oracle, not accepted production pair"
+    },
+    "dry_C0020": {
+      "explicit_uptake_cm": 0.0035056885411161587,
+      "effective_uptake_cm": 0.0034811918932509123,
+      "common_head_aggregation_cm": -2.9681881217380468e-05,
+      "feedback_cm": 5.1852333521340555e-06,
+      "coupled_contrast_cm": -2.4496647865246413e-05,
+      "common_head_aggregation_percent": -0.8466776460389777,
+      "feedback_percent": 0.14790912801635125,
+      "coupled_contrast_percent": -0.6987685180226264,
+      "scope": "independent SWAP and fresh MF6=WEL oracle, not accepted production pair"
+    },
+    "wet_C0005": {
+      "explicit_uptake_cm": 0.002790320134397617,
+      "effective_uptake_cm": 0.002779969383352343,
+      "common_head_aggregation_cm": -2.330750012424776e-05,
+      "feedback_cm": 1.2956749078973928e-05,
+      "coupled_contrast_cm": -1.0350751045273832e-05,
+      "common_head_aggregation_percent": -0.83529842461175,
+      "feedback_percent": 0.4643463278370771,
+      "coupled_contrast_percent": -0.37095209677467295,
+      "scope": "independent SWAP and fresh MF6=WEL oracle, not accepted production pair"
+    },
+    "wet_C0020": {
+      "explicit_uptake_cm": 0.004797054433072767,
+      "effective_uptake_cm": 0.004767346207508405,
+      "common_head_aggregation_cm": -3.8999458433663925e-05,
+      "feedback_cm": 9.29123286930178e-06,
+      "coupled_contrast_cm": -2.9708225564362145e-05,
+      "common_head_aggregation_percent": -0.8129876151662242,
+      "feedback_percent": 0.1936862088794405,
+      "coupled_contrast_percent": -0.6193014062867837,
+      "scope": "independent SWAP and fresh MF6=WEL oracle, not accepted production pair"
+    }
+  },
+  "cases": {
+    "D1_dry_C0005_effective": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "independent endpoint head guard",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "8bc0731f4dd053d509d23c35da02f378571e1fb6031f904638bb6aacedd27330",
+      "O2_sha256": "b22df2c1e99a4ad7c67801c00fde129979646d072cb60ba3779fdbd9a9885b63",
+      "oracle": {
+        "head_m": -0.7745701812021433,
+        "residual_m_per_s": -2.6777950908782345e-18,
+        "q_swap_m_per_s": -5.289561603332653e-10,
+        "uptake_cm": 0.0022850906126397064,
+        "root_bracket_m": [
+          -0.7745701812207698,
+          -0.7745701811835168
+        ],
+        "root_bracket_residuals_m_per_s": [
+          1.2978442097465925e-18,
+          -6.65342146680599e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.0022850906126397064,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.910995368191577,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9880834873261733,
+            "max_step_mass_residual_cm": 3.3881317890172014e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 64,
+            "retries": 631,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 631
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.7745701812300001,
+          "q_source_m_per_s": -5.289561603332653e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.285099854925647e-05,
+            "total_out_m3_day": 7.285099854925647e-05,
+            "residual_m3_day": 8.673599802296019e-19,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": {
+        "head_m": -0.7745911644212904,
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.002276234456105808,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.9109865120350431,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9842530596926573,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 64,
+            "retries": 631,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 631
+          }
+        ],
+        "uptake_cm": 0.002276234456105808
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.9087102775789373,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 10,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7745701806476771
+        ],
+        "residuals_m_per_s": [
+          0.0
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 10,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.9109953684255971,
+            "swap_outward_m": -2.285090846659843e-05,
+            "groundwater_outward_m": 2.285090846659843e-05,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": 0.002285090846659843,
+        "head_m": -0.7745701806476771,
+        "q_swap_m_per_s": -5.289562145045933e-10,
+        "q_groundwater_m_per_s": -5.289562145045933e-10,
+        "native_budget": {
+          "total_in_m3_day": 7.285099854925647e-05,
+          "total_out_m3_day": 7.285099854925647e-05,
+          "residual_m3_day": -1.0455999781278091e-11,
+          "percent_discrepancy": -0.0,
+          "binary_api_m3_day": -4.570181693319686e-05
+        },
+        "independent_physical_residual_m_per_s": -1.2102344474009076e-16,
+        "head_error_m": 5.544661396683637e-10,
+        "uptake_error_cm": 2.34020136602453e-10
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.002285090846659843,
+        "tile_mass_residuals_cm": [
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": -1.2102344474009076e-16,
+        "head_error_m": 5.544661396683637e-10
+      }
+    },
+    "D1_dry_C0005_explicit": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "SWAP accepted physical storage/exchange balance",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "0d1f1972cb07c12dbaa26ab631701eb972ef95f29e02a40ae7a577d3b6fcd7ec",
+      "O2_sha256": "a855a7033110e947cecd764723e55aad64cf7e8fedaa61bd112aec950facaaa5",
+      "oracle": {
+        "head_m": -0.7745911644212904,
+        "residual_m_per_s": -1.900073571703707e-18,
+        "q_swap_m_per_s": -5.313847728827567e-10,
+        "uptake_cm": 0.002295582218853509,
+        "root_bracket_m": [
+          -0.7745911644399168,
+          -0.774591164402664
+        ],
+        "root_bracket_residuals_m_per_s": [
+          2.0911138293049728e-18,
+          -5.891286925504106e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.0026792245037081663,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.7906041201872428,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9975208440764639,
+            "max_step_mass_residual_cm": 6.776263578034403e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 64,
+            "retries": 584,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 584
+          },
+          {
+            "uptake_cm": 0.0019119399339988519,
+            "storage_start_cm": 1.0292799091491234,
+            "storage_end_cm": 1.0311918490831222,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9911997821370054,
+            "max_step_mass_residual_cm": 3.3881317890172014e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 63,
+            "retries": 646,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 646
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.7745911644400001,
+          "q_source_m_per_s": -5.313847728827567e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.295599789358675e-05,
+            "total_out_m3_day": 7.295599789358675e-05,
+            "residual_m3_day": 8.944699976254148e-19,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.0292799091491234,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 10,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7745911638436408
+        ],
+        "residuals_m_per_s": [
+          -4.1359030627651384e-25
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 10,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7906041204743999,
+            "swap_outward_m": -1.339612395432621e-05,
+            "groundwater_outward_m": 1.339612395432621e-05,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.0311918492877479,
+            "swap_outward_m": -9.559700693122508e-06,
+            "groundwater_outward_m": 9.559700693122508e-06,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.002295582464744872,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": -1.2567696258520828e-16,
+        "head_error_m": 5.776495948239813e-10
+      }
+    },
+    "D1_dry_C0020_effective": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "e4655365e960978f32eec6fd4323e1edda5971c9f18fb05df478dda3a059582d",
+      "O2_sha256": "cbedc3c7792f35605fe3b4bce33108c92a6195f80a943a80224e2485d83cd0ac",
+      "oracle": {
+        "head_m": -0.7717405959405006,
+        "residual_m_per_s": -2.8355692461699144e-18,
+        "q_swap_m_per_s": -8.058314567710445e-10,
+        "uptake_cm": 0.0034811918932509123,
+        "root_bracket_m": [
+          -0.771740595959127,
+          -0.771740595921874
+        ],
+        "root_bracket_residuals_m_per_s": [
+          7.613145675004182e-18,
+          -1.3284284167344011e-17
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.0034811918932509123,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.9121914694721882,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9994721740859526,
+            "max_step_mass_residual_cm": 3.3881317890172014e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 78,
+            "retries": 792,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 792
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.7717405959475,
+          "q_source_m_per_s": -8.058314567710445e-10,
+          "native_budget": {
+            "total_in_m3_day": 0.0002348099951632321,
+            "total_out_m3_day": 0.0002348099951632321,
+            "residual_m3_day": -4.607900075106139e-19,
+            "percent_discrepancy": -0.0
+          }
+        },
+        "head_per_flux": 2159999.9999999395,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": {
+        "head_m": -0.7717528442479671,
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.0034760066598987782,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.9121862842388361,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9979650825113735,
+            "max_step_mass_residual_cm": 6.776263578034403e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 78,
+            "retries": 792,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 792
+          }
+        ],
+        "uptake_cm": 0.0034760066598987782
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.9087102775789373,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 29,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7717405955864295
+        ],
+        "residuals_m_per_s": [
+          1.3234889800848443e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 29,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.9121914696220825,
+            "swap_outward_m": -3.481192043145232e-05,
+            "groundwater_outward_m": 3.481192043145232e-05,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": 0.003481192043145232,
+        "head_m": -0.7717405955864295,
+        "q_swap_m_per_s": -8.058314914688036e-10,
+        "q_groundwater_m_per_s": -8.058314914688169e-10,
+        "native_budget": {
+          "total_in_m3_day": 0.0002348099951632321,
+          "total_out_m3_day": 0.0002348099951632321,
+          "residual_m3_day": -1.740600025224026e-11,
+          "percent_discrepancy": -0.0,
+          "binary_api_m3_day": -6.962384086290577e-05
+        },
+        "independent_physical_residual_m_per_s": -2.0145513659608572e-16,
+        "head_error_m": 3.5407110576812784e-10,
+        "uptake_error_cm": 1.498943196127922e-10
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.003481192043145232,
+        "tile_mass_residuals_cm": [
+          -4.336808689942018e-19
+        ],
+        "independent_physical_residual_m_per_s": -2.0145513659608572e-16,
+        "head_error_m": 3.5407110576812784e-10
+      }
+    },
+    "D1_dry_C0020_explicit": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "SWAP accepted physical storage/exchange balance",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "ef7f9231a9b946322e6062b599aa16edd8f41e17e68d589c3b02b92c17bf4bb5",
+      "O2_sha256": "31b67548a734e09b3420ed2e6b7c03722c5d7de3699fd6a62fc75391ea2df1af",
+      "oracle": {
+        "head_m": -0.7717528442479671,
+        "residual_m_per_s": -1.0458779331084606e-17,
+        "q_swap_m_per_s": -8.11501977110222e-10,
+        "uptake_cm": 0.0035056885411161587,
+        "root_bracket_m": [
+          -0.7717528442665935,
+          -0.7717528442293405
+        ],
+        "root_bracket_residuals_m_per_s": [
+          5.6895550482928626e-21,
+          -2.0923299502415483e-17
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.0040928659829561065,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.7920177616664907,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9963077329330031,
+            "max_step_mass_residual_cm": 6.776263578034403e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 77,
+            "retries": 721,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 721
+          },
+          {
+            "uptake_cm": 0.002918511099276211,
+            "storage_start_cm": 1.0292799091491234,
+            "storage_end_cm": 1.0321984202483996,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9976776366025348,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 78,
+            "retries": 831,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 831
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.77175284427,
+          "q_source_m_per_s": -8.11501977110222e-10,
+          "native_budget": {
+            "total_in_m3_day": 0.00023505999706685543,
+            "total_out_m3_day": 0.00023505999706685543,
+            "residual_m3_day": -2.710500002840991e-19,
+            "percent_discrepancy": -0.0
+          }
+        },
+        "head_per_flux": 2159999.9999999395,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.0292799091491234,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 30,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7717528439062268
+        ],
+        "residuals_m_per_s": [
+          1.2821299494571929e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 30,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7920177618370132,
+            "swap_outward_m": -2.0464330767392957e-05,
+            "groundwater_outward_m": 2.0464330767392957e-05,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.0321984203697279,
+            "swap_outward_m": -1.4592556103022459e-05,
+            "groundwater_outward_m": 1.4592556103022459e-05,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.0035056886870415416,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": -2.0245090623345167e-16,
+        "head_error_m": 3.4174030272282607e-10
+      }
+    },
+    "D1_dry_identity_homogeneous_11": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "86eef96786604a3155ddcd5ea43bd564054b470194f04611c9b11e4b3c6e31ba",
+      "O2_sha256": "79f96d2548e7e4210fb655c95d933e2dc7a84e068c6efa5e471dc8e4ccf15005",
+      "oracle": {
+        "head_m": -0.7749759623222052,
+        "residual_m_per_s": 3.242417823658968e-18,
+        "q_swap_m_per_s": -5.759215618276306e-10,
+        "uptake_cm": 0.002487981147095364,
+        "root_bracket_m": [
+          -0.7749759623408317,
+          -0.7749759623035788
+        ],
+        "root_bracket_residuals_m_per_s": [
+          7.540574224732761e-18,
+          -1.0557129348158359e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.002487981147095364,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.79041287683063,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.989915379724029,
+            "max_step_mass_residual_cm": 1.6940658945086007e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 62,
+            "retries": 562,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 562
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.7749759622900001,
+          "q_source_m_per_s": -5.759215618276306e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.488000119337812e-05,
+            "total_out_m3_day": 7.488000119337812e-05,
+            "residual_m3_day": 1.030000025474625e-18,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 11,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7749759618354597
+        ],
+        "residuals_m_per_s": [
+          -1.406207041340147e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 11,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7904128770724741,
+            "swap_outward_m": -2.487981388939464e-05,
+            "groundwater_outward_m": 2.487981388939464e-05,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": 0.002487981388939464,
+        "head_m": -0.7749759618354597,
+        "q_swap_m_per_s": -5.759216178100611e-10,
+        "q_groundwater_m_per_s": -5.759216178100471e-10,
+        "native_budget": {
+          "total_in_m3_day": 7.488000119337812e-05,
+          "total_out_m3_day": 7.488000119337812e-05,
+          "residual_m3_day": -9.424200135554894e-12,
+          "percent_discrepancy": -0.0,
+          "binary_api_m3_day": -4.975962777878807e-05
+        },
+        "independent_physical_residual_m_per_s": -1.0907630123826359e-16,
+        "head_error_m": 4.867455327683956e-10,
+        "uptake_error_cm": 2.418441003015914e-10
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.002487981388939464,
+        "tile_mass_residuals_cm": [
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": -1.0907630123826359e-16,
+        "head_error_m": 4.867455327683956e-10
+      }
+    },
+    "D1_dry_identity_homogeneous_n1": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "SWAP accepted physical storage/exchange balance",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "246dbb3fd0dd02aee1623ab42ef1ec1fee3cf0761966c5d57c81c75fbdcb877a",
+      "O2_sha256": "2bdad74fe7ca554a705bad75e95232857ed1f9204d0661f5346fe43b6094986a",
+      "oracle": {
+        "head_m": -0.7749759623222052,
+        "residual_m_per_s": 3.242417823658968e-18,
+        "q_swap_m_per_s": -5.759215618276306e-10,
+        "uptake_cm": 0.002487981147095364,
+        "root_bracket_m": [
+          -0.7749759623408317,
+          -0.7749759623035788
+        ],
+        "root_bracket_residuals_m_per_s": [
+          7.540574224732761e-18,
+          -1.0557129348158359e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.002487981147095364,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.79041287683063,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.989915379724029,
+            "max_step_mass_residual_cm": 1.6940658945086007e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 62,
+            "retries": 562,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 562
+          },
+          {
+            "uptake_cm": 0.002487981147095364,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.79041287683063,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.989915379724029,
+            "max_step_mass_residual_cm": 1.6940658945086007e-21,
+            "kernel_status": 0,
+            "accepted_substeps": 62,
+            "retries": 562,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 562
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.7749759622900001,
+          "q_source_m_per_s": -5.759215618276306e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.488000119337812e-05,
+            "total_out_m3_day": 7.488000119337812e-05,
+            "residual_m3_day": 1.030000025474625e-18,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.77
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 11,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.7749759618354597
+        ],
+        "residuals_m_per_s": [
+          -1.406207041340147e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 11,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7904128770724741,
+            "swap_outward_m": -1.243990694469732e-05,
+            "groundwater_outward_m": 1.243990694469732e-05,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7904128770724741,
+            "swap_outward_m": -1.243990694469732e-05,
+            "groundwater_outward_m": 1.243990694469732e-05,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.002487981388939464,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": -1.0907630123826359e-16,
+        "head_error_m": 4.867455327683956e-10
+      }
+    },
+    "D1_dry_zero_effective": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "4a431441221a13e1740f080215e379115d578d0b88f0fd1d82d2e5c44c978a0e",
+      "O2_sha256": "13cd933d3490af8089d07a3508952b704f30848dd35e4f0298fcb1daf839e9ba",
+      "oracle": {
+        "head_m": -0.78,
+        "residual_m_per_s": -0.0,
+        "q_swap_m_per_s": -0.0,
+        "uptake_cm": 0.0,
+        "root_bracket_m": [
+          -0.78,
+          -0.78
+        ],
+        "root_bracket_residuals_m_per_s": [
+          -0.0,
+          -0.0
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.9087102775789373,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.78,
+          "q_source_m_per_s": -0.0,
+          "native_budget": {
+            "total_in_m3_day": 0.0,
+            "total_out_m3_day": 0.0,
+            "residual_m3_day": 0.0,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.78
+      },
+      "common_explicit_head": {
+        "head_m": -0.78,
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 0.9087102775789373,
+            "storage_end_cm": 0.9087102775789373,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "uptake_cm": 0.0
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.9087102775789373,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 1,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.78
+        ],
+        "residuals_m_per_s": [
+          0.0
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 1,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.9087102775789373,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": -0.0,
+        "head_m": -0.78,
+        "q_swap_m_per_s": 0.0,
+        "q_groundwater_m_per_s": 0.0,
+        "native_budget": {
+          "total_in_m3_day": 0.0,
+          "total_out_m3_day": 0.0,
+          "residual_m3_day": 0.0,
+          "percent_discrepancy": 0.0,
+          "binary_api_m3_day": 0.0
+        },
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0,
+        "uptake_error_cm": -0.0
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": -0.0,
+        "tile_mass_residuals_cm": [
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0
+      }
+    },
+    "D1_dry_zero_explicit": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "2848f3bf8d27ada86b080c0dfcd5f989a590360f724f0efba3a69c5f4476d850",
+      "O2_sha256": "17fca4ad274fba809548139a00f957c3c447c8836e212559d03ff0f3f7c8d00c",
+      "oracle": {
+        "head_m": -0.78,
+        "residual_m_per_s": -0.0,
+        "q_swap_m_per_s": -0.0,
+        "uptake_cm": 0.0,
+        "root_bracket_m": [
+          -0.78,
+          -0.78
+        ],
+        "root_bracket_residuals_m_per_s": [
+          -0.0,
+          -0.0
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 0.7879248956835346,
+            "storage_end_cm": 0.7879248956835346,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          },
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 1.0292799091491234,
+            "storage_end_cm": 1.0292799091491234,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.78,
+          "q_source_m_per_s": -0.0,
+          "native_budget": {
+            "total_in_m3_day": 0.0,
+            "total_out_m3_day": 0.0,
+            "residual_m3_day": 0.0,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.78
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 0.7879248956835346,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.0292799091491234,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 1,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.78
+        ],
+        "residuals_m_per_s": [
+          0.0
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 1,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 0.7879248956835346,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.0292799091491234,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": -0.0,
+        "head_m": -0.78,
+        "q_swap_m_per_s": 0.0,
+        "q_groundwater_m_per_s": 0.0,
+        "native_budget": {
+          "total_in_m3_day": 0.0,
+          "total_out_m3_day": 0.0,
+          "residual_m3_day": 0.0,
+          "percent_discrepancy": 0.0,
+          "binary_api_m3_day": 0.0
+        },
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0,
+        "uptake_error_cm": -0.0
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": -0.0,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0
+      }
+    },
+    "D1_wet_C0005_effective": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "205d6c569784e989d1d90e6b13fe9af5e3d8d1c25610d7dde9a358c73810780e",
+      "O2_sha256": "844fdbc7e10108ece9312ce9fe68b090bca9ab39344b95a4a23cc136576f5e5f",
+      "oracle": {
+        "head_m": -0.27555993879213936,
+        "residual_m_per_s": 2.9438271292232513e-18,
+        "q_swap_m_per_s": -6.435114313315609e-10,
+        "uptake_cm": 0.002779969383352343,
+        "root_bracket_m": [
+          -0.2755599388107658,
+          -0.2755599387735129
+        ],
+        "root_bracket_residuals_m_per_s": [
+          7.798277278092405e-18,
+          -1.9105716310503473e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.002779969383352343,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1806472055331485,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9944092421106729,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 58,
+            "retries": 697,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 697
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.27555993877,
+          "q_source_m_per_s": -6.435114313315609e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.780000305501744e-05,
+            "total_out_m3_day": 7.780000305501744e-05,
+            "residual_m3_day": -9.486800028521135e-20,
+            "percent_discrepancy": -0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.27
+      },
+      "common_explicit_head": {
+        "head_m": -0.2755806402675808,
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.002767012634273369,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1806342487840695,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9897247183080625,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 58,
+            "retries": 697,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 697
+          }
+        ],
+        "uptake_cm": 0.002767012634273369
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1778672361497962,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 10,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.2755599392046584
+        ],
+        "residuals_m_per_s": [
+          5.2008981014271615e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 10,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.1806472052749593,
+            "swap_outward_m": -2.7799691251630954e-05,
+            "groundwater_outward_m": 2.7799691251630954e-05,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": 0.0027799691251630954,
+        "head_m": -0.2755599392046584,
+        "q_swap_m_per_s": -6.435113715655313e-10,
+        "q_groundwater_m_per_s": -6.435113715655833e-10,
+        "native_budget": {
+          "total_in_m3_day": 7.780000305501744e-05,
+          "total_out_m3_day": 7.780000305501744e-05,
+          "residual_m3_day": 9.543300177883296e-12,
+          "percent_discrepancy": 0.0,
+          "binary_api_m3_day": -5.55993825032664e-05
+        },
+        "independent_physical_residual_m_per_s": 1.1045511350528205e-16,
+        "head_error_m": -4.1251901894412413e-10,
+        "uptake_error_cm": -2.5818924775933283e-10
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.0027799691251630954,
+        "tile_mass_residuals_cm": [
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 1.1045511350528205e-16,
+        "head_error_m": -4.1251901894412413e-10
+      }
+    },
+    "D1_wet_C0005_explicit": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "SWAP accepted physical storage/exchange balance",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "4b228832d1aef2fda6f4d892d98770161f24150d8ddcd9a24703dfeadd8756db",
+      "O2_sha256": "81b238f8e4803dd2d24642597483a16f0b5a072ade73dc79f986ab60d1ef4ed4",
+      "oracle": {
+        "head_m": -0.2755806402675808,
+        "residual_m_per_s": -1.4056269809355942e-19,
+        "q_swap_m_per_s": -6.459074385179669e-10,
+        "uptake_cm": 0.002790320134397617,
+        "root_bracket_m": [
+          -0.2755806402862072,
+          -0.2755806402489543
+        ],
+        "root_bracket_residuals_m_per_s": [
+          4.7357580027739196e-18,
+          -5.016966737407753e-18
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.003605144207950106,
+            "storage_start_cm": 1.1260270672319221,
+            "storage_end_cm": 1.1296322114398722,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9903984740688883,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 58,
+            "retries": 697,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 697
+          },
+          {
+            "uptake_cm": 0.0019754960608451277,
+            "storage_start_cm": 1.2370935361298745,
+            "storage_end_cm": 1.2390690321907196,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9864270348770297,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 57,
+            "retries": 697,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 697
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.27558064027,
+          "q_source_m_per_s": -6.459074385179669e-10,
+          "native_budget": {
+            "total_in_m3_day": 7.790300151100382e-05,
+            "total_out_m3_day": 7.790300151100382e-05,
+            "residual_m3_day": -1.8973999430181767e-19,
+            "percent_discrepancy": -0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.27
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1260270672319221,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.2370935361298745,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 10,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.27558064068136595
+        ],
+        "residuals_m_per_s": [
+          -2.667657475483514e-23
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 10,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.1296322111025017,
+            "swap_outward_m": -1.802571935289765e-05,
+            "groundwater_outward_m": 1.802571935289765e-05,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.2390690320059248,
+            "swap_outward_m": -9.877479380251409e-06,
+            "groundwater_outward_m": 9.877479380251409e-06,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": 0.002790319873314906,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 1.0818705250806219e-16,
+        "head_error_m": -4.137851727925579e-10
+      }
+    },
+    "D1_wet_C0020_effective": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "production service refused: 8 max-coupling-iterations",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "9d7a5d778a1777b46f9aec7e2e84ba11b362c312f56d2d7643e98c2edbb6ac32",
+      "O2_sha256": "fd3e7074e742b2fdfef5e8920cdf662d392195b716fe70baa8e5a53882cd2a68",
+      "oracle": {
+        "head_m": -0.2723836730979383,
+        "residual_m_per_s": -2.6925452721637035e-18,
+        "q_swap_m_per_s": -1.1035523628491677e-09,
+        "uptake_cm": 0.004767346207508405,
+        "root_bracket_m": [
+          -0.27238367311656475,
+          -0.2723836730793118
+        ],
+        "root_bracket_residuals_m_per_s": [
+          8.627720022825612e-18,
+          -1.40128883221306e-17
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.004767346207508405,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1826345823573046,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9844283960001393,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 74,
+            "retries": 919,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 919
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.27238367310500006,
+          "q_source_m_per_s": -1.1035523628491677e-09,
+          "native_budget": {
+            "total_in_m3_day": 0.0002476699883118272,
+            "total_out_m3_day": 0.0002476699883118272,
+            "residual_m3_day": 1.6805000290651545e-18,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 2159999.9999999953,
+        "free_head_m": -0.27
+      },
+      "common_explicit_head": {
+        "head_m": -0.2723985272087157,
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.004758054974639103,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1826252911244353,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9825309012116659,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 74,
+            "retries": 919,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 919
+          }
+        ],
+        "uptake_cm": 0.004758054974639103
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1778672361497962,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 8,
+        "published": false,
+        "iterations": 40,
+        "failure_stage": "max-coupling-iterations",
+        "heads_m": [
+          -0.2723836727147714
+        ],
+        "residuals_m_per_s": [
+          8.06501097239202e-24
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 40,
+          "finalize_solve": 0,
+          "finalize_time_step": 0
+        },
+        "tile_receipts": [
+          {
+            "revision": 0,
+            "ledger_commits": 0,
+            "storage_cm": 1.1778672361497962,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "refused_without_publication": true
+    },
+    "D1_wet_C0020_explicit": {
+      "original_status": "REFUSED_OR_FAILED",
+      "error": "production service refused: 8 max-coupling-iterations",
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "060b1bb7b242b1b4fd86006f512d37268d43daceab7a50d77bb350dd3d21b61c",
+      "O2_sha256": "d7bd8cd686a1f94e48ca8d9e7605dddc5ef9a549d7b08703d26496427fea3d94",
+      "oracle": {
+        "head_m": -0.2723985272087157,
+        "residual_m_per_s": -3.6206867939964315e-18,
+        "q_swap_m_per_s": -1.1104292669149924e-09,
+        "uptake_cm": 0.004797054433072767,
+        "root_bracket_m": [
+          -0.2723985272273422,
+          -0.2723985271900893
+        ],
+        "root_bracket_residuals_m_per_s": [
+          7.720267115293448e-18,
+          -1.496161506068732e-17
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": 0.006198486093835109,
+            "storage_start_cm": 1.1260270672319221,
+            "storage_end_cm": 1.1322255533257573,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9804453026619417,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 75,
+            "retries": 928,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 928
+          },
+          {
+            "uptake_cm": 0.003395622772310425,
+            "storage_start_cm": 1.2370935361298745,
+            "storage_end_cm": 1.240489158902185,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.9970872051757813,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 75,
+            "retries": 952,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 952
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.2723985272175,
+          "q_source_m_per_s": -1.1104292669149924e-09,
+          "native_budget": {
+            "total_in_m3_day": 0.0002479699905961752,
+            "total_out_m3_day": 0.0002479699905961752,
+            "residual_m3_day": 5.420999876435012e-20,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 2159999.9999999953,
+        "free_head_m": -0.27
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1260270672319221,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.2370935361298745,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 8,
+        "published": false,
+        "iterations": 40,
+        "failure_stage": "max-coupling-iterations",
+        "heads_m": [
+          -0.27239852682673393
+        ],
+        "residuals_m_per_s": [
+          -8.478601278668534e-24
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 40,
+          "finalize_solve": 0,
+          "finalize_time_step": 0
+        },
+        "tile_receipts": [
+          {
+            "revision": 0,
+            "ledger_commits": 0,
+            "storage_cm": 1.1260270672319221,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 0,
+            "ledger_commits": 0,
+            "storage_cm": 1.2370935361298745,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ]
+      },
+      "refused_without_publication": true
+    },
+    "D1_wet_zero_effective": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "3077b88705cebf772e933f5487aec255ddda288eb3e52de00cd0932f8f3c2376",
+      "O2_sha256": "efaef3d923c923f0e4f2f9146a3812f9ae17a28f8f63ff5ca5850faf68a395d4",
+      "oracle": {
+        "head_m": -0.28,
+        "residual_m_per_s": -0.0,
+        "q_swap_m_per_s": -0.0,
+        "uptake_cm": 0.0,
+        "root_bracket_m": [
+          -0.28,
+          -0.28
+        ],
+        "root_bracket_residuals_m_per_s": [
+          -0.0,
+          -0.0
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1778672361497962,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.28,
+          "q_source_m_per_s": -0.0,
+          "native_budget": {
+            "total_in_m3_day": 0.0,
+            "total_out_m3_day": 0.0,
+            "residual_m3_day": 0.0,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.28
+      },
+      "common_explicit_head": {
+        "head_m": -0.28,
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 1.1778672361497962,
+            "storage_end_cm": 1.1778672361497962,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "uptake_cm": 0.0
+      },
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1778672361497962,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 1,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.28
+        ],
+        "residuals_m_per_s": [
+          0.0
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 1,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.1778672361497962,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": -0.0,
+        "head_m": -0.28,
+        "q_swap_m_per_s": 0.0,
+        "q_groundwater_m_per_s": 0.0,
+        "native_budget": {
+          "total_in_m3_day": 0.0,
+          "total_out_m3_day": 0.0,
+          "residual_m3_day": 0.0,
+          "percent_discrepancy": 0.0,
+          "binary_api_m3_day": 0.0
+        },
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0,
+        "uptake_error_cm": -0.0
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": -0.0,
+        "tile_mass_residuals_cm": [
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0
+      }
+    },
+    "D1_wet_zero_explicit": {
+      "original_status": "PASS",
+      "error": null,
+      "O0_O2_exact_except_elapsed_and_traceback": true,
+      "O0_sha256": "777d9358120984e1fb1f798e967430648884ec81273a369e465f34ee3a548613",
+      "O2_sha256": "c978c45d911ee349837d8e9d6bc3bcd8af2ac151ed5a597eb5272edd0662df46",
+      "oracle": {
+        "head_m": -0.28,
+        "residual_m_per_s": -0.0,
+        "q_swap_m_per_s": -0.0,
+        "uptake_cm": 0.0,
+        "root_bracket_m": [
+          -0.28,
+          -0.28
+        ],
+        "root_bracket_residuals_m_per_s": [
+          -0.0,
+          -0.0
+        ],
+        "tile_receipts": [
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 1.1260270672319221,
+            "storage_end_cm": 1.1260270672319221,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          },
+          {
+            "uptake_cm": -0.0,
+            "storage_start_cm": 1.2370935361298745,
+            "storage_end_cm": 1.2370935361298745,
+            "mass_residual_cm": 0.0,
+            "temporal_indicator": 0.0,
+            "max_step_mass_residual_cm": 0.0,
+            "kernel_status": 0,
+            "accepted_substeps": 1,
+            "retries": 0,
+            "solver_rejections": 0,
+            "mass_rejections": 0,
+            "temporal_rejections": 0
+          }
+        ],
+        "fresh_wel": {
+          "head_m": -0.28,
+          "q_source_m_per_s": -0.0,
+          "native_budget": {
+            "total_in_m3_day": 0.0,
+            "total_out_m3_day": 0.0,
+            "residual_m3_day": 0.0,
+            "percent_discrepancy": 0.0
+          }
+        },
+        "head_per_flux": 8639999.999999981,
+        "free_head_m": -0.28
+      },
+      "common_explicit_head": null,
+      "initial_receipts": [
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.1260270672319221,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        },
+        {
+          "revision": 0,
+          "ledger_commits": 0,
+          "storage_cm": 1.2370935361298745,
+          "swap_outward_m": 0.0,
+          "groundwater_outward_m": -0.0,
+          "ledger_residual_m": 0.0
+        }
+      ],
+      "production": {
+        "status": 0,
+        "published": true,
+        "iterations": 1,
+        "failure_stage": "none",
+        "heads_m": [
+          -0.28
+        ],
+        "residuals_m_per_s": [
+          0.0
+        ],
+        "calls": {
+          "prepare_solve": 1,
+          "solve": 1,
+          "finalize_solve": 1,
+          "finalize_time_step": 1
+        },
+        "tile_receipts": [
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.1260270672319221,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          },
+          {
+            "revision": 1,
+            "ledger_commits": 1,
+            "storage_cm": 1.2370935361298745,
+            "swap_outward_m": 0.0,
+            "groundwater_outward_m": -0.0,
+            "ledger_residual_m": 0.0
+          }
+        ],
+        "uptake_cm": -0.0,
+        "head_m": -0.28,
+        "q_swap_m_per_s": 0.0,
+        "q_groundwater_m_per_s": 0.0,
+        "native_budget": {
+          "total_in_m3_day": 0.0,
+          "total_out_m3_day": 0.0,
+          "residual_m3_day": 0.0,
+          "percent_discrepancy": 0.0,
+          "binary_api_m3_day": 0.0
+        },
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0,
+        "uptake_error_cm": -0.0
+      },
+      "retrospective_corrected_area_accounting": {
+        "uptake_cm": -0.0,
+        "tile_mass_residuals_cm": [
+          0.0,
+          0.0
+        ],
+        "independent_physical_residual_m_per_s": 0.0,
+        "head_error_m": 0.0
+      }
+    }
+  }
+}

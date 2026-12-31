@@ -56,8 +56,9 @@ def main():
     rows=list(csv.DictReader((DESIGN/"SCALE_E1P_EXPERIMENT_MATRIX.csv").open()))
     evidence={}
     report={"scope":"research-only contrast; no change to canonical acceptance",
-            "reproducibility":{},"contrasts":{},"decomposition":{},"controls":{},"refusals":[]}
+            "reproducibility":{},"independent_oracle_contrasts":{},"contrasts":{},"decomposition":{},"controls":{},"refusals":[]}
     fail=False
+    independent={}
     for row in rows:
         key,level=row["case_id"],row["level"]
         if not (directory/"O0"/level/"summary.json").exists() and level!="D1":
@@ -70,6 +71,14 @@ def main():
             if record["status"]!="PASS":
                 report["refusals"].append({"case":key,"optimization":opt,"status":record["status"],"error":record.get("error")})
                 fail=True
+        # Completed independent calculations are valid observations even when
+        # the later production service refuses. Keep them distinct from accepted
+        # production contrasts and never impute a missing production result.
+        if all("oracle" in r for r in records):
+            a,b=records
+            oracle_exact=(a["oracle"]==b["oracle"] and
+                          a.get("common_explicit_head")==b.get("common_explicit_head"))
+            independent[key]=(a,oracle_exact)
         if all(r["status"]=="PASS" for r in records):
             same=strip_timing(records[0])==strip_timing(records[1])
             report["reproducibility"][key]={"exact_except_elapsed":same,
@@ -83,6 +92,17 @@ def main():
             continue
         key=row["case_id"]
         other=key.removesuffix("_explicit")+"_effective"
+        if key in independent and other in independent:
+            a,ax=independent[key]; b,bx=independent[other]
+            u,v=a["oracle"]["uptake_cm"],b["oracle"]["uptake_cm"]
+            common=b.get("common_explicit_head",{}).get("uptake_cm")
+            observed={"explicit_uptake_cm":u,"effective_uptake_cm":v,
+                "coupled_difference_cm":v-u,"coupled_difference_percent":100*(v-u)/u if u else None,
+                "oracle_exact_O0_O2":ax and bx,
+                "production_pair_accepted":key in evidence and other in evidence}
+            if common is not None:
+                observed.update(common_head_aggregation_cm=common-u,feedback_cm=v-common)
+            report["independent_oracle_contrasts"][key.removesuffix("_explicit")]=observed
         if key in evidence and other in evidence:
             c=contrasts(evidence[key],evidence[other])
             report["contrasts"][key.removesuffix("_explicit")]=c

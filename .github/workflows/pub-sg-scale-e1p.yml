@@ -5,7 +5,8 @@ on:
     paths:
       - 'tests/fgc/scale_e1p/**'
       - '.github/workflows/pub-sg-scale-e1p.yml'
-      - 'research/literature/manuscript_synthesis/scale_e1p/**'
+      - 'research/literature/manuscript_synthesis/scale_e1p/SCALE_E1P_EXPERIMENT_MATRIX.csv'
+      - 'research/literature/manuscript_synthesis/scale_e1p/SCALE_E1P_PREREGISTRATION.json'
 permissions: {contents: read}
 jobs:
   research-pilot:
