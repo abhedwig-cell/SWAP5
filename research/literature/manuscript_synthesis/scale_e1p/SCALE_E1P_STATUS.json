@@ -3,10 +3,10 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "SELECTED_PROFILE_13_OF_14_PASS_ONE_NATIVE_CONVERGENCE_REFUSAL",
+  "state": "D1_HOLD_FOR_FGC_NATIVE_CONVERGENCE_OWNER_DIAGNOSIS",
   "checkpoint": "commit correcting research runner area accounting and adding passive convergence trace",
   "implementation": "Fortran fixture compiled and executed at O0/O2; Python runner correction uses already-cell-area-weighted FGC49D ledger; no Fortran or canonical change",
-  "test_status": "O0/O2 corrected live pilot: 10/14 pass including all controls; two dry C=.005 head guards and two wet C=.020 native convergence refusals; independent oracle 14/14 complete",
+  "test_status": "Baseline corrected 10/14; tighter rclose without relaxation 13/14 at O0/O2/fresh O0; additional CG discriminator 5/14 at O0/O2/fresh O0. All independent oracles complete; no uniform 14-case PASS.",
   "qualification_status": "HOLD_FOR_REVIEW",
   "canonical_admission_status": "OUT_OF_SCOPE",
   "interfaces_changed": [],
@@ -28,7 +28,7 @@
     "verify supported fixed-budget registry route and geometry",
     "read existing production participant, context, service and independently verify head/flux endpoint"
   ],
-  "next_safe_step": "one separately registered CG solver-setting discriminator for symmetric one-active-cell system, entire D1 replay O0/O2/fresh O0. No mixed profiles, no increased iteration count, no D0/D2 until fully accepted.",
+  "next_safe_step": "SCALE_E1P_NATIVE_CONVERGENCE_CODEX_TASK.md: diagnose native prepared-solve convergence from measured IMS outer/inner diagnostics and actual API equation residual, not more case-dependent solver tuning. D0/D2 blocked pending common-profile 14/14 D1 and fresh replay.",
   "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
   "publication_scope": "separate research branch only, source and gates untouched",
   "first_pilot": {
@@ -83,5 +83,12 @@
       "F_GC_CLOSEOUT_FIXED_INTERFACE_GATE_PASS"
     ],
     "branch_comparison": "6 commits ahead, 0 behind, 17 added research-only files, no existing production source/owner gate modifications; inherited baseline owner evidence, not new admission or new owner gate run"
+  },
+  "cg_discriminator": {
+    "commit": "d4d4155075710c9e7b5bfc345dc7618ecc993d20",
+    "workflow_run": 52933328119,
+    "artifact": 18316861828,
+    "result": "SCALE_E1P_CG_RESULT.json",
+    "conclusion": "5/14 pass O0/O2/fresh O0; nine native convergence refusals; target remaining wet effective C=.005 passes but homogeneous controls refuse"
   }
 }
