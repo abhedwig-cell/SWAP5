@@ -3,7 +3,7 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "FROZEN_D1_REPLAY_10_OF_14_PASS_STOPPING_DIAGNOSTIC_REGISTERED",
+  "state": "STOPPING_DIAGNOSTIC_IDENTIFIES_COMPATIBLE_CANDIDATE_FULL_D1_REPLAY_REQUIRED",
   "checkpoint": "commit correcting research runner area accounting and adding passive convergence trace",
   "implementation": "Fortran fixture compiled and executed at O0/O2; Python runner correction uses already-cell-area-weighted FGC49D ledger; no Fortran or canonical change",
   "test_status": "O0/O2 corrected live pilot: 10/14 pass including all controls; two dry C=.005 head guards and two wet C=.020 native convergence refusals; independent oracle 14/14 complete",
@@ -28,7 +28,7 @@
     "verify supported fixed-budget registry route and geometry",
     "read existing production participant, context, service and independently verify head/flux endpoint"
   ],
-  "next_safe_step": "run separately registered four-case IMS diagnostic (two profiles at O0/O2); original frozen pilot remains failed; no D0/D2 before all D1 cases pass under reviewed configuration",
+  "next_safe_step": "complete 14-case D1 replay tight_rclose_no_relax at O0/O2 and fresh O0 repeat; inspect all gates, controls and reproducibility; no D0/D2 until review and existing owner gate verification",
   "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
   "publication_scope": "separate research branch only, source and gates untouched",
   "first_pilot": {
@@ -54,5 +54,12 @@
     "results": "SCALE_E1P_PILOT3_RESULT.json",
     "accepted_cases_per_optimization": 10,
     "refused_cases_per_optimization": 4
+  },
+  "stopping_diagnostic": {
+    "commit": "0552ac264c5d9c49ce93a9ac6f175ce9f6874537",
+    "workflow_run": 52932063488,
+    "artifact": 18315534511,
+    "conclusion": "tight_rclose 0/4 pass, tight_rclose_no_relax 4/4 pass at both O0/O2",
+    "result": "SCALE_E1P_STOPPING_DIAGNOSTIC_RESULT.json"
   }
 }

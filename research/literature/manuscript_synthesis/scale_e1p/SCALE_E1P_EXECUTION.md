@@ -33,3 +33,17 @@ Research branch only. No canonical F-GC49 acceptance rule, model or workflow is 
 6. Commit results and update the status on this branch with exact source revisions, commands, raw receipts, workflow run links, compiler/runtime provenance and scientific interpretation. Stop on any ownership or acceptance conflict. No merge or production admission is in scope.
 
 The branch-only workflow attempts the pilot after publication. The local environment used to implement this fixture lacks gfortran, FloPy, XMI and MF6: static checks and arithmetic smoke checks are not a compiled or live numerical result. The runner is therefore a candidate implementation, subject to compiler and real endpoint verification.
+
+## 2026-12-31 follow-up: selected diagnostic candidate, not an accepted default
+
+The frozen baseline D1 replay passed 10/14 cases. The separate targeted solver diagnosis passed 4/4 cases O0/O2 only with the derived internal rclose plus explicit IMS UNDER_RELAXATION NONE. See `SCALE_E1P_STOPPING_DIAGNOSTIC.md` and `SCALE_E1P_STOPPING_DIAGNOSTIC_RESULT.json`. Both changes concern this linear synthetic groundwater cell, not a change to the canonical production default or acceptance criteria. The initial frozen baseline remains failed and fully traceable.
+
+Repeat the whole D1 matrix and the six controls in the selected configuration (14 cases per compiler, plus independent fresh-process O0 replay). The WEL oracle retains the baseline IMS profile:
+
+```bash
+SCALE_E1P_PHASE=pilot SCALE_E1P_IMS_PROFILE=tight_rclose_no_relax \
+  SCALE_E1P_REPEAT_O0=1 SCALE_E1P_OUTPUT=/absolute/new/evidence/selected_pilot \
+  bash tests/fgc/scale_e1p/run_scale_e1p.sh
+```
+
+All existing physical, native budget, boundary, publication, O0/O2 and review conditions are unchanged. Require exact numerical O0 replay excluding elapsed time. Only after reviewing this result and existing owner gate evidence select the profile explicitly for any new D0/D2 runs; do not silently substitute it for the original frozen baseline experiment.

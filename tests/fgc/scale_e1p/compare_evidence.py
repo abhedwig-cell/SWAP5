@@ -54,6 +54,7 @@ def contrasts(exp,eff):
 def main():
     directory=Path(sys.argv[1])
     diagnostic="--diagnostic" in sys.argv[2:]
+    require_replay="--require-o0-replay" in sys.argv[2:]
     if diagnostic:
         from run_matrix import DIAGNOSTIC_CASES
     rows=list(csv.DictReader((DESIGN/"SCALE_E1P_EXPERIMENT_MATRIX.csv").open()))
@@ -84,6 +85,14 @@ def main():
             oracle_exact=(a["oracle"]==b["oracle"] and
                           a.get("common_explicit_head")==b.get("common_explicit_head"))
             independent[key]=(a,oracle_exact)
+        if require_replay:
+            p=directory/"replay"/"O0"/level/(key+".json")
+            replay=json.loads(p.read_text()) if p.is_file() else {"status":"MISSING_RECEIPT"}
+            exact=(records[0]["status"]==replay["status"]=="PASS" and
+                   strip_timing(records[0])==strip_timing(replay))
+            report.setdefault("fresh_O0_replay",{})[key]={"status":replay["status"],"exact_except_elapsed":exact}
+            if not exact:
+                fail=True
         if all(r["status"]=="PASS" for r in records):
             same=strip_timing(records[0])==strip_timing(records[1])
             report["reproducibility"][key]={"exact_except_elapsed":same,

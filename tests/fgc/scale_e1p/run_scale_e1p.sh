@@ -5,6 +5,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$ROOT"
 OUTPUT="$(realpath -m "${SCALE_E1P_OUTPUT:?set a new output directory}")"
 PHASE="${SCALE_E1P_PHASE:-pilot}"
+PROFILE="${SCALE_E1P_IMS_PROFILE:-baseline}"
+REPEAT_O0="${SCALE_E1P_REPEAT_O0:-0}"
+[[ "$PROFILE" == baseline || "$PROFILE" == tight_rclose || "$PROFILE" == tight_rclose_no_relax ]] || { echo "invalid IMS profile"; exit 2; }
+[[ "$REPEAT_O0" == 0 || "$REPEAT_O0" == 1 ]] || { echo "invalid replay selector"; exit 2; }
 [[ "$PHASE" == pilot || "$PHASE" == full || "$PHASE" == stopping-diagnostic ]] || { echo "invalid phase"; exit 2; }
 command -v gfortran >/dev/null || { echo "BLOCKED: gfortran unavailable"; exit 2; }
 python3 -c 'import flopy, xmipy, numpy'
@@ -45,7 +49,7 @@ PYMF6
   python3 --version
   python3 -m pip show flopy xmipy numpy
   sha256sum "$BUILD/modflow-bin/mf6" "$BUILD/modflow-bin/libmf6.so"
-  echo "phase=$PHASE OMP_NUM_THREADS=$OMP_NUM_THREADS"
+  echo "phase=$PHASE ims_profile=$PROFILE repeat_O0=$REPEAT_O0 OMP_NUM_THREADS=$OMP_NUM_THREADS"
 } > "$OUTPUT/build-provenance.txt"
 COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fPIC -fopenmp)
 fail=0
@@ -165,7 +169,12 @@ for OPT in O0 O2; do
   for level in "${levels[@]}"; do
     python3 tests/fgc/scale_e1p/run_matrix.py --level "$level" --fixture "$objdir/libscale_e1p.so" \
       --mf6 "$BUILD/modflow-bin/mf6" --libmf6 "$BUILD/modflow-bin/libmf6.so" \
-      --output "$OUTPUT/$OPT/$level" || fail=1
+      --ims-profile "$PROFILE" --output "$OUTPUT/$OPT/$level" || fail=1
+    if [[ "$PHASE" == pilot && "$OPT" == O0 && "$REPEAT_O0" == 1 ]]; then
+      python3 tests/fgc/scale_e1p/run_matrix.py --level "$level" --fixture "$objdir/libscale_e1p.so" \
+        --mf6 "$BUILD/modflow-bin/mf6" --libmf6 "$BUILD/modflow-bin/libmf6.so" \
+        --ims-profile "$PROFILE" --output "$OUTPUT/replay/O0/$level" || fail=1
+    fi
   done
 done
 done
@@ -174,6 +183,10 @@ if [[ "$PHASE" == stopping-diagnostic ]]; then
     python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT/$profile" --diagnostic || fail=1
   done
 else
-  python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT" || fail=1
+  if [[ "$REPEAT_O0" == 1 && "$PHASE" == pilot ]]; then
+    python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT" --require-o0-replay || fail=1
+  else
+    python3 tests/fgc/scale_e1p/compare_evidence.py "$OUTPUT" || fail=1
+  fi
 fi
 exit "$fail"
