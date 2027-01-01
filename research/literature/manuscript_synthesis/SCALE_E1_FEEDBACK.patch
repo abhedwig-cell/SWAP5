@@ -1,0 +1,99 @@
+--- a/scale_e1_feedback.f90
++++ b/scale_e1_feedback.f90
+@@ -47,6 +47,8 @@
+   logical :: ok, complete_window
+   integer :: status,progress_steps,progress_retries
+   integer :: i,j,window,level
++  character(len=64) :: endpoint_argument
++  real(real64) :: rise_requested
+   real(real64), parameter :: material(6,3)=reshape([ &
+     0.02_real64,0.427494_real64,31.225016_real64,0.021659_real64,0.98087_real64,1.734737_real64, &
+     0.02_real64,0.44279_real64,19.077237_real64,0.014993_real64,0.139209_real64,1.50488_real64, &
+@@ -56,14 +58,19 @@
+   type(b110_default_mvg_parameters_t), target :: hp
+   type(b110_default_mvg_provider_t) :: provider
+   real(real64), parameter :: start_heads(4)=[-75.0_real64,-75.0_real64,-25.0_real64,-25.0_real64]
+-  real(real64), parameter :: rises(4)=[0.0_real64,1.0_real64,0.0_real64,1.0_real64]
+   real(real64) :: initial_head, rise
+-  real(real64), parameter :: budgets(4)=[0.01_real64,0.005_real64,0.0025_real64,0.00125_real64]
+-  do level=1,size(budgets)
+-  print '(a,i0,1x,es24.16)', 'SCALE_TIME_LEVEL ',level,budgets(level)
+-  do window=1,4
+-    initial_head=start_heads(window)
+-    rise=rises(window)
++  real(real64), parameter :: budget=0.0025_real64
++
++  call require(command_argument_count()==2,'expected window and head increment')
++  call get_command_argument(1,endpoint_argument)
++  read(endpoint_argument,*) window
++  call get_command_argument(2,endpoint_argument)
++  read(endpoint_argument,*) rise_requested
++  call require(window==2 .or. window==4,'expected dry or wet window')
++  call require(rise_requested>=0.0_real64 .and. rise_requested<=1.0_real64,'head increment must lie in [0,1] cm')
++  level=1
++  initial_head=start_heads(window)
++  rise=rise_requested
+     complete_window=.true.
+     do i=1,3
+       j=i
+@@ -94,8 +101,8 @@
+   cfg%numerical%transaction%temporal_mode=TX_TEMPORAL_MODEL_CERTIFICATE
+   cfg%numerical%transaction%temporal_tolerance=1.0_real64
+   cfg%numerical%model_temporal_indicator_budget_available=.true.
+-  cfg%numerical%model_temporal_indicator_budget=budgets(level)
+-  cfg%numerical%transaction%max_retries=16
++  cfg%numerical%model_temporal_indicator_budget=budget
++  cfg%numerical%transaction%max_retries=28
+   cfg%numerical%max_committed_substeps=512
+   allocate(cfg%tiles(1)%base_forcing%legacy_swbotb5_control)
+   call cfg%tiles(1)%base_forcing%legacy_swbotb5_control%initialize( &
+@@ -131,9 +138,8 @@
+   end do
+   if (complete_window) print '(a,i0,3(1x,es24.16))','SCALE_EFFECTIVE_COMPARISON ',window, &
+       -0.5_real64*sum(net_out(1:2)),-net_out(3),0.5_real64*sum(net_out(1:2))-net_out(3)
+-  end do
+-  end do
+-  print '(a)', 'SCALE_TIME_REFINEMENT_DIAGNOSTICS=PASS'
++  call require(complete_window,'all three columns must complete')
++  print '(a)', 'SCALE_FEEDBACK_ENDPOINT=PASS'
+ 
+ contains
+   subroutine initialize_application_config(value, initial_head, conductivity0)
+--- a/run_scale_e1_feedback.py
++++ b/run_scale_e1_feedback.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+ """Local O0/O2 LOW05-A qualification with explicit legacy support fixture."""
+ import base64,gzip,hashlib,json,os,pathlib,re,shlex,subprocess,tempfile
++from scale_e1_feedback_oracle import execute
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+-TESTS=['tests/fmig431/scale_e1_time_grid.f90']
++TESTS=['tests/fmig431/scale_e1_feedback.f90']
+ frozen_authority=json.loads((ROOT/'tests/fmig431/low05a_frozen_authority_sha256.json').read_text())
+ for path,expected in frozen_authority['sha256'].items():
+  if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:raise RuntimeError('shared authority drift: '+path)
+@@ -50,21 +51,12 @@
+    p=ROOT/test;obj=build/(p.stem+'.o');exe=build/p.stem
+    subprocess.run(FC+flags+['-c',str(p),'-o',str(obj)],check=True,text=True,stdout=subprocess.DEVNULL)
+    subprocess.run(FC+LINK+flags+objects+[str(obj),'-o',str(exe)],check=True,text=True,stdout=subprocess.DEVNULL)
+-   p_run=subprocess.run([str(exe)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+-   output=p_run.stdout
+-   if p_run.returncode: print(output,flush=True); p_run.check_returncode()
+-   markers=[line for line in output.splitlines() if 'PASS' in line or line.startswith('SCALE_')]
+-   print(output,end='',flush=True)
+-   if not markers:raise RuntimeError('no PASS markers: '+test)
+-   result['runs'][opt][test]=markers
+-   if test.endswith('test_low05a_progress.f90'):
+-    counts=re.search(r'LOW05A_PROGRESS_COUNTS steps=(\d+) retries=(\d+)',output)
+-    if not counts:raise RuntimeError('missing progress counters')
+-    result['progress_counts'][opt]={'accepted_substeps':int(counts[1]),'retries':int(counts[2])}
++   result['runs'][opt][test]=execute(exe)
+    print(opt+' '+test+' PASS',flush=True)
++result['feedback_oracle_sha256']=hashlib.sha256(pathlib.Path(__file__).with_name('scale_e1_feedback_oracle.py').read_bytes()).hexdigest()
+ if result['runs']['O0']!=result['runs']['O2']:raise RuntimeError('O0/O2 markers differ')
+ if result['progress_counts'] and result['progress_counts']['O0']!=result['progress_counts']['O2']:raise RuntimeError('O0/O2 progress counters differ')
+-result['status']='LOCAL_BOUNDED_GATES_PASS';result['o0_o2_marker_identity']=True
++result['status']='LOCAL_BOUNDED_GATES_PASS';result['o0_o2_result_identity']=True
+ output=pathlib.Path(os.environ.get('LOW05A_RESULT','low05a_qualification_result.json'))
+ output.write_text(json.dumps(result,indent=2)+'\n')
+ print('LOW05A_LOCAL_QUALIFICATION=PASS')

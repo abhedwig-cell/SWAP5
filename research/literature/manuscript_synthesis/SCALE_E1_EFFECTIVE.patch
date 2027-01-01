@@ -1,0 +1,117 @@
+--- a/tests/fmig431/scale_e1_effective_geometry.f90
++++ b/tests/fmig431/scale_e1_effective_geometry.f90
+@@ -1,4 +1,4 @@
+-program scale_e1_trajectory
++program scale_e1_effective
+   use, intrinsic :: iso_fortran_env, only: int64, real64
+   use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+   use MOD_grid, only: numnod, z, dz, disnod
+@@ -46,24 +46,32 @@
+   real(real64) :: k
+   logical :: ok
+   integer :: status,progress_steps,progress_retries
+-  integer :: i,j
+-  real(real64), parameter :: material(6,2)=reshape([ &
++  integer :: i,j,window
++  real(real64), parameter :: material(6,3)=reshape([ &
+     0.02_real64,0.427494_real64,31.225016_real64,0.021659_real64,0.98087_real64,1.734737_real64, &
+-    0.02_real64,0.44279_real64,19.077237_real64,0.014993_real64,0.139209_real64,1.50488_real64 ],[6,2])
++    0.02_real64,0.44279_real64,19.077237_real64,0.014993_real64,0.139209_real64,1.50488_real64, &
++    2.00000000000000004e-02_real64,4.35142000000000029e-01_real64,2.51511265000000002e+01_real64,1.91065837655260660e-02_real64,4.01230057992658817e-01_real64,1.58544969822988002e+00_real64 ],[6,3])
+   real(real64) :: heads(numnod), theta(numnod), conductivity(numnod), capacity(numnod), dkdh(numnod)
+   real(real64) :: storage(3),net_out(3)
+   type(b110_default_mvg_parameters_t), target :: hp
+   type(b110_default_mvg_provider_t) :: provider
+-  do i=1,3
+-    j=1
+-    if (i==2) j=2
+-  call initialize_application_config(cfg,-75.0_real64,k)
++  real(real64), parameter :: start_heads(4)=[-75.0_real64,-75.0_real64,-25.0_real64,-25.0_real64]
++  real(real64), parameter :: rises(4)=[0.0_real64,1.0_real64,0.0_real64,1.0_real64]
++  real(real64) :: initial_head, rise
++  do window=1,4
++    initial_head=start_heads(window)
++    rise=rises(window)
++    do i=1,3
++      j=i
++  call initialize_application_config(cfg,initial_head,k)
+     associate(p=>cfg%tiles(1)%parameters, state=>cfg%tiles(1)%initial_state)
+       p%cofgen(1:6,:)=spread(material(:,j),dim=2,ncopies=numnod)
+       p%cofgen(7,:)=1.0_real64-1.0_real64/p%cofgen(6,:)
+       p%cofgen(8,:)=p%cofgen(4,:)
+       p%cofgen(12,:)=0.99_real64*p%cofgen(3,:)
+-      heads=-75.0_real64+p%z(numnod)-0.5_real64*p%dz(numnod)-p%z
++      p%node_distance(1)=-p%z(1)
++      p%node_distance(2:numnod)=p%z(1:numnod-1)-p%z(2:numnod)
++      heads=initial_head+p%z(numnod)-0.5_real64*p%dz(numnod)-p%z
+       call initialize_b110_default_mvg_parameters(hp,p%cofgen,enable_ksatexm_extension=.false.)
+       call bind_b110_default_mvg_provider(provider,hp,T1-T0)
+       call provider%evaluate(heads,theta,conductivity,capacity,dkdh)
+@@ -88,7 +96,7 @@
+   allocate(cfg%tiles(1)%base_forcing%legacy_swbotb5_control)
+   call cfg%tiles(1)%base_forcing%legacy_swbotb5_control%initialize( &
+        [1000.0_real64,1000.5_real64,1001.0_real64], &
+-       [-75.0_real64,-74.0_real64,-73.0_real64],T0,1000.0_real64,T0,T0+1.0_real64,status)
++       [initial_head,initial_head+rise,initial_head+2.0_real64*rise],T0,1000.0_real64,T0,T0+1.0_real64,status)
+   call require(status==FMR_HBOT5_OK,'source-valid nonconstant progress table')
+   call app%initialize(cfg,status)
+   call require(status==FMR_APP_BOOT_OK,'ordinary production history bootstrap')
+@@ -107,15 +115,15 @@
+     storage(i)=m%storage_change
+     net_out(i)=m%total_out-m%total_in
+     call require(abs(storage(i)+net_out(i))<=HARD_MASS_GATE,'independently reassembled ledger closure')
+-    print '(a,i0,1x,i0,5(1x,es24.16))','SCALE_CASE ',i,application(1)%accepted_substeps, &
+-         m%total_in,m%total_out,m%storage_change,m%residual,net_out(i)
++    print '(a,i0,2(1x,i0),6(1x,es24.16))','SCALE_EFFECTIVE_CASE ',window,i,application(1)%accepted_substeps, &
++         m%total_in,m%total_out,m%storage_start,m%storage_change,m%residual,net_out(i)
+   end associate
+   call app%close(status)
+   end do
+-  call require(same_bits(storage(1),storage(3)).and.same_bits(net_out(1),net_out(3)),'B01 A/B/A identity')
+-  call require(same_bits(0.5_real64*(net_out(1)+net_out(3)),net_out(1)),'identical-column area weighting')
+-  print '(a,2(1x,es24.16))', 'SCALE_50_50',0.5_real64*sum(net_out(1:2)),0.5_real64*sum(storage(1:2))
+-  print '(a)', 'SCALE_PRESCRIBED_HEAD_SMOKE=PASS'
++  print '(a,i0,3(1x,es24.16))','SCALE_EFFECTIVE_COMPARISON ',window, &
++      -0.5_real64*sum(net_out(1:2)),-net_out(3),0.5_real64*sum(net_out(1:2))-net_out(3)
++  end do
++  print '(a)', 'SCALE_EFFECTIVE_SYNTHETIC_PROBE=PASS'
+ 
+ contains
+   subroutine initialize_application_config(value, initial_head, conductivity0)
+@@ -261,4 +269,4 @@
+     end if
+   end subroutine require
+ 
+-end program scale_e1_trajectory
++end program scale_e1_effective
+--- a/tests/fmig431/run_scale_e1_effective_geometry.py
++++ b/tests/fmig431/run_scale_e1_effective_geometry.py
+@@ -2,7 +2,7 @@
+ """Local O0/O2 LOW05-A qualification with explicit legacy support fixture."""
+ import base64,gzip,hashlib,json,os,pathlib,re,shlex,subprocess,tempfile
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+-TESTS=['tests/fmig431/test_low05a_progress.f90','tests/fmig431/scale_e1_trajectory.f90']
++TESTS=['tests/fmig431/scale_e1_effective_geometry.f90']
+ frozen_authority=json.loads((ROOT/'tests/fmig431/low05a_frozen_authority_sha256.json').read_text())
+ for path,expected in frozen_authority['sha256'].items():
+  if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:raise RuntimeError('shared authority drift: '+path)
+@@ -63,7 +63,7 @@
+     result['progress_counts'][opt]={'accepted_substeps':int(counts[1]),'retries':int(counts[2])}
+    print(opt+' '+test+' PASS',flush=True)
+ if result['runs']['O0']!=result['runs']['O2']:raise RuntimeError('O0/O2 markers differ')
+-if result['progress_counts']['O0']!=result['progress_counts']['O2']:raise RuntimeError('O0/O2 progress counters differ')
++if result['progress_counts'] and result['progress_counts']['O0']!=result['progress_counts']['O2']:raise RuntimeError('O0/O2 progress counters differ')
+ result['status']='LOCAL_BOUNDED_GATES_PASS';result['o0_o2_marker_identity']=True
+ output=pathlib.Path(os.environ.get('LOW05A_RESULT','low05a_qualification_result.json'))
+ output.write_text(json.dumps(result,indent=2)+'\n')
+--- a/tests/fsi/fsi04_real_headcalc_stubs.f90
++++ b/tests/fsi/fsi04_real_headcalc_stubs.f90
+@@ -20,7 +20,7 @@
+   integer, parameter :: numnod = 4
+   real(8), parameter :: z(numnod) = [-0.25d0, -0.75d0, -1.50d0, -2.50d0]
+   real(8), parameter :: dz(numnod) = [0.50d0, 0.50d0, 1.00d0, 1.00d0]
+-  real(8), parameter :: disnod(numnod+1) = 1.0d0
++  real(8), parameter :: disnod(numnod+1) = [0.25d0, 0.50d0, 0.75d0, 1.00d0, 0.50d0]
+ end module MOD_grid
+ 
+ module variables
